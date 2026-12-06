@@ -1,276 +1,336 @@
-// Technical SVG form diagrams, keyed by exercise.diagram
-    function getDiagramSVG(type) {
-      const baseOpen = `<svg viewBox="0 0 220 120" class="diagram" role="img" aria-label="Form diagram" fill="none" xmlns="http://www.w3.org/2000/svg">`;
-      const baseClose = `</svg>`;
+// Form diagrams: consistent pictogram figures (side view facing right unless noted).
+// Solid figure = finish position, faint figure = start position, blue = working muscle / movement path.
 
-      const diagrams = {
-        widePullup: `
-          <!-- Pull-up bar -->
-          <line x1="25" y1="22" x2="195" y2="22" stroke="#202124" stroke-width="3" stroke-linecap="round"/>
-          <!-- Wide overhand grip markers -->
-          <circle cx="52" cy="22" r="4.5" fill="#1A73E8"/>
-          <circle cx="168" cy="22" r="4.5" fill="#1A73E8"/>
-          <!-- Arms pulling down/in -->
-          <path d="M52 22 L76 58 L92 58" stroke="#5F6368" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M168 22 L144 58 L128 58" stroke="#5F6368" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Torso & head -->
-          <circle cx="110" cy="40" r="9" stroke="#202124" stroke-width="2"/>
-          <path d="M92 58 L128 58 L120 98 L100 98 Z" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Upward force arrow -->
-          <path d="M110 112 L110 102 M106 106 L110 102 L114 106" stroke="#1A73E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="110" y="13" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">WIDE OVERHAND (1.5× SHOULDER)</text>
-        `,
-        neutralPullup: `
-          <!-- Parallel neutral handles -->
-          <line x1="30" y1="20" x2="190" y2="20" stroke="#DADCE0" stroke-width="2.5" stroke-linecap="round"/>
-          <rect x="82" y="16" width="6" height="16" rx="2" fill="#1A73E8"/>
-          <rect x="132" y="16" width="6" height="16" rx="2" fill="#1A73E8"/>
-          <!-- Palms facing in arrows -->
-          <path d="M93 24 L101 24 M98 21 L101 24 L98 27" stroke="#1A73E8" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M127 24 L119 24 M122 21 L119 24 L122 27" stroke="#1A73E8" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Arms & torso -->
-          <path d="M85 32 L85 60 L96 60" stroke="#5F6368" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M135 32 L135 60 L124 60" stroke="#5F6368" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="110" cy="44" r="8.5" stroke="#202124" stroke-width="2"/>
-          <path d="M96 60 L124 60 L118 98 L102 98 Z" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2"/>
-          <text x="110" y="113" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">PALMS FACING IN · ELBOWS FORWARD</text>
-        `,
-        inclinePress: `
-          <!-- Floor & 30 deg angle arc -->
-          <line x1="30" y1="98" x2="190" y2="98" stroke="#DADCE0" stroke-width="2"/>
-          <path d="M80 98 A26 26 0 0 0 75 84" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="2 2"/>
-          <text x="86" y="92" font-family="JetBrains Mono" font-size="9" fill="#1A73E8">30°</text>
-          <!-- Incline bench -->
-          <line x1="50" y1="98" x2="112" y2="62" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="112" y1="62" x2="148" y2="82" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Lifter torso & head -->
-          <circle cx="116" cy="49" r="7.5" stroke="#202124" stroke-width="2"/>
-          <!-- Vertical press path -->
-          <line x1="102" y1="22" x2="102" y2="58" stroke="#1A73E8" stroke-width="2" stroke-dasharray="3 3"/>
-          <path d="M98 28 L102 22 L106 28" stroke="#1A73E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Dumbbell / Bar -->
-          <rect x="88" y="16" width="28" height="7" rx="3" fill="#1A73E8"/>
-          <text x="110" y="113" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">30° BENCH · VERTICAL FOREARMS</text>
-        `,
-        latPulldown: `
-          <!-- Pulley & Cable -->
-          <circle cx="110" cy="14" r="5" stroke="#202124" stroke-width="2"/>
-          <line x1="110" y1="19" x2="110" y2="38" stroke="#1A73E8" stroke-width="2" stroke-dasharray="3 2"/>
-          <!-- Handle -->
-          <line x1="84" y1="38" x2="136" y2="38" stroke="#1A73E8" stroke-width="3" stroke-linecap="round"/>
-          <!-- Downward arrow -->
-          <path d="M110 43 L110 56 M106 52 L110 56 L114 52" stroke="#1A73E8" stroke-width="2" stroke-linecap="round"/>
-          <!-- Seated torso (slight lean back) -->
-          <circle cx="106" cy="64" r="7.5" stroke="#202124" stroke-width="2"/>
-          <path d="M104 72 L96 100 L128 100" stroke="#5F6368" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="110" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">FULL STRETCH TOP · PULL TO UPPER CHEST</text>
-        `,
-        flatPress: `
-          <!-- Flat bench / Machine back pad -->
-          <line x1="42" y1="86" x2="172" y2="86" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="60" y1="86" x2="60" y2="102" stroke="#DADCE0" stroke-width="2.5"/>
-          <line x1="154" y1="86" x2="154" y2="102" stroke="#DADCE0" stroke-width="2.5"/>
-          <!-- Head & Torso -->
-          <circle cx="62" cy="74" r="7.5" stroke="#202124" stroke-width="2"/>
-          <line x1="72" y1="78" x2="124" y2="78" stroke="#5F6368" stroke-width="4" stroke-linecap="round"/>
-          <!-- Press path -->
-          <line x1="94" y1="26" x2="94" y2="72" stroke="#1A73E8" stroke-width="2" stroke-dasharray="3 3"/>
-          <path d="M90 32 L94 26 L98 32" stroke="#1A73E8" stroke-width="2" stroke-linecap="round"/>
-          <rect x="78" y="20" width="32" height="7" rx="3" fill="#1A73E8"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">SCAPULAE RETRACTED · 45° ELBOW TUCK</text>
-        `,
-        lateralRaise: `
-          <!-- Standing figure -->
-          <circle cx="110" cy="26" r="8" stroke="#202124" stroke-width="2"/>
-          <path d="M98 42 L122 42 L117 88 L103 88 Z" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
-          <!-- Raised arms to shoulder height -->
-          <line x1="98" y1="45" x2="46" y2="48" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="122" y1="45" x2="174" y2="48" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Dumbbells -->
-          <rect x="40" y="43" width="6" height="10" rx="2" fill="#202124"/>
-          <rect x="174" y="43" width="6" height="10" rx="2" fill="#202124"/>
-          <!-- Arc motion lines -->
-          <path d="M52 84 A48 48 0 0 1 46 54" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <path d="M168 84 A48 48 0 0 0 174 54" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <text x="110" y="109" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">30° SCAPULAR PLANE · LEAD WITH ELBOWS</text>
-        `,
-        overheadTri: `
-          <!-- Torso & Head -->
-          <circle cx="112" cy="48" r="8" stroke="#202124" stroke-width="2"/>
-          <line x1="112" y1="56" x2="108" y2="96" stroke="#5F6368" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Upper arm fixed overhead -->
-          <line x1="112" y1="60" x2="106" y2="26" stroke="#202124" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Forearm extending -->
-          <line x1="106" y1="26" x2="146" y2="20" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Extension arc -->
-          <path d="M84 44 A28 28 0 0 1 136 18" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <!-- Cable line -->
-          <line x1="54" y1="88" x2="84" y2="44" stroke="#DADCE0" stroke-width="2" stroke-dasharray="3 2"/>
-          <text x="110" y="113" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">ELBOWS HIGH · DEEP LONG-HEAD STRETCH</text>
-        `,
-        rdl: `
-          <!-- Floor -->
-          <line x1="30" y1="100" x2="190" y2="100" stroke="#DADCE0" stroke-width="2"/>
-          <!-- Slight knee bend & hinged torso -->
-          <path d="M112 100 L118 74 L94 56 L148 44" stroke="#202124" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="158" cy="41" r="7.5" stroke="#202124" stroke-width="2"/>
-          <!-- Horizontal hip push arrow -->
-          <path d="M86 56 L62 56 M68 52 L62 56 L68 60" stroke="#1A73E8" stroke-width="2" stroke-linecap="round"/>
-          <!-- Bar close to shins -->
-          <line x1="132" y1="48" x2="128" y2="82" stroke="#5F6368" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="128" cy="84" r="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">PUSH HIPS BACK · BAR SKIMS SHINS</text>
-        `,
-        splitSquat: `
-          <!-- Floor & Rear Bench -->
-          <line x1="25" y1="100" x2="195" y2="100" stroke="#DADCE0" stroke-width="2"/>
-          <rect x="44" y="72" width="32" height="28" rx="3" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/>
-          <!-- Rear leg elevated, front leg bent 90 deg -->
-          <path d="M74 72 L96 86 L108 58 L138 68 L138 100" stroke="#202124" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Slight forward torso lean for glute bias -->
-          <line x1="108" y1="58" x2="118" y2="30" stroke="#1A73E8" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="122" cy="21" r="7" stroke="#202124" stroke-width="2"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">SLIGHT FORWARD LEAN · DRIVE FRONT HEEL</text>
-        `,
-        legCurl: `
-          <!-- Machine Pad -->
-          <line x1="46" y1="56" x2="128" y2="56" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Thigh & Lower leg curling -->
-          <line x1="68" y1="50" x2="128" y2="50" stroke="#5F6368" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="128" y1="50" x2="144" y2="90" stroke="#1A73E8" stroke-width="3" stroke-linecap="round"/>
-          <!-- Curl arc -->
-          <path d="M168 62 A42 42 0 0 1 146 92" stroke="#1A73E8" stroke-width="2" stroke-dasharray="3 2"/>
-          <circle cx="144" cy="90" r="4.5" fill="#1A73E8"/>
-          <text x="110" y="112" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">LOCK HIPS DOWN · 2–3s ECCENTRIC</text>
-        `,
-        calfRaise: `
-          <!-- Step block -->
-          <rect x="76" y="84" width="68" height="16" rx="2" fill="#F8F9FA" stroke="#202124" stroke-width="2"/>
-          <!-- Vertical leg & foot on edge -->
-          <line x1="112" y1="24" x2="112" y2="74" stroke="#5F6368" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Foot stretched down vs raised -->
-          <path d="M112 74 L132 84" stroke="#1A73E8" stroke-width="3" stroke-linecap="round"/>
-          <!-- Up/down range arrow -->
-          <path d="M154 58 L154 88 M150 62 L154 58 L158 62 M150 84 L154 88 L158 84" stroke="#1A73E8" stroke-width="2" stroke-linecap="round"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">2s PAUSE AT BOTTOM STRETCH · FULL PEAK</text>
-        `,
-        hangingLegRaise: `
-          <!-- Bar -->
-          <line x1="60" y1="18" x2="160" y2="18" stroke="#202124" stroke-width="3" stroke-linecap="round"/>
-          <!-- Hanging body -->
-          <line x1="94" y1="18" x2="94" y2="66" stroke="#5F6368" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="94" cy="34" r="7" stroke="#202124" stroke-width="2"/>
-          <!-- Legs curling up -->
-          <path d="M94 66 L142 54" stroke="#1A73E8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M104 96 A44 44 0 0 0 144 58" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <text x="110" y="113" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">CURL PELVIS UP · NO SWINGING</text>
-        `,
-        ohp: `
-          <!-- 80 deg bench -->
-          <line x1="78" y1="98" x2="88" y2="42" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="78" y1="98" x2="132" y2="98" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Lifter -->
-          <circle cx="102" cy="48" r="7.5" stroke="#202124" stroke-width="2"/>
-          <line x1="100" y1="56" x2="94" y2="92" stroke="#5F6368" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Press up path -->
-          <line x1="108" y1="18" x2="108" y2="54" stroke="#1A73E8" stroke-width="2" stroke-dasharray="3 2"/>
-          <path d="M104 24 L108 18 L112 24" stroke="#1A73E8" stroke-width="2" stroke-linecap="round"/>
-          <rect x="96" y="12" width="24" height="6" rx="2" fill="#1A73E8"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">80° BENCH · ELBOWS SLIGHTLY FORWARD</text>
-        `,
-        chestRow: `
-          <!-- Chest Pad -->
-          <line x1="126" y1="98" x2="146" y2="46" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Torso leaning on pad -->
-          <circle cx="152" cy="34" r="7.5" stroke="#202124" stroke-width="2"/>
-          <line x1="142" y1="46" x2="120" y2="92" stroke="#5F6368" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Horizontal pull arrow -->
-          <line x1="74" y1="62" x2="122" y2="62" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M84 58 L74 62 L84 66" stroke="#1A73E8" stroke-width="2" stroke-linecap="round"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">FULL PROTRACTION · SQUEEZE SHOULDER BLADES</text>
-        `,
-        inclineCurl: `
-          <!-- 45 deg bench -->
-          <line x1="68" y1="98" x2="122" y2="48" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="128" cy="36" r="7.5" stroke="#202124" stroke-width="2"/>
-          <!-- Arm hanging behind torso -->
-          <line x1="112" y1="54" x2="112" y2="86" stroke="#5F6368" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Forearm curling up -->
-          <line x1="112" y1="86" x2="142" y2="72" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M126 94 A22 22 0 0 0 144 74" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">ARMS BEHIND TORSO · ELBOWS PINNED</text>
-        `,
-        ropePushdown: `
-          <!-- Cable from top -->
-          <line x1="110" y1="12" x2="110" y2="48" stroke="#DADCE0" stroke-width="2" stroke-dasharray="3 2"/>
-          <!-- Lifter torso -->
-          <circle cx="84" cy="32" r="7.5" stroke="#202124" stroke-width="2"/>
-          <line x1="84" y1="40" x2="84" y2="96" stroke="#5F6368" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Upper arm pinned, forearm pushing down -->
-          <line x1="84" y1="48" x2="88" y2="72" stroke="#202124" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="88" y1="72" x2="116" y2="88" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Downward arc -->
-          <path d="M118 54 A30 30 0 0 1 118 86" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <text x="110" y="113" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">ELBOWS PINNED · FLARE ROPE AT BOTTOM</text>
-        `,
-        squat: `
-          <!-- Floor -->
-          <line x1="30" y1="100" x2="190" y2="100" stroke="#DADCE0" stroke-width="2"/>
-          <!-- Squatting figure -->
-          <circle cx="116" cy="30" r="7.5" stroke="#202124" stroke-width="2"/>
-          <path d="M110 38 L92 70 L126 74 L120 100" stroke="#202124" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Bar on upper back -->
-          <circle cx="108" cy="40" r="5" fill="#1A73E8"/>
-          <!-- Vertical bar path -->
-          <line x1="108" y1="46" x2="108" y2="98" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">MID-FOOT BAR PATH · CONTROLLED DEPTH</text>
-        `,
-        hipThrust: `
-          <!-- Bench & Floor -->
-          <rect x="40" y="64" width="30" height="36" rx="3" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/>
-          <line x1="25" y1="100" x2="195" y2="100" stroke="#DADCE0" stroke-width="2"/>
-          <!-- Tabletop bridge -->
-          <circle cx="62" cy="54" r="7" stroke="#202124" stroke-width="2"/>
-          <path d="M70 64 L138 64 L138 100" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Barbell on hips -->
-          <circle cx="108" cy="58" r="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2"/>
-          <!-- Upward hip drive arrow -->
-          <path d="M108 86 L108 72 M104 76 L108 72 L112 76" stroke="#1A73E8" stroke-width="2" stroke-linecap="round"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">VERTICAL SHINS · 1s PAUSE AT LOCKOUT</text>
-        `,
-        walkingLunge: `
-          <!-- Floor -->
-          <line x1="25" y1="100" x2="195" y2="100" stroke="#DADCE0" stroke-width="2"/>
-          <!-- Stride -->
-          <path d="M74 100 L86 84 L106 58 L138 72 L138 100" stroke="#202124" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="106" y1="58" x2="110" y2="30" stroke="#1A73E8" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="110" cy="21" r="7" stroke="#202124" stroke-width="2"/>
-          <text x="110" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">LONG STRIDE · SOFT BACK-KNEE TOUCH</text>
-        `,
-        rearDelt: `
-          <!-- Top-down view of shoulders & arms pulling wide -->
-          <ellipse cx="110" cy="64" rx="22" ry="12" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
-          <circle cx="110" cy="64" r="7" stroke="#202124" stroke-width="2"/>
-          <!-- Wide pull arms -->
-          <line x1="90" y1="62" x2="46" y2="48" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="130" y1="62" x2="174" y2="48" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Sweep arcs -->
-          <path d="M84 26 A46 46 0 0 0 46 46" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <path d="M136 26 A46 46 0 0 1 174 46" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <text x="110" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">SWEEP WIDE · KEEP TRAPS RELAXED</text>
-        `,
-        hammerCurl: `
-          <!-- Standing figure -->
-          <circle cx="88" cy="28" r="7.5" stroke="#202124" stroke-width="2"/>
-          <line x1="88" y1="36" x2="88" y2="96" stroke="#5F6368" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Upper arm vertical, forearm curling with neutral thumb-up grip -->
-          <line x1="88" y1="46" x2="88" y2="76" stroke="#202124" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="88" y1="76" x2="126" y2="58" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Cable -->
-          <line x1="146" y1="98" x2="126" y2="58" stroke="#DADCE0" stroke-width="2" stroke-dasharray="3 2"/>
-          <text x="110" y="113" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5F6368">THUMBS-UP NEUTRAL GRIP · FULL CONTROL</text>
-        `
-      };
+const P = (pts, c = "bd") => `<polyline class="${c}" points="${pts}"/>`;
+const Hd = (x, y) => `<circle class="hd" cx="${x}" cy="${y}" r="8.5"/>`;
+const G = (s) => `<g class="gh">${s}</g>`;
+const Floor = (y = 136, x1 = 20, x2 = 220) => `<line class="fl" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`;
+const Pad = (x, y, w, h) => `<rect class="pad" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`;
+const Dot = (x, y, r = 6) => `<circle class="hif" cx="${x}" cy="${y}" r="${r}"/>`;
+const Lbl = (x, y, t, a = "middle") => `<text class="lbl" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
 
-      return baseOpen + (diagrams[type] || diagrams.inclinePress) + baseClose;
-    }
+function head(x0, y0, x1, y1) {
+  const a = Math.atan2(y1 - y0, x1 - x0), s = 7, w = 4.5;
+  const bx = x1 - s * Math.cos(a), by = y1 - s * Math.sin(a);
+  const px = -Math.sin(a) * w, py = Math.cos(a) * w;
+  return `<polygon class="ar" points="${x1},${y1} ${bx + px},${by + py} ${bx - px},${by - py}"/>`;
+}
+// straight arrow
+const Arw = (x0, y0, x1, y1) => `<line class="mv" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"/>` + head(x0, y0, x1, y1);
+// curved arrow (quadratic)
+const Crv = (x0, y0, cx, cy, x1, y1) => `<path class="mv dash" d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}"/>` + head(cx, cy, x1, y1);
+
+// dumbbell centred on (x,y); vertical=true for front-view hands
+function Db(x, y, vertical = false) {
+  return vertical
+    ? `<line class="eq" x1="${x}" y1="${y - 7}" x2="${x}" y2="${y + 7}"/><rect class="eqf" x="${x - 5}" y="${y - 10}" width="10" height="5" rx="1.5"/><rect class="eqf" x="${x - 5}" y="${y + 5}" width="10" height="5" rx="1.5"/>`
+    : `<line class="eq" x1="${x - 8}" y1="${y}" x2="${x + 8}" y2="${y}"/><rect class="eqf" x="${x - 11}" y="${y - 5}" width="5" height="10" rx="1.5"/><rect class="eqf" x="${x + 6}" y="${y - 5}" width="5" height="10" rx="1.5"/>`;
+}
+const Plate = (x, y, r = 13) => `<circle class="plate" cx="${x}" cy="${y}" r="${r}"/><circle class="eqf" cx="${x}" cy="${y}" r="2.5"/>`;
+
+// Front-view torso (trapezoid)
+const FTorso = (cx, top, bot, wTop = 18, wBot = 10) =>
+  `<polygon class="tf" points="${cx - wTop},${top} ${cx + wTop},${top} ${cx + wBot},${bot} ${cx - wBot},${bot}"/>`;
+
+const DIAGRAMS = {
+  widePullup: {
+    cap: "Wide overhand grip (~1.5× shoulders) · elbows drive to ribs",
+    body: `
+      <line class="eq" x1="28" y1="18" x2="212" y2="18"/>
+      ${G(P("66,18 102,74") + P("174,18 138,74") + Hd(120, 60))}
+      ${P("66,18 80,58 102,50")}${P("174,18 160,58 138,50")}
+      ${FTorso(120, 48, 94)}
+      <polygon class="hif o" points="105,54 135,54 127,82 113,82"/>
+      ${P("114,94 111,118 113,140")}${P("126,94 129,118 127,140")}
+      ${Hd(120, 34)}
+      ${Arw(200, 110, 200, 64)}
+      <line class="dim" x1="66" y1="8" x2="174" y2="8"/>${Lbl(120, 6, "1.5× SHOULDER")}`,
+  },
+  neutralPullup: {
+    cap: "Palms facing in · elbows forward · chest to handles",
+    body: `
+      <line class="eq" x1="40" y1="20" x2="200" y2="20"/>
+      <circle class="eqf" cx="130" cy="20" r="4"/>
+      ${G(P("130,22 126,66", "bd") + P("126,66 122,110", "bd tr") + Hd(122, 52))}
+      ${P("108,74 110,100 100,124 106,128", "bd far")}
+      ${P("112,32 108,76", "bd tr")}
+      <line class="hi tr" x1="112" y1="36" x2="110" y2="56"/>
+      ${P("108,76 114,100 102,124 108,128")}
+      ${P("130,22 126,44 112,32")}
+      ${Hd(108, 16)}
+      ${Arw(160, 112, 160, 66)}`,
+  },
+  inclinePress: {
+    cap: "30° bench · forearms vertical · press over upper chest",
+    body: `
+      ${Floor()}
+      <line class="eq thin" x1="88" y1="112" x2="88" y2="136"/><line class="eq thin" x1="156" y1="88" x2="156" y2="136"/>
+      ${Pad(58, 108, 56, 8)}
+      <polygon class="pad" points="110,108 172,72 176,79 114,115"/>
+      <path class="dim" d="M136 112 A26 26 0 0 0 133 99"/>${Lbl(148, 108, "30°")}
+      ${G(P("160,74 150,92 150,70") + Db(150, 68))}
+      ${P("112,102 84,98 80,128 72,132")}
+      ${P("114,102 160,74", "bd tr")}
+      <line class="hi tr" x1="144" y1="84" x2="158" y2="76"/>
+      ${P("160,74 159,52 158,30")}${Db(158, 28)}
+      ${Hd(173, 64)}
+      ${Arw(186, 70, 186, 30)}`,
+  },
+  latPulldown: {
+    cap: "Full stretch at top · slight lean back · pull to upper chest",
+    body: `
+      ${Floor()}
+      <circle class="ring" cx="122" cy="8" r="5"/>
+      <line class="eq thin" x1="122" y1="13" x2="122" y2="60"/>
+      ${Pad(88, 100, 46, 8)}<line class="eq thin" x1="110" y1="108" x2="110" y2="136"/>
+      <circle class="eqf" cx="146" cy="90" r="5"/>
+      ${G(P("106,54 112,32 118,16") + `<line class="eq" x1="106" y1="16" x2="134" y2="16"/>`)}
+      ${P("116,96 144,98 146,128 154,132")}
+      ${P("116,96 106,54", "bd tr")}
+      <line class="hi tr" x1="108" y1="62" x2="112" y2="80"/>
+      ${P("106,54 98,76 120,62")}
+      <line class="eq" x1="110" y1="60" x2="134" y2="60"/>
+      ${Hd(108, 40)}
+      ${Arw(150, 22, 150, 54)}`,
+  },
+  flatPress: {
+    cap: "Handles at mid-chest · shoulder blades pinned to pad",
+    body: `
+      ${Floor()}
+      ${Pad(72, 44, 10, 62)}${Pad(72, 100, 52, 8)}
+      <line class="eq thin" x1="98" y1="108" x2="98" y2="136"/>
+      <line class="eq thin" x1="150" y1="20" x2="150" y2="136"/>
+      ${G(P("90,58 82,76 104,66") + `<line class="eq" x1="104" y1="58" x2="104" y2="74"/>`)}
+      ${P("90,96 122,98 124,130 132,132")}
+      ${P("90,96 90,56", "bd tr")}
+      <line class="hi tr" x1="90" y1="60" x2="90" y2="74"/>
+      ${P("90,58 113,62 136,62")}
+      <line class="eq" x1="136" y1="54" x2="136" y2="70"/>
+      <line class="eq thin" x1="136" y1="62" x2="150" y2="30"/>
+      ${Hd(93, 42)}
+      ${Arw(108, 84, 140, 84)}`,
+  },
+  lateralRaise: {
+    cap: "Front view · ~30° forward (scapular plane) · lead with elbows",
+    body: `
+      ${Floor()}
+      ${G(P("102,46 96,70 95,92") + P("138,46 144,70 145,92") + Db(95, 96, true) + Db(145, 96, true))}
+      ${FTorso(120, 42, 84)}
+      ${P("114,84 112,134")}${P("126,84 128,134")}
+      ${P("102,46 79,50 57,54")}${P("138,46 161,50 183,54")}
+      ${Db(55, 54, true)}${Db(185, 54, true)}
+      ${Dot(103, 46)}${Dot(137, 46)}
+      ${Hd(120, 27)}
+      ${Crv(90, 100, 58, 94, 54, 68)}${Crv(150, 100, 182, 94, 186, 68)}`,
+  },
+  overheadTri: {
+    cap: "Elbows high by ears · forearms fold behind head for long-head stretch",
+    body: `
+      ${Floor()}
+      <circle class="ring" cx="44" cy="28" r="5"/>
+      ${G(P("138,24 118,36") + `<line class="eq thin" x1="118" y1="36" x2="48" y2="28"/>`)}
+      ${P("112,90 98,112 88,132 96,136", "bd far")}
+      ${P("112,90 128,112 132,136 142,136")}
+      ${P("112,90 124,46", "bd tr")}
+      ${P("124,46 138,24", "bd hi")}${P("138,24 154,8")}
+      <line class="eq thin" x1="154" y1="8" x2="48" y2="28"/>
+      ${Hd(132, 36)}
+      ${Crv(116, 40, 136, 52, 160, 14)}`,
+  },
+  rdl: {
+    cap: "Soft knees · push hips back · bar skims thighs & shins",
+    body: `
+      ${Floor()}
+      ${G(P("118,82 121,108 120,134") + P("118,82 120,38", "bd tr") + P("120,40 122,84") + Hd(122, 24))}
+      ${P("94,78 118,106 120,134 130,136", "bd")}
+      <line class="hi" x1="96" y1="80" x2="114" y2="101"/>
+      ${P("94,78 132,58", "bd tr")}
+      ${P("132,58 129,82 126,104")}
+      ${Plate(126, 110)}
+      ${Hd(144, 52)}
+      ${Arw(90, 66, 64, 66)}
+      <line class="dim" x1="128" y1="70" x2="128" y2="96"/>`,
+  },
+  splitSquat: {
+    cap: "Rear foot on bench · slight forward lean · drive through front foot",
+    body: `
+      ${Floor()}
+      ${Pad(32, 96, 46, 10)}<line class="eq thin" x1="55" y1="106" x2="55" y2="136"/>
+      ${P("104,92 92,124 70,96 58,94", "bd far")}
+      ${P("104,92 134,100 136,134 146,136")}
+      <line class="hi" x1="106" y1="93" x2="130" y2="99"/>
+      ${P("104,92 118,50", "bd tr")}
+      ${P("118,50 116,74 116,94")}${Db(116, 98)}
+      ${Hd(122, 36)}
+      ${Arw(162, 108, 162, 74)}`,
+  },
+  legCurl: {
+    cap: "Knee lined up with pivot · thigh locked · 2–3 s lowering",
+    body: `
+      ${Floor()}
+      ${Pad(62, 40, 10, 66)}${Pad(64, 102, 62, 8)}
+      <line class="eq thin" x1="96" y1="110" x2="96" y2="136"/>
+      ${G(P("120,98 154,98") + `<circle class="eqf" cx="156" cy="106" r="5"/>`)}
+      ${P("82,96 120,96", "bd")}
+      <line class="hi" x1="84" y1="96" x2="116" y2="96"/>
+      <rect class="eqf" x="104" y="84" width="18" height="6" rx="3"/>
+      ${P("120,96 110,128 118,132")}
+      <circle class="eqf" cx="104" cy="130" r="5"/>
+      ${P("82,96 76,54", "bd tr")}${P("76,56 84,76 100,88")}
+      ${Hd(78, 40)}<circle class="ring" cx="120" cy="96" r="3"/>
+      ${Crv(162, 110, 156, 136, 116, 140)}`,
+  },
+  calfRaise: {
+    cap: "Balls of feet on edge · 2 s pause in the bottom stretch",
+    body: `
+      ${Floor()}
+      ${Pad(116, 112, 60, 24)}
+      ${G(P("114,98 112,122 126,113"))}
+      ${P("112,52 114,76 112,100 126,112")}
+      <line class="hi" x1="114" y1="78" x2="112" y2="98"/>
+      ${P("112,52 112,22", "bd tr")}${P("112,24 116,40 118,56")}
+      ${Hd(113, 10)}
+      <line class="mv" x1="90" y1="96" x2="90" y2="124"/>${head(90, 110, 90, 90)}${head(90, 110, 90, 130)}`,
+  },
+  hangingLegRaise: {
+    cap: "Curl pelvis toward ribs · no swing · lower under control",
+    body: `
+      <line class="eq" x1="60" y1="12" x2="180" y2="12"/>
+      ${G(P("108,96 108,120 108,144"))}
+      ${P("110,14 108,56")}
+      ${P("108,56 110,96", "bd tr")}
+      <line class="hi tr" x1="109" y1="74" x2="110" y2="94"/>
+      ${P("110,96 140,88 166,78 172,70")}
+      ${Hd(118, 46)}
+      ${Crv(116, 146, 166, 138, 176, 88)}`,
+  },
+  ohp: {
+    cap: "Bench ~80° · elbows slightly forward · press from ear level",
+    body: `
+      ${Floor()}
+      <polygon class="pad" points="78,104 88,34 96,35 86,105"/>${Pad(82, 100, 50, 8)}
+      <line class="eq thin" x1="106" y1="108" x2="106" y2="136"/>
+      ${G(P("104,52 114,70 114,46") + Db(114, 44))}
+      ${P("98,96 130,98 132,130 140,132")}
+      ${P("98,96 104,52", "bd tr")}
+      ${P("104,52 106,30 108,10")}${Db(108, 8)}
+      ${Dot(104, 52)}
+      ${Hd(108, 38)}
+      ${Arw(136, 52, 136, 14)}`,
+  },
+  chestRow: {
+    cap: "Chest on pad · let shoulder blades reach · row & squeeze",
+    body: `
+      ${Floor()}
+      <polygon class="pad" points="70,110 150,62 154,69 74,117"/>
+      <line class="eq thin" x1="90" y1="104" x2="90" y2="136"/><line class="eq thin" x1="138" y1="76" x2="138" y2="136"/>
+      ${G(P("142,64 144,88 146,110") + Db(146, 114))}
+      ${P("80,98 68,118 56,134 64,138")}
+      ${P("80,98 142,62", "bd tr")}
+      <line class="hi tr" x1="126" y1="72" x2="140" y2="64"/>
+      ${P("142,62 122,56 124,80")}${Db(124, 84)}
+      ${Hd(156, 56)}
+      ${Arw(166, 112, 166, 76)}`,
+  },
+  inclineCurl: {
+    cap: "45° bench · arms hang behind torso · elbows stay pinned",
+    body: `
+      ${Floor()}
+      <polygon class="pad" points="98,106 58,66 64,60 104,100"/>${Pad(96, 100, 42, 8)}
+      <line class="eq thin" x1="112" y1="108" x2="112" y2="136"/>
+      ${G(P("72,86 72,108") + Db(72, 112))}
+      ${P("102,96 134,98 136,130 144,132")}
+      ${P("102,96 72,62", "bd tr")}
+      ${P("72,62 72,86", "bd hi")}${P("72,86 90,72")}${Db(92, 70)}
+      ${Hd(64, 48)}
+      ${Crv(78, 116, 104, 104, 100, 76)}`,
+  },
+  ropePushdown: {
+    cap: "Elbows pinned to sides · split the rope at lockout",
+    body: `
+      ${Floor()}
+      <line class="eq thin" x1="172" y1="6" x2="172" y2="136"/><circle class="ring" cx="166" cy="12" r="5"/>
+      ${G(P("118,70 138,60") + `<line class="eq thin" x1="138" y1="60" x2="164" y2="14"/>`)}
+      ${P("110,88 104,112 100,134 108,136", "bd far")}
+      ${P("110,88 114,112 112,136 122,136")}
+      ${P("110,88 118,46", "bd tr")}
+      ${P("118,46 118,70", "bd hi")}${P("118,70 124,92")}
+      <line class="eq thin" x1="124" y1="92" x2="164" y2="14"/>
+      <polyline class="eq thin" points="118,100 124,92 130,100"/>
+      ${Hd(124, 32)}
+      ${Crv(142, 66, 144, 86, 132, 98)}`,
+  },
+  squat: {
+    cap: "Bar over mid-foot · brace · heels elevated helps long femurs",
+    body: `
+      ${Floor()}
+      ${G(P("126,134 126,106 124,74", "bd") + P("124,74 128,32", "bd tr") + Hd(134, 16))}
+      ${P("106,102 142,98 126,132 136,136")}
+      <line class="hi" x1="108" y1="102" x2="138" y2="98"/>
+      ${P("106,102 132,60", "bd tr")}
+      ${Plate(124, 68, 9)}
+      ${Hd(144, 46)}
+      <line class="dim" x1="128" y1="40" x2="128" y2="132"/>`,
+  },
+  hipThrust: {
+    cap: "Shins vertical at top · ribs down · 1 s squeeze at lockout",
+    body: `
+      ${Floor()}
+      ${Pad(30, 98, 50, 14)}<line class="eq thin" x1="55" y1="112" x2="55" y2="136"/>
+      ${G(P("82,96 112,122", "bd tr") + P("112,122 156,100"))}
+      ${P("82,96 124,96", "bd tr")}
+      ${P("124,96 156,98 156,134 166,136")}
+      ${Dot(122, 100, 8)}
+      ${Plate(124, 82, 12)}
+      ${Hd(70, 90)}
+      ${Arw(102, 128, 102, 106)}`,
+  },
+  walkingLunge: {
+    cap: "Long stride · torso tall · back knee hovers above floor",
+    body: `
+      ${Floor()}
+      ${P("116,100 104,130 78,128 70,136", "bd far")}
+      ${P("116,100 148,102 150,134 160,136")}
+      <line class="hi" x1="118" y1="100" x2="144" y2="102"/>
+      ${P("116,100 118,56", "bd tr")}
+      ${P("118,56 118,78 118,98")}${Db(118, 102)}
+      ${Hd(120, 42)}
+      ${Arw(140, 30, 184, 30)}`,
+  },
+  rearDelt: {
+    cap: "Back view · cables crossed · sweep wide, traps relaxed",
+    body: `
+      ${Floor()}
+      <line class="eq thin" x1="26" y1="20" x2="26" y2="136"/><line class="eq thin" x1="214" y1="20" x2="214" y2="136"/>
+      <circle class="ring" cx="26" cy="46" r="4"/><circle class="ring" cx="214" cy="46" r="4"/>
+      ${G(P("102,46 116,58") + P("138,46 124,58"))}
+      <line class="eq thin" x1="56" y1="50" x2="210" y2="46"/>
+      <line class="eq thin" x1="184" y1="50" x2="30" y2="46"/>
+      ${FTorso(120, 42, 84)}
+      ${P("114,84 112,134")}${P("126,84 128,134")}
+      ${P("102,46 80,46 56,50")}${P("138,46 160,46 184,50")}
+      ${Dot(103, 46)}${Dot(137, 46)}
+      ${Hd(120, 27)}
+      ${Crv(108, 66, 72, 74, 58, 60)}${Crv(132, 66, 168, 74, 182, 60)}`,
+  },
+  hammerCurl: {
+    cap: "Thumbs-up grip · elbows pinned · smooth full range",
+    body: `
+      ${Floor()}
+      <circle class="ring" cx="172" cy="130" r="5"/>
+      ${G(P("118,68 120,90"))}
+      ${P("116,86 112,110 110,134 120,136", "bd far")}
+      ${P("116,86 118,110 118,136 128,136")}
+      ${P("116,86 118,44", "bd tr")}
+      ${P("118,46 118,68")}${P("118,68 134,54", "bd hi")}
+      <line class="eq thin" x1="134" y1="54" x2="168" y2="128"/>
+      <line class="eq" x1="134" y1="48" x2="134" y2="60"/>
+      ${Hd(120, 30)}
+      ${Crv(126, 94, 144, 86, 140, 62)}`,
+  },
+};
+
+function getDiagramSVG(type) {
+  const d = DIAGRAMS[type] || DIAGRAMS.inclinePress;
+  return `<svg viewBox="0 0 240 150" class="diagram" role="img" aria-label="${d.cap}" xmlns="http://www.w3.org/2000/svg">${d.body}</svg><p class="dcap">${d.cap}</p>`;
+}

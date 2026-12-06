@@ -71,3 +71,9 @@ function render() { renderTabs(); renderDay(); }
 
 window.addEventListener("hashchange", () => { activeDay = dayFromHash(); openIdx = null; render(); window.scrollTo({ top: 0 }); });
 render();
+
+// Lift the header with a shadow once the page scrolls.
+const hdr = document.querySelector(".site-header");
+const onScroll = () => hdr.classList.toggle("raised", window.scrollY > 4);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
