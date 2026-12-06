@@ -1,0 +1,73 @@
+// Rendering. Selected day is kept in the URL hash (#day3) so days are linkable.
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function dayFromHash() {
+  const m = location.hash.match(/^#day(\d)$/);
+  const n = m ? +m[1] : 1;
+  return PLAN.some((d) => d.dayNum === n) ? n : 1;
+}
+
+let activeDay = dayFromHash();
+let openIdx = null;
+
+function renderTabs() {
+  const nav = document.getElementById("day-tabs");
+  nav.innerHTML = PLAN.map((d) => `
+    <button type="button" role="tab" class="tab${d.dayNum === activeDay ? " active" : ""}"
+      aria-selected="${d.dayNum === activeDay}" data-day="${d.dayNum}">
+      <span>${esc(d.tabLabel)}</span><small>${esc(d.tabSub)}</small>
+    </button>`).join("");
+  nav.querySelectorAll("button").forEach((b) =>
+    b.addEventListener("click", () => {
+      location.hash = "day" + b.dataset.day; // triggers hashchange
+    })
+  );
+}
+
+function renderDay() {
+  const day = PLAN.find((d) => d.dayNum === activeDay);
+  document.getElementById("day-kicker").textContent = day.kicker;
+  document.getElementById("day-title").textContent = day.title;
+  document.getElementById("day-optional").hidden = !day.optional;
+  document.getElementById("day-note").hidden = !day.optional;
+
+  document.getElementById("exercise-list").innerHTML = day.exercises.map((ex, i) => {
+    const open = openIdx === i;
+    return `
+    <article class="card${open ? " open" : ""}">
+      <button type="button" class="row" aria-expanded="${open}" data-i="${i}">
+        <span class="num">0${i + 1}</span>
+        <span class="info">
+          <span class="name">${esc(ex.name)}</span>
+          <span class="meta"><span class="tag">${esc(ex.muscle)}</span>${ex.subNote ? `<span class="sub">${esc(ex.subNote)}</span>` : ""}</span>
+        </span>
+        <span class="sets">${esc(ex.setsReps)}</span>
+        <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="panel"><div class="panel-inner"><div class="detail">
+        <div class="diagram-box">${getDiagramSVG(ex.diagram)}</div>
+        <div>
+          <h3>Key form cues (6'5" frame)</h3>
+          <ul>${ex.cues.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+          <div class="links">
+            <a class="btn primary" href="${ytSearch(ex.tutorialQuery)}" target="_blank" rel="noopener noreferrer">▶ Form tutorial</a>
+            <a class="btn" href="${ytSearch(ex.shortsQuery)}" target="_blank" rel="noopener noreferrer">Quick Shorts demo</a>
+          </div>
+        </div>
+      </div></div></div>
+    </article>`;
+  }).join("");
+
+  document.querySelectorAll("#exercise-list .row").forEach((b) =>
+    b.addEventListener("click", () => {
+      const i = +b.dataset.i;
+      openIdx = openIdx === i ? null : i;
+      renderDay();
+    })
+  );
+}
+
+function render() { renderTabs(); renderDay(); }
+
+window.addEventListener("hashchange", () => { activeDay = dayFromHash(); openIdx = null; render(); window.scrollTo({ top: 0 }); });
+render();

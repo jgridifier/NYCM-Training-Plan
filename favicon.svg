@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NYCM Training Plan logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A73E8"/>
+      <stop offset="1" stop-color="#0B3D91"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <!-- skyline -->
+  <path d="M8 40h6v-8h5v8h4V24h6v16h5v-10h5v10h4v-6h7v6h4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"/>
+  <!-- barbell -->
+  <rect x="9" y="42" width="46" height="3" rx="1.5" fill="#fff"/>
+  <rect x="12" y="36" width="5" height="15" rx="1.5" fill="#FF6A13"/>
+  <rect x="47" y="36" width="5" height="15" rx="1.5" fill="#FF6A13"/>
+  <rect x="18" y="38" width="3" height="11" rx="1" fill="#fff"/>
+  <rect x="43" y="38" width="3" height="11" rx="1" fill="#fff"/>
+  <!-- NYCM -->
+  <text x="32" y="19" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="1" fill="#fff">NYCM</text>
+</svg>
