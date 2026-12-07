@@ -90,7 +90,8 @@
               "Keep your elbows locked in place—only the elbow joint should move."
             ],
             tutorialQuery: "cable overhead triceps extension proper form",
-            shortsQuery: "overhead cable triceps extension form #shorts"
+            shortsQuery: "overhead cable triceps extension form #shorts",
+            reelUrl: "https://www.instagram.com/reel/DXAZuSOCsCT/"
           }
         ]
       },
