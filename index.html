@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta property="og:title" content="NYCM Training Plan" />
-  <meta property="og:description" content="6-week lean bulk + marathon mileage. 4–5 day split with form cues." />
+  <meta property="og:description" content="6-week lean bulk: 5 gym days (4 hard, 1 easier) alongside marathon mileage." />
   <meta property="og:image" content="icons/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="assets/style.css" />
@@ -27,13 +27,14 @@
         <img src="assets/logo.svg" alt="" width="44" height="44" />
         <div>
           <h1>NYCM Training Plan</h1>
-          <p>6-Week Lean Bulk · 4–5 Day Split · 6'5" Hypertrophy Reference</p>
+          <p>6-Week Lean Bulk · 5-Day Split · 6'5" Hypertrophy Reference</p>
         </div>
       </div>
       <div class="chips">
         <span class="chip">Daily: <b>50 push-ups</b> (30–65)</span>
         <span class="chip">Running: <b>30–50 mpw</b></span>
-        <span class="chip accent">Target: <b>3,250–3,500 kcal · 185–200 g protein</b></span>
+        <span class="chip">Rest: <b>Wed · Sun</b></span>
+        <span class="chip accent">Target: <b>~0.5 lb/wk gain · 190–215 g protein</b></span>
       </div>
       <nav id="day-tabs" aria-label="Workout days" role="tablist"></nav>
     </div>
@@ -43,10 +44,10 @@
     <div class="day-head">
       <div class="kicker-row">
         <span id="day-kicker" class="kicker"></span>
-        <span id="day-optional" class="pill" hidden>Optional</span>
+        <span id="day-intensity" class="pill" hidden></span>
       </div>
       <h2 id="day-title"></h2>
-      <p id="day-note" class="note" hidden>Running a 4-day week? Skip Day 3 and add 2 sets of incline curls + 2 sets of rope pushdowns to Day 1 or Day 5.</p>
+      <p id="day-note" class="note" hidden></p>
     </div>
     <div id="exercise-list"></div>
     <footer>Tap any exercise for the form diagram, cues and YouTube demos.</footer>

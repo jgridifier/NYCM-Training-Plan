@@ -28,8 +28,13 @@ function renderDay() {
   const day = PLAN.find((d) => d.dayNum === activeDay);
   document.getElementById("day-kicker").textContent = day.kicker;
   document.getElementById("day-title").textContent = day.title;
-  document.getElementById("day-optional").hidden = !day.optional;
-  document.getElementById("day-note").hidden = !day.optional;
+  const pill = document.getElementById("day-intensity");
+  pill.hidden = !day.intensity;
+  pill.textContent = day.intensity === "easy" ? "Easier day" : "Hard day";
+  pill.className = "pill " + (day.intensity || "");
+  const note = document.getElementById("day-note");
+  note.hidden = !day.note;
+  note.textContent = day.note || "";
 
   document.getElementById("exercise-list").innerHTML = day.exercises.map((ex, i) => {
     const open = openIdx === i;
