@@ -4,6 +4,15 @@ const TARGETS = { kcal: 3500, protein: [210, 250] };
 
 const LOG = [
   {
+    date: "2026-12-09",
+    label: "",
+    items: [
+      { name: "Plain Non-Fat Greek Yogurt (Whole Foods)", portion: "16 oz (\u00bd of 32 oz tub)", kcal: 267, p: 45, c: 16, sugar: 0, f: 0 },
+      { name: "Honey", portion: "2 Tbsp", kcal: 128, p: 0, c: 34, sugar: 34, f: 0 }
+    ],
+    notes: []
+  },
+  {
     date: "2026-12-08",
     label: "Post-lift day",
     items: [
