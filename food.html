@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Log · NYCM Training Plan</title>
+  <meta name="description" content="Daily food log with calories, protein, carbs, fat and added sugar." />
+  <meta name="theme-color" content="#1A73E8" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" width="44" height="44" />
+        <div>
+          <h1>NYCM Training Plan</h1>
+          <p>Daily food log · calories & macros</p>
+        </div>
+      </div>
+      <nav class="sitenav" aria-label="Pages">
+        <a href="./">Training plan</a>
+        <a href="food.html"  aria-current="page">Food log</a>
+      </nav>
+      <nav id="date-tabs" aria-label="Log dates" role="tablist"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="day-head">
+      <span id="day-kicker" class="kicker"></span>
+      <h2>Food log</h2>
+    </div>
+    <section id="summary" class="summary" aria-label="Daily totals"></section>
+    <div id="items"></div>
+    <section id="notes" class="rules" hidden></section>
+    <footer>Figures are estimates. Add new days in <code>assets/food.js</code>.</footer>
+  </main>
+
+  <script src="assets/food.js"></script>
+  <script src="assets/food-app.js"></script>
+</body>
+</html>
