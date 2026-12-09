@@ -1,6 +1,6 @@
 # NYCM Training Plan
 
-Static GitHub Pages site for my 6-week lean bulk strength plan (4–5 day split) alongside marathon mileage.
+Static GitHub Pages site for my 12-week lean bulk strength plan (5-day split) alongside marathon mileage.
 
 - Edit the plan in `assets/plan.js`; form diagrams live in `assets/diagrams.js`.
 - Day is linkable via URL hash, e.g. `#day3`.

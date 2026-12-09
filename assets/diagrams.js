@@ -297,6 +297,37 @@ const DIAGRAMS = {
       ${Hd(120, 42)}
       ${Arw(140, 30, 184, 30)}`,
   },
+  cableFly: {
+    cap: "Seated, slight elbow bend · hug forward · 2 s stretch at the open position",
+    body: `
+      ${Floor()}
+      <line class="eq thin" x1="26" y1="30" x2="26" y2="136"/><line class="eq thin" x1="214" y1="30" x2="214" y2="136"/>
+      <circle class="ring" cx="26" cy="64" r="4"/><circle class="ring" cx="214" cy="64" r="4"/>
+      ${Pad(96, 102, 48, 8)}
+      ${P("110,110 108,134")}${P("130,110 132,134")}
+      ${G(P("102,60 70,62 46,66") + P("138,60 170,62 194,66") + Db(46, 66, true) + Db(194, 66, true))}
+      ${FTorso(120, 46, 100, 18, 12)}
+      <polygon class="hif o" points="104,52 136,52 132,70 108,70"/>
+      ${P("102,56 110,74 118,88")}${P("138,56 130,74 122,88")}
+      <line class="eq thin" x1="26" y1="64" x2="118" y2="88"/><line class="eq thin" x1="214" y1="64" x2="122" y2="88"/>
+      ${Hd(120, 30)}
+      ${Crv(66, 80, 84, 96, 100, 96)}${Crv(174, 80, 156, 96, 140, 96)}`,
+  },
+  skullCrusher: {
+    cap: "Upper arms fixed · lower the bar toward forehead · extend to lockout",
+    body: `
+      ${Floor()}
+      ${Pad(44, 100, 120, 9)}<line class="eq thin" x1="62" y1="109" x2="62" y2="136"/><line class="eq thin" x1="148" y1="109" x2="148" y2="136"/>
+      ${G(P("78,50 54,66") + `<line class="eq" x1="54" y1="56" x2="54" y2="76"/>`)}
+      ${P("124,94 150,86 158,112 160,134")}
+      ${P("66,94 124,94", "bd tr")}
+      <line class="hi" x1="98" y1="94" x2="122" y2="94"/>
+      ${P("80,92 80,52", "bd tr")}
+      ${P("80,52 80,22", "bd hi")}
+      <line class="eq" x1="70" y1="20" x2="90" y2="20"/><rect class="eqf" x="66" y="14" width="5" height="12" rx="1.5"/><rect class="eqf" x="89" y="14" width="5" height="12" rx="1.5"/>
+      ${Hd(54, 90)}
+      ${Crv(60, 50, 70, 26, 86, 24)}`,
+  },
   rearDelt: {
     cap: "Back view · cables crossed · sweep wide, traps relaxed",
     body: `

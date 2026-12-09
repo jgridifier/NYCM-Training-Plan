@@ -30,7 +30,7 @@ function renderDay() {
   document.getElementById("day-title").textContent = day.title;
   const pill = document.getElementById("day-intensity");
   pill.hidden = !day.intensity;
-  pill.textContent = day.intensity === "easy" ? "Easier day" : "Hard day";
+  pill.textContent = { hard: "Hard day", easy: "Easier day", arms: "Arm day" }[day.intensity] || "";
   pill.className = "pill " + (day.intensity || "");
   const note = document.getElementById("day-note");
   note.hidden = !day.note;
@@ -44,7 +44,7 @@ function renderDay() {
         <span class="num">0${i + 1}</span>
         <span class="info">
           <span class="name">${esc(ex.name)}</span>
-          <span class="meta"><span class="tag">${esc(ex.muscle)}</span>${ex.subNote ? `<span class="sub">${esc(ex.subNote)}</span>` : ""}</span>
+          <span class="meta"><span class="tag">${esc(ex.muscle)}</span>${ex.rir ? `<span class="tag rir">${esc(ex.rir)} RIR</span>` : ""}${ex.superset ? `<span class="tag ss">${esc(ex.superset)}</span>` : ""}${ex.technique ? `<span class="tag tech">${esc(ex.technique)}</span>` : ""}${ex.subNote ? `<span class="sub">${esc(ex.subNote)}</span>` : ""}</span>
         </span>
         <span class="sets">${esc(ex.setsReps)}</span>
         <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
