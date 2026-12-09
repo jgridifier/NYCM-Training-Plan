@@ -8,7 +8,8 @@ const LOG = [
     label: "",
     items: [
       { name: "Plain Non-Fat Greek Yogurt (Whole Foods)", portion: "16 oz (\u00bd of 32 oz tub)", kcal: 267, p: 45, c: 16, sugar: 0, f: 0 },
-      { name: "Honey", portion: "2 Tbsp", kcal: 128, p: 0, c: 34, sugar: 34, f: 0 }
+      { name: "Honey", portion: "2 Tbsp", kcal: 128, p: 0, c: 34, sugar: 34, f: 0 },
+      { name: "Espresso + Whole Milk", portion: "1 shot + 1 cup (8 oz) whole milk", kcal: 155, p: 8, c: 12, sugar: 0, f: 8 }
     ],
     notes: []
   },
