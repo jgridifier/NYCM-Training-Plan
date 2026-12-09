@@ -1,10 +1,10 @@
 // Food log data. Add a new object to LOG for each day (newest last or first, order doesn't matter).
 // Totals are computed from items; edit TARGETS to change the progress bars.
-const TARGETS = { kcal: 3500, protein: [190, 215] };
+const TARGETS = { kcal: 3500, protein: [210, 250] };
 
 const LOG = [
   {
-    date: "2026-12-09",
+    date: "2026-12-08",
     label: "Post-lift day",
     items: [
       { name: "Lifeway Black Cherry Kefir", portion: "32 oz (full bottle)", kcal: 560, p: 40, c: 80, sugar: 48, f: 8 },
