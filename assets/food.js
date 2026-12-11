@@ -7,6 +7,28 @@ const TARGETS = { kcal: 3500, protein: [210, 250] };
 
 const LOG = [
   {
+    date: "2026-12-10",
+    label: "Run day (~35 min morning run, target ~3,400–3,500 kcal)",
+    items: [
+      { name: "Plain Non-Fat Greek Yogurt", portion: "~9:50am post-run · 18 oz", kcal: 300, p: 51, c: 18, sugar: 0, f: 0, fiber: 0 },
+      { name: "Cascadian Farm Fiber Cereal + Skim Milk", portion: "~9:50am · 1 cup cereal + 1 cup skim milk", kcal: 280, p: 13, c: 56, sugar: 8, f: 2, fiber: 9 },
+      { name: "Espresso + Skim Milk", portion: "~10:00am · 1 shot + ~10 oz skim milk (standard)", kcal: 110, p: 10, c: 15, sugar: 0, f: 0, fiber: 0 },
+      { name: "Double Chicken Bowl", portion: "~12:30pm lunch · brown rice, black beans, veggies, corn, pineapple, queso", kcal: 980, p: 82, c: 104, sugar: 5, f: 27, fiber: 12 },
+      { name: "Plain Non-Fat Greek Yogurt (rest of tub)", portion: "~5:30pm pre-decorating · 14 oz", kcal: 233, p: 40, c: 14, sugar: 0, f: 0, fiber: 0 },
+      { name: "Beer", portion: "1 regular beer", kcal: 150, p: 1, c: 13, sugar: 0, f: 0, fiber: 0 },
+      { name: "Decorated Sugar Cookies", portion: "5 cookies (4 + 1 chocolate)", kcal: 875, p: 10, c: 140, sugar: 85, f: 35, fiber: 2 },
+      { name: "Crackers", portion: "1 handful", kcal: 130, p: 2, c: 20, sugar: 0, f: 4, fiber: 1 },
+      { name: "Prosciutto and Cheese", portion: "~2 oz prosciutto + ~1 oz cheese", kcal: 225, p: 19, c: 2, sugar: 0, f: 15, fiber: 0 },
+      { name: "Grapes", portion: "a couple", kcal: 10, p: 0, c: 3, sugar: 0, f: 0, fiber: 0 },
+      { name: "Fairlife 2% Milk", portion: "~11:30pm · ⅓ of 52 oz bottle (~17 oz)", kcal: 260, p: 28, c: 13, sugar: 0, f: 10, fiber: 0 }
+    ],
+    notes: [
+      "Run day, Christmas cookie decorating after work. Final ~3,553 kcal / 256g protein — calories just over the run-day target, protein above range.",
+      "Added sugar ~98g (cookies 85g + cereal 8g) — the cookie night was planned and absorbed by keeping the rest of the day clean; fat 93g inside cap.",
+      "Fiber ~24g. Pretzels mentioned pre-decorating but never confirmed eaten — not logged."
+    ]
+  },
+  {
     date: "2026-12-09",
     label: "Lift only · no run (target 3,150–3,350 kcal)",
     items: [
