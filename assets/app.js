@@ -56,7 +56,7 @@ function renderDay() {
           <ul>${ex.cues.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
           <div class="links">
             <a class="btn primary" href="${ytSearch(ex.tutorialQuery)}" target="_blank" rel="noopener noreferrer">▶ Form tutorial</a>
-            <a class="btn" href="${ytSearch(ex.shortsQuery)}" target="_blank" rel="noopener noreferrer">Quick Shorts demo</a>
+            <a class="btn" href="${ex.shortsUrl ? esc(ex.shortsUrl) : ytSearch(ex.shortsQuery)}" target="_blank" rel="noopener noreferrer">Quick Shorts demo</a>
             ${ex.reelUrl ? `<a class="btn" href="${esc(ex.reelUrl)}" target="_blank" rel="noopener noreferrer">Instagram reel</a>` : ""}
           </div>
         </div>
