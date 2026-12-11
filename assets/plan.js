@@ -364,7 +364,8 @@ const PLAN = [
           "Pause briefly at peak contraction before returning slowly."
         ],
         "tutorialQuery": "rear delt cable flyes face pulls proper form",
-        "shortsQuery": "cable rear delt fly form #shorts"
+        "shortsQuery": "cable rear delt fly form #shorts",
+        "shortsUrl": "https://www.youtube.com/shorts/cGXBVOc5xIk"
       },
       {
         "name": "Dumbbell Lateral Raises",
