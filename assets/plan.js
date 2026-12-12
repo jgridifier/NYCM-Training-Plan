@@ -386,115 +386,118 @@ const PLAN = [
   {
     "dayNum": 5,
     "tabLabel": "Sat",
-    "tabSub": "Upper C",
+    "tabSub": "Upper C · V-Taper",
     "kicker": "Day 5 · Saturday",
-    "title": "Upper C — Pull, Chest & Arm Supersets",
+    "title": "Heavy Upper V-Taper + Arms",
     "intensity": "hard",
-    "note": HARD_NOTE + " Compounds first, then the arm superset and drop-set delts.",
+    "note": "~18 working sets · fully rested upper body (Upper Wednesday, Thu/Fri off lifting) and you already ran this morning, so zero wasted sets: heavy, strict mechanical tension on upper back, shoulder caps and upper chest first, then the arm finisher. Warm up fast — the run already raised core temp, just 2–3 ramp-up sets on pull-ups/pulldowns and incline press. Beat Wednesday: +1 rep per set or +2.5–5 lb on the main pull and incline press. Post-lift: leftover Carrot Express wrap plus a lean protein/carb add-on (Fairlife, Greek yogurt, or rice/fruit).",
     "exercises": [
       {
-        "name": "Neutral-Grip Pull-Ups (Palms Facing In)",
+        "name": "Weighted Neutral-Grip Pull-Ups or Heavy Lat Pulldowns",
         "setsReps": "4 × 6–10",
-        "subNote": "Weighted once you hit 4×10",
+        "subNote": "Rest 2.5–3 min · first 1–2 sets unweighted/light if pull-ups",
         "rir": "1–2",
-        "muscle": "Lats & Brachialis",
+        "muscle": "Lats & Width",
         "diagram": "neutralPullup",
         "cues": [
-          "Grip parallel handles with palms facing each other and pull your chest toward the bar.",
-          "Control a full 2-second eccentric all the way to a dead hang on every rep.",
-          "Once you hit 4×10 clean reps, add a 10–15 lb dumbbell between your feet."
+          "Drive your elbows down toward your hips rather than pulling with your biceps.",
+          "Full stretch at the bottom of every rep — arms straight, shoulders elevated slightly.",
+          "Pull your chest toward the bar/handles; add weight or push close to failure on the 4 working sets."
         ],
-        "tutorialQuery": "neutral grip pull up proper form",
+        "tutorialQuery": "neutral grip pull up weighted proper form",
         "shortsQuery": "neutral grip pull up form #shorts"
       },
       {
-        "name": "Incline Barbell or Smith Press",
+        "name": "30° Incline Dumbbell or Barbell/Smith Press",
         "setsReps": "4 × 6–10",
+        "subNote": "Rest 2.5–3 min · set 4 to 0–1 RIR",
         "rir": "1–2",
         "muscle": "Upper Chest",
         "diagram": "inclinePress",
         "cues": [
-          "Lower the bar with control to your upper chest just below the collarbone.",
-          "Keep your wrists stacked over your elbows and feet planted firmly for leg drive.",
-          "Press smoothly without bouncing off your chest."
+          "Bench one or two notches up (~30°, not 45° — that shifts load to front delts).",
+          "Control the negative 2–3 seconds to your upper chest, brief pause, no bounce, press hard.",
+          "Stop 1–2 reps shy of failure on sets 1–3; take set 4 to 0–1 RIR."
         ],
-        "tutorialQuery": "incline barbell press smith machine proper form",
-        "shortsQuery": "incline barbell press form #shorts"
+        "tutorialQuery": "proper form incline dumbbell press jeff nippard",
+        "shortsQuery": "incline dumbbell press form #shorts"
       },
       {
-        "name": "Wide-Grip Lat Pulldown",
+        "name": "Chest-Supported Row or Seated Cable Row",
         "setsReps": "3 × 8–12",
-        "subNote": "Full stretch at top",
+        "subNote": "Rest 2 min",
         "rir": "1",
-        "muscle": "Upper Lats",
-        "diagram": "latPulldown",
+        "muscle": "Mid-Back Thickness",
+        "diagram": "chestRow",
         "cues": [
-          "Take a grip ~1.5× shoulder width and allow a full overhead stretch at the top.",
-          "Depress your shoulder blades first, then drive your elbows down toward your sides.",
-          "Pull to your upper chest/clavicle without leaning excessively backward."
+          "Chest-supported machine or incline-bench dumbbell row so your lower back isn't fatigued after this morning's run.",
+          "Let shoulder blades protract (stretch forward) at the bottom.",
+          "Pull elbows back and squeeze for a full second."
         ],
-        "tutorialQuery": "wide grip lat pulldown proper form jeff nippard",
-        "shortsQuery": "wide grip lat pulldown form #shorts"
+        "tutorialQuery": "chest supported row proper form",
+        "shortsQuery": "chest supported row form #shorts"
       },
       {
-        "name": "Preacher or Cable Curl",
-        "setsReps": "3 × 8–12",
+        "name": "Cable Lateral Raises",
+        "setsReps": "4 × 12–15",
+        "subNote": "Rest 60–90 sec",
         "rir": "0–1",
-        "superset": "Superset B · 3 rounds (1/3)",
-        "muscle": "Biceps",
-        "diagram": "hammerCurl",
-        "cues": [
-          "Use a supinated (palms-up) grip and keep your upper arms fixed against the pad or your sides.",
-          "Curl to a hard squeeze at the top and lower over 2–3 seconds to a full stretch.",
-          "Move straight into the hammer curl and triceps extension with no rest."
-        ],
-        "tutorialQuery": "preacher cable curl proper form",
-        "shortsQuery": "preacher curl form #shorts"
-      },
-      {
-        "name": "Rope Hammer Curl",
-        "setsReps": "3 × 10–12",
-        "rir": "0–1",
-        "superset": "Superset B · 3 rounds (2/3)",
-        "muscle": "Brachialis & Forearms",
-        "diagram": "hammerCurl",
-        "cues": [
-          "Keep a neutral thumbs-up grip throughout to target forearm thickness and the brachialis.",
-          "Pin your elbows to your ribs and curl smoothly toward your shoulders.",
-          "Control the lowering phase all the way down for constant cable tension."
-        ],
-        "tutorialQuery": "cable rope hammer curls proper form",
-        "shortsQuery": "rope hammer curls form #shorts"
-      },
-      {
-        "name": "Single-Arm Cross-Body Cable Triceps Extension",
-        "setsReps": "3 × 10–12",
-        "rir": "0–1",
-        "superset": "Superset B · 3 rounds (3/3)",
-        "muscle": "Triceps",
-        "diagram": "ropePushdown",
-        "cues": [
-          "Set the pulley high or mid-height, face across your body and keep your upper arm pinned.",
-          "Extend the elbow fully, driving the handle down and slightly across your body.",
-          "Rest only after this lift, then start the next round."
-        ],
-        "tutorialQuery": "single arm cross body cable triceps extension",
-        "shortsQuery": "cross body cable triceps extension form #shorts"
-      },
-      {
-        "name": "Dumbbell Lateral Raises",
-        "setsReps": "3 × 12–15",
-        "rir": "0–1",
-        "technique": "Double drop set on set 3",
         "muscle": "Side Delts",
         "diagram": "lateralRaise",
         "cues": [
-          "Keep form strict to round out your shoulder caps—this is the third side-delt touch of the week.",
-          "Raise in the 30° scapular plane with soft elbows and level wrists.",
-          "On set 3, hit failure, drop the weight and go again, then drop once more (double drop)."
+          "Pulley around wrist/mid-thigh height, grab handle or cuff across your body, step out so there's tension from the start.",
+          "Sweep your arm out toward the wall rather than shrugging up.",
+          "Stop just above shoulder height and control the lower."
         ],
-        "tutorialQuery": "dumbbell lateral raise proper form",
-        "shortsQuery": "dumbbell lateral raise form #shorts"
+        "tutorialQuery": "cable lateral raise proper form",
+        "shortsQuery": "cable lateral raise form #shorts"
+      },
+      {
+        "name": "2-Hand Low Cable Curls (\"Cave Curls\")",
+        "setsReps": "3–4 × 10–12",
+        "subNote": "Arm finisher superset 5A",
+        "rir": "0–1",
+        "superset": "Superset · 3–4 rounds (1/2)",
+        "muscle": "Biceps",
+        "diagram": "hammerCurl",
+        "cues": [
+          "EZ-curl or straight bar on the low pulley; one small step forward so the cable pulls slightly behind your torso at the bottom for a deep stretch.",
+          "Pin elbows slightly in front of your ribs.",
+          "Squeeze hard for 1 second at the top, then straight into overhead extensions."
+        ],
+        "tutorialQuery": "low cable curl proper form stretch",
+        "shortsQuery": "cable curl form #shorts"
+      },
+      {
+        "name": "Overhead Cable Triceps Extensions (Rope or EZ-Bar)",
+        "setsReps": "3–4 × 10–12",
+        "subNote": "Rest 90 sec after both moves, then repeat",
+        "rir": "0–1",
+        "superset": "Superset · 3–4 rounds (2/2)",
+        "muscle": "Triceps (Long Head)",
+        "diagram": "overheadTri",
+        "cues": [
+          "Pulley around hip/waist height, face away, lean forward slightly.",
+          "Let elbows bend fully behind your head for a deep long-head stretch.",
+          "Lock out smoothly; rest 90 seconds after the pair, then repeat."
+        ],
+        "tutorialQuery": "cable overhead triceps extension proper form",
+        "shortsQuery": "overhead cable triceps extension form #shorts"
+      },
+      {
+        "name": "Rope Hammer Curls (Optional Burnout)",
+        "setsReps": "2 × 12–15",
+        "subNote": "Only if you still have gas · 30 sec rest",
+        "rir": "0",
+        "technique": "Optional burnout",
+        "muscle": "Brachialis & Forearms",
+        "diagram": "hammerCurl",
+        "cues": [
+          "Neutral thumbs-up grip, elbows pinned to ribs.",
+          "Top off forearm/brachialis fullness; skip it if the superset already emptied the tank."
+        ],
+        "tutorialQuery": "cable rope hammer curls proper form",
+        "shortsQuery": "rope hammer curls form #shorts"
       }
     ]
   }
