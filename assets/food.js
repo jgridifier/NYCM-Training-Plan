@@ -7,6 +7,28 @@ const TARGETS = { kcal: 3500, protein: [210, 250] };
 
 const LOG = [
   {
+    date: "2026-12-11",
+    label: "Run day (7 miles, target 3,500–3,750 kcal)",
+    items: [
+      { name: "Decorated Sugar Cookie", portion: "1 cookie (leftover)", kcal: 175, p: 2, c: 28, sugar: 17, f: 7, fiber: 0 },
+      { name: "Fairlife 2% Milk", portion: "rest of 52 oz bottle (~18 oz)", kcal: 270, p: 29, c: 14, sugar: 0, f: 10, fiber: 0 },
+      { name: "Chobani Non-Fat Greek Yogurt", portion: "16 oz (label: 90 kcal / 16g P per 170g)", kcal: 240, p: 43, c: 16, sugar: 0, f: 0, fiber: 0 },
+      { name: "Polly-O String Cheese (part-skim mozzarella)", portion: "2 sticks (label: 60 kcal / 5g P / 4g F per stick)", kcal: 120, p: 10, c: 1, sugar: 0, f: 8, fiber: 0 },
+      { name: "Chicken Caesar Wrap (Carrot Express)", portion: "1 full wrap · grilled chicken, romaine, kale, croutons, parmesan, caesar dressing (menu: 640 cal / 40g P; carbs/fat est.)", kcal: 640, p: 40, c: 45, sugar: 2, f: 35, fiber: 4 },
+      { name: "Decorated Sugar Cookies", portion: "2 cookies (leftovers)", kcal: 350, p: 4, c: 56, sugar: 34, f: 14, fiber: 1 },
+      { name: "Polly-O String Cheese (part-skim mozzarella)", portion: "1 stick (label: 60 kcal / 5g P / 4g F)", kcal: 60, p: 5, c: 0, sugar: 0, f: 4, fiber: 0 },
+      { name: "Pistachio Cupcake/Muffin (Maman)", portion: "½ — cake-like, richer than a standard muffin (est. ~700 whole)", kcal: 350, p: 4, c: 40, sugar: 22, f: 18, fiber: 1 },
+      { name: "Chobani Non-Fat Greek Yogurt", portion: "rest of 32 oz tub · 16 oz (label: 90 kcal / 16g P per 170g)", kcal: 240, p: 43, c: 16, sugar: 0, f: 0, fiber: 0 },
+      { name: "Chicken Caesar Wrap (Carrot Express)", portion: "½ wrap (dinner; full wrap was lunch)", kcal: 320, p: 20, c: 22, sugar: 1, f: 17, fiber: 2 },
+      { name: "Pasta with Pesto", portion: "1 bowl · ~2 cups cooked pasta + pesto (already made)", kcal: 670, p: 21, c: 90, sugar: 2, f: 24, fiber: 6 }
+    ],
+    notes: [
+      "7-mile run day. Final 3,435 kcal / 221g protein — protein cleared, calories just under the run-day range; no casein close.",
+      "Fat 137g and added sugar 78g both well over cap: leftover cookies (3 across the day), Caesar wrap dressing/cheese, Maman muffin, and pesto stacked up. Discussed same evening; easing fat back down next day.",
+      "Fiber ~14g. Branded items verified against labels from this day on (Chobani, Polly-O, Carrot Express menu)."
+    ]
+  },
+  {
     date: "2026-12-10",
     label: "Run day (~35 min morning run, target ~3,400–3,500 kcal)",
     items: [
