@@ -11,6 +11,17 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .food-table-wrap{overflow-x:auto;background:var(--surface);border-radius:18px;box-shadow:var(--e1)}
+    .food-table{width:100%;border-collapse:collapse;font-size:.9rem}
+    .food-table th,.food-table td{padding:.55rem .7rem;text-align:right;white-space:nowrap}
+    .food-table th:first-child,.food-table td:first-child{text-align:left;white-space:normal;min-width:150px}
+    .food-table thead th{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--surface-3)}
+    .food-table tbody tr{border-bottom:1px solid var(--surface-2)}
+    .food-table tfoot td{font-weight:700;border-top:2px solid var(--surface-3)}
+    .food-table .name{font-weight:600}
+    .food-table .sub{display:block;color:var(--muted);font-size:.78rem}
+  </style>
 </head>
 <body>
   <header class="site-header">
