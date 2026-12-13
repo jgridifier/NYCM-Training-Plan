@@ -10,15 +10,50 @@ function current() {
 }
 const sum = (items, k) => items.reduce((a, i) => a + i[k], 0);
 
+function renderDateNav(day) {
+  const idx = days.indexOf(day); // days newest-first
+  const todayIso = new Date().toLocaleDateString("en-CA");
+  const WIN = 7;
+  let start = Math.max(0, Math.min(idx - Math.floor(WIN / 2), days.length - WIN));
+  const strip = days.slice(start, start + WIN).slice().reverse(); // oldest -> newest
+  const tile = (d) => {
+    const dt = new Date(d.date + "T12:00:00");
+    const wd = dt.toLocaleDateString(undefined, { weekday: "short" });
+    const mo = dt.toLocaleDateString(undefined, { month: "short" });
+    const dot = d.date === todayIso ? '<span style="display:block;width:5px;height:5px;border-radius:50%;background:currentColor;margin:2px auto 0"></span>' : '<span style="display:block;height:7px"></span>';
+    return `<button type="button" role="tab" class="tab${d === day ? " active" : ""}" aria-selected="${d === day}" data-d="${d.date}" style="flex:1 1 0;min-width:0;padding:6px 2px">
+      <small>${esc(wd)}</small><span style="font-size:1.05em;font-weight:600">${dt.getDate()}</span><small>${esc(mo)}</small>${dot}
+    </button>`;
+  };
+  const arrow = (label, target, disabled) =>
+    `<button type="button" class="tab" data-d="${target || ""}" ${disabled ? "disabled" : ""} aria-label="${label}" style="flex:0 0 auto;padding:6px 10px;${disabled ? "opacity:.35" : ""}">${label === "Older day" ? "\u2039" : "\u203a"}</button>`;
+  let html = `<div style="display:flex;gap:6px;align-items:stretch">`
+    + arrow("Older day", days[idx + 1]?.date, idx >= days.length - 1)
+    + strip.map(tile).join("")
+    + arrow("Newer day", days[idx - 1]?.date, idx <= 0)
+    + `</div>`;
+  if (days.length > WIN) {
+    html += `<div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+      <label style="font-size:.85em;opacity:.75">All days
+        <select id="all-days" style="margin-left:6px;padding:4px 6px;border-radius:8px">
+          ${days.map((d) => `<option value="${d.date}"${d === day ? " selected" : ""}>${esc(dateLabel(d.date))}</option>`).join("")}
+        </select></label>
+      ${day.date !== todayIso && days.some((d) => d.date === todayIso) ? `<button type="button" class="tab" data-d="${todayIso}" style="padding:4px 12px">Today</button>` : ""}
+    </div>`;
+  }
+  const nav = document.getElementById("date-tabs");
+  nav.innerHTML = html;
+  nav.querySelectorAll("button[data-d]").forEach((b) =>
+    b.addEventListener("click", () => { if (b.dataset.d) location.hash = b.dataset.d; }));
+  const sel = document.getElementById("all-days");
+  if (sel) sel.addEventListener("change", () => (location.hash = sel.value));
+}
+
 function render() {
   const day = current();
   const T = { kcal: sum(day.items, "kcal"), p: sum(day.items, "p"), c: sum(day.items, "c"), sugar: sum(day.items, "sugar"), f: sum(day.items, "f") };
 
-  document.getElementById("date-tabs").innerHTML = days.map((d) => `
-    <button type="button" role="tab" class="tab${d === day ? " active" : ""}" aria-selected="${d === day}" data-d="${d.date}">
-      <span>${esc(new Date(d.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" }))}</span><small>${esc(d.label || "")}</small>
-    </button>`).join("");
-  document.querySelectorAll("#date-tabs button").forEach((b) => b.addEventListener("click", () => (location.hash = b.dataset.d)));
+  renderDateNav(day);
 
   document.getElementById("day-kicker").textContent = dateLabel(day.date);
   const kcalPct = Math.min(100, (T.kcal / TARGETS.kcal) * 100);
