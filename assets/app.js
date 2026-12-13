@@ -64,6 +64,23 @@ function renderDay() {
     </article>`;
   }).join("");
 
+  const copyWrap = document.createElement("div");
+  copyWrap.className = "links";
+  copyWrap.style.margin = "14px 0 4px";
+  copyWrap.innerHTML = `<button type="button" class="btn primary" id="copy-day">Copy day as markdown</button>`;
+  document.getElementById("exercise-list").appendChild(copyWrap);
+  document.getElementById("copy-day").addEventListener("click", async (e) => {
+    const md = dayMarkdown(day);
+    try { await navigator.clipboard.writeText(md); }
+    catch {
+      const ta = document.createElement("textarea");
+      ta.value = md; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+    }
+    e.target.textContent = "Copied \u2713";
+    setTimeout(() => { e.target.textContent = "Copy day as markdown"; }, 1600);
+  });
+
   document.querySelectorAll("#exercise-list .row").forEach((b) =>
     b.addEventListener("click", () => {
       const i = +b.dataset.i;
@@ -71,6 +88,20 @@ function renderDay() {
       renderDay();
     })
   );
+}
+
+function dayMarkdown(day) {
+  const lines = [`# ${day.title}`, `_${day.kicker}_`, ""];
+  if (day.note) lines.push(day.note, "");
+  day.exercises.forEach((ex, i) => {
+    const meta = [ex.setsReps, ex.rir ? `${ex.rir} RIR` : "", ex.muscle,
+      ex.superset || "", ex.technique || "", ex.subNote || ""].filter(Boolean).join(" \u00b7 ");
+    lines.push(`## ${i + 1}. ${ex.name}`, meta, "");
+    (ex.cues || []).forEach((c) => lines.push(`- ${c}`));
+    if (ex.tutorialQuery) lines.push(`- Form tutorial: ${ytSearch(ex.tutorialQuery)}`);
+    lines.push(`- Shorts demo: ${ex.shortsUrl || ytSearch(ex.shortsQuery)}`, "");
+  });
+  return lines.join("\n").trim() + "\n";
 }
 
 function render() { renderTabs(); renderDay(); }
