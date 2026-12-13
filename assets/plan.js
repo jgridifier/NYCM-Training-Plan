@@ -500,5 +500,134 @@ const PLAN = [
         "shortsQuery": "rope hammer curls form #shorts"
       }
     ]
+  },
+  {
+    "dayNum": 6,
+    "tabLabel": "Sun",
+    "tabSub": "Lower B+A",
+    "kicker": "Day 6 · Sunday, Dec 13",
+    "title": "Heavy Glute & Legs — Lower B + Lower A Hybrid",
+    "intensity": "hard",
+    "note": "Make-up session for missed Friday Lower B. Focus: glute hypertrophy, heavy posterior chain, V-taper shoulder volume. RPE 8.5–9 on top sets (1–2 RIR). Warm-up (8–10 min): push-ups 2–3 × 15–20 easy, bodyweight deep squats 1 × 10 (2-sec pause), reverse lunges 1 × 10/leg, glute bridges 1 × 15. Next lower lift in 48–72 hrs (Wed/Thu); tomorrow's run easy/conversational.",
+    "exercises": [
+      {
+        "name": "Barbell Back Squat (High-Bar or Safety Bar)",
+        "setsReps": "4 × 5–7",
+        "rir": "1–2",
+        "muscle": "Quads & Glutes",
+        "diagram": "squat",
+        "cues": [
+          "2–3 ramp-up sets first.",
+          "Controlled 2-sec eccentric, hard brace.",
+          "Rest 3 min."
+        ],
+        "tutorialQuery": "Barbell Back Squat (High-Bar or Safety Bar) proper form",
+        "shortsQuery": "Barbell Back Squat (High-Bar or Safety Bar) form #shorts",
+        "subNote": "3 min rest"
+      },
+      {
+        "name": "Barbell Hip Thrust",
+        "setsReps": "4 × 8–10",
+        "rir": "1–2",
+        "muscle": "Glutes",
+        "diagram": "hipThrust",
+        "cues": [
+          "Ribs down, chin tucked.",
+          "1-sec pause at full lockout.",
+          "Rest 2.5 min."
+        ],
+        "tutorialQuery": "Barbell Hip Thrust proper form",
+        "shortsQuery": "Barbell Hip Thrust form #shorts",
+        "subNote": "2.5 min rest"
+      },
+      {
+        "name": "Romanian Deadlift (RDL)",
+        "setsReps": "3 × 8–10",
+        "rir": "1–2",
+        "muscle": "Hamstrings & Glutes",
+        "diagram": "rdl",
+        "cues": [
+          "Hinge until hips stop moving back (mid-shin).",
+          "Deep hamstring/glute stretch.",
+          "Rest 2.5 min."
+        ],
+        "tutorialQuery": "Romanian Deadlift (RDL) proper form",
+        "shortsQuery": "Romanian Deadlift (RDL) form #shorts",
+        "subNote": "2.5 min rest"
+      },
+      {
+        "name": "Bulgarian Split Squat (or Heavy Walking Lunges)",
+        "setsReps": "3 × 8–10 / leg",
+        "rir": "1–2",
+        "muscle": "Glutes & Quads",
+        "diagram": "splitSquat",
+        "cues": [
+          "Long stance + slight forward torso lean to bias glutes.",
+          "Rest 90 sec."
+        ],
+        "tutorialQuery": "Bulgarian Split Squat (or Heavy Walking Lunges) proper form",
+        "shortsQuery": "Bulgarian Split Squat (or Heavy Walking Lunges) form #shorts",
+        "subNote": "90 sec rest"
+      },
+      {
+        "name": "Seated or Lying Leg Curl",
+        "setsReps": "3 × 10–12 + drop set",
+        "rir": "0–1",
+        "muscle": "Hamstrings",
+        "diagram": "legCurl",
+        "cues": [
+          "Drop weight ~25% on the final set and rep to near-failure.",
+          "Rest 90 sec."
+        ],
+        "tutorialQuery": "Seated or Lying Leg Curl proper form",
+        "shortsQuery": "Seated or Lying Leg Curl form #shorts",
+        "subNote": "90 sec rest",
+        "technique": "Drop set"
+      },
+      {
+        "name": "Standing Calf Raises",
+        "setsReps": "4 × 10–15",
+        "rir": "1–2",
+        "muscle": "Calves",
+        "diagram": "calfRaise",
+        "cues": [
+          "Heavy load.",
+          "2-sec pause in full bottom stretch.",
+          "Rest 60 sec."
+        ],
+        "tutorialQuery": "Standing Calf Raises proper form",
+        "shortsQuery": "Standing Calf Raises form #shorts",
+        "subNote": "60 sec rest"
+      },
+      {
+        "name": "Cable Lateral Raises",
+        "setsReps": "4 × 12–15",
+        "rir": "0–1",
+        "muscle": "Side Delts",
+        "diagram": "lateralRaise",
+        "cues": [
+          "Strict form, lead with elbows.",
+          "Straight into rear delt flyes."
+        ],
+        "tutorialQuery": "Cable Lateral Raises proper form",
+        "shortsQuery": "Cable Lateral Raises form #shorts",
+        "superset": "Superset 7a"
+      },
+      {
+        "name": "Rear Delt Flyes",
+        "setsReps": "4 × 12–15",
+        "rir": "0–1",
+        "muscle": "Rear Delts",
+        "diagram": "rearDelt",
+        "cues": [
+          "Pair directly after lateral raises.",
+          "Rest 60 sec after the pair."
+        ],
+        "tutorialQuery": "Rear Delt Flyes proper form",
+        "shortsQuery": "Rear Delt Flyes form #shorts",
+        "subNote": "60 sec rest after pair",
+        "superset": "Superset 7b"
+      }
+    ]
   }
 ];
