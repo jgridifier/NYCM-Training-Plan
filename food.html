@@ -21,6 +21,16 @@
     .food-table tfoot td{font-weight:700;border-top:2px solid var(--surface-3)}
     .food-table .name{font-weight:600}
     .food-table .sub{display:block;color:var(--muted);font-size:.78rem}
+    .summary{grid-template-columns:repeat(2,1fr)}
+    .stat.big{grid-column:span 1}
+    .stat .v{font-family:inherit}
+    button.btn{border:0;cursor:pointer;font:inherit}
+    @media(min-width:640px){.summary{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:560px){
+      .food-table{font-size:.82rem}
+      .food-table th,.food-table td{padding:.45rem .38rem}
+      .food-table th:first-child,.food-table td:first-child{min-width:108px}
+    }
   </style>
 </head>
 <body>
