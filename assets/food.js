@@ -7,6 +7,33 @@ const TARGETS = { kcal: 3500, protein: [210, 250] };
 
 const LOG = [
   {
+    date: "2026-12-12",
+    label: "Run (5.5 mi) + Heavy Upper lift (target ~3,400–3,600 kcal)",
+    items: [
+      { name: "Applesauce (homemade, low added sugar)", portion: "pre-run · 1½ cups", kcal: 250, p: 1, c: 65, sugar: 8, f: 0, fiber: 4 },
+      { name: "Sourdough Bagel (Orwashers)", portion: "post-run · 1 bagel, plain (Orwashers publishes no nutrition; generic sourdough bagel est.)", kcal: 280, p: 11, c: 59, sugar: 4, f: 1, fiber: 4 },
+      { name: "Fairlife Chocolate Milk 2%", portion: "post-run · ~⅖ of 52 oz carton (~21 oz; label: 140 kcal / 13g P / 6g added sugar per cup)", kcal: 364, p: 34, c: 34, sugar: 16, f: 12, fiber: 3 },
+      { name: "Sourdough Bagel (Orwashers)", portion: "pre-lift · ½ bagel, plain", kcal: 140, p: 6, c: 30, sugar: 2, f: 0.5, fiber: 2 },
+      { name: "Sourdough Bagel (Orwashers)", portion: "pre-lift · other ½ bagel, plain", kcal: 140, p: 6, c: 30, sugar: 2, f: 0.5, fiber: 2 },
+      { name: "OWYN Dark Chocolate Protein Shake", portion: "pre-lift · 12 oz bottle (label: 180 kcal / 20g P / 4g added sugar)", kcal: 180, p: 20, c: 8, sugar: 4, f: 7, fiber: 3 },
+      { name: "Bloom Energy Drink", portion: "pre-lift · 12 oz can (label: 10 kcal)", kcal: 10, p: 0, c: 2, sugar: 0, f: 0, fiber: 0 },
+      { name: "Chicken Caesar Wrap (Carrot Express)", portion: "post-lift · second ½ wrap", kcal: 320, p: 20, c: 22, sugar: 1, f: 17, fiber: 2 },
+      { name: "Pistachio Cupcake/Muffin (Maman)", portion: "¾ — cake-like (est. ~700 whole)", kcal: 525, p: 6, c: 60, sugar: 33, f: 27, fiber: 2 },
+      { name: "Fage Total 0% Greek Yogurt", portion: "½ of 32 oz tub · 16 oz (label: 90 kcal / 18g P per 170g)", kcal: 240, p: 48, c: 13, sugar: 0, f: 0, fiber: 0 },
+      { name: "Polly-O String Cheese (part-skim mozzarella)", portion: "1 stick (label: 60 kcal / 5g P / 4g F)", kcal: 60, p: 5, c: 0, sugar: 0, f: 4, fiber: 0 },
+      { name: "Steak Tartare (Café Luxembourg)", portion: "dinner · large portion, with egg yolk", kcal: 450, p: 45, c: 5, sugar: 0, f: 30, fiber: 1 },
+      { name: "French Fries with Ketchup and Mayo", portion: "dinner · side of fries + ~2 Tbsp each ketchup/mayo", kcal: 610, p: 5, c: 58, sugar: 6, f: 40, fiber: 4 },
+      { name: "Mac & Cheese (Café Luxembourg)", portion: "dinner · side portion", kcal: 500, p: 18, c: 45, sugar: 0, f: 28, fiber: 2 },
+      { name: "Rosé Wine", portion: "dinner · 1½ glasses", kcal: 225, p: 0, c: 7, sugar: 2, f: 0, fiber: 0 },
+      { name: "Whiskey + Coke Zero", portion: "nightcap · ~2 oz whiskey", kcal: 140, p: 0, c: 0, sugar: 0, f: 0, fiber: 0 }
+    ],
+    notes: [
+      "5.5-mile run + Heavy Upper lift. Final 4,434 kcal / 225g protein — protein cleared; calories and fat (167g) well over after Café Luxembourg dinner (tartare, fries with mayo, mac & cheese, rosé) and a whiskey nightcap.",
+      "Added sugar 78g, mostly the ¾ Maman pistachio muffin (33g) and Fairlife chocolate milk (16g). Fiber ~29g.",
+      "Weekly average absorbs a big Saturday if the next days run leaner; fat is the dial to pull back first."
+    ]
+  },
+  {
     date: "2026-12-11",
     label: "Run day (7 miles, target 3,500–3,750 kcal)",
     items: [
