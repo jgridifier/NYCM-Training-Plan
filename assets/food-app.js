@@ -30,12 +30,12 @@ function renderDateNav(day) {
     const dot = d.date === todayIso
       ? '<span style="display:block;width:5px;height:5px;border-radius:50%;background:currentColor;margin:2px auto 0"></span>'
       : '<span style="display:block;height:7px"></span>';
-    return `<button type="button" role="tab" class="tab${d === day ? " active" : ""}" aria-selected="${d === day}" data-d="${d.date}" style="flex:1 1 0;min-width:0;padding:6px 2px;text-align:center">
+    return `<button type="button" role="tab" class="tab${d === day ? " active" : ""}" aria-selected="${d === day}" data-d="${d.date}" style="flex:1 1 0;min-width:0;padding:4px 2px;text-align:center;line-height:1.25">
       <small>${esc(wd)}</small><span style="display:block;font-size:1.05em;font-weight:600">${dt.getDate()}</span><small>${esc(mo)}</small>${dot}
     </button>`;
   };
   const arrow = (label, target, disabled) =>
-    `<button type="button" class="tab" data-d="${target || ""}" ${disabled ? "disabled" : ""} aria-label="${label}" style="flex:0 0 auto;padding:6px 10px;text-align:center;${disabled ? "opacity:.35" : ""}">${label === "Older day" ? "‹" : "›"}</button>`;
+    `<button type="button" class="tab" data-d="${target || ""}" ${disabled ? "disabled" : ""} aria-label="${label}" style="flex:0 0 auto;padding:4px 10px;text-align:center;${disabled ? "opacity:.35" : ""}">${label === "Older day" ? "‹" : "›"}</button>`;
   let html = `<div style="display:flex;gap:6px;align-items:stretch">`
     + arrow("Older day", days[idx + 1]?.date, idx >= days.length - 1)
     + strip.map(tile).join("")
@@ -65,14 +65,14 @@ function totals(day) {
 
 function statCard(label, value, sub, pct, over) {
   return `<div class="stat big"><span class="k">${label}</span><span class="v">${value}</span><span class="t">${sub}</span>
-    <div class="bar"><i style="width:${Math.min(100, pct)}%${over ? ";background:var(--amber-tonal)" : ""}"></i></div></div>`;
+    <div class="bar"><i style="width:${Math.min(100, pct)}%${over ? ";background:#D97706" : ""}"></i></div></div>`;
 }
 
 function render() {
   const day = current();
   const T = totals(day);
   renderDateNav(day);
-  document.getElementById("day-kicker").textContent = dateLabel(day.date) + (day.label ? " · " + day.label : "");
+  document.getElementById("day-kicker").textContent = dateLabel(day.date) + (day.label ? " · " + day.label.replace(/\s*\(target[^)]*\)/, "") : "");
 
   const [kLo, kHi] = kcalRange(day);
   const kSub = T.kcal > kHi ? `${fmt(T.kcal - kHi)} over` : T.kcal >= kLo ? "in range" : `${fmt(kLo - T.kcal)}–${fmt(kHi - T.kcal)} to go`;
