@@ -3,7 +3,13 @@
 // Daily kcal target flexes by activity (3,400–3,500 is the weekly daily average):
 // lift only ~3,150–3,350 · rest ~3,000–3,150 · run days ~3,500–3,750+.
 // Protein 210g+ and fat ~85–95g hold steady; carbs are the sliding dial.
-const TARGETS = { kcal: 3500, protein: [210, 250] };
+const TARGETS = {
+  kcal: [3400, 3500],          // weekly daily average; per-day range in each day's label
+  protein: [210, 250],         // g, every day
+  fatCap: 90,                  // g soft cap (85–100 max)
+  sugarCap: 45,                // g added sugar soft cap
+  fiberFloor: 40               // g, suggested floor
+};
 
 const LOG = [
   {
