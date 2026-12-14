@@ -13,6 +13,25 @@ const TARGETS = {
 
 const LOG = [
   {
+    date: "2026-12-13",
+    label: "Legs (Lower B+A hybrid) + run (target ~3,650–3,750 kcal)",
+    items: [
+      { name: "Fage Total 0% Greek Yogurt", portion: "second ½ of 32 oz tub · 16 oz (label: 90 kcal / 18g P per 170g)", kcal: 240, p: 48, c: 13, sugar: 0, f: 0, fiber: 0 },
+      { name: "Fairlife Chocolate Milk 2%", portion: "rest of 52 oz carton · ~31 oz (label: 140 kcal / 13g P / 6g added sugar per cup)", kcal: 542, p: 50, c: 50, sugar: 23, f: 17, fiber: 4 },
+      { name: "Double Chicken Bowl (Chipotle, queso-free)", portion: "lunch", kcal: 800, p: 80, c: 85, sugar: 5, f: 12, fiber: 12 },
+      { name: "Pistachio Cupcake/Muffin (Maman)", portion: "1 whole — cake-like (est. ~700 whole)", kcal: 700, p: 8, c: 80, sugar: 44, f: 36, fiber: 3 },
+      { name: "Chicken Soup (brothy, with corn)", portion: "1 bowl", kcal: 350, p: 35, c: 20, sugar: 0, f: 8, fiber: 3 },
+      { name: "Rice (cooked)", portion: "1 bowl · ~2 cups cooked", kcal: 410, p: 8, c: 90, sugar: 0, f: 1, fiber: 1 },
+      { name: "Polly-O String Cheese (part-skim mozzarella)", portion: "2 sticks (label: 60 kcal / 5g P / 4g F each)", kcal: 120, p: 10, c: 0, sugar: 0, f: 8, fiber: 0 },
+      { name: "Maple Ice Cream", portion: "~6 spoonfuls (~⅜ cup)", kcal: 100, p: 2, c: 14, sugar: 12, f: 5, fiber: 0 }
+    ],
+    notes: [
+      "Legs (Heavy Glute & Leg Lower B+A hybrid, make-up for missed Friday) + run. Final 3,262 kcal / 241g protein — protein top of range, fat 87g right at cap (below-on-fat goal after Dec 12's 167g), calories ~400–500 under target; Dec 8–13 average ~3,561 kcal/day absorbs it.",
+      "Added sugar 84g, mostly the whole Maman pistachio muffin (44g) and Fairlife chocolate milk (23g). Fiber ~23g.",
+      "Venison/eggs/pasta dinner planned but didn't happen — chicken soup + rice instead."
+    ]
+  },
+  {
     date: "2026-12-12",
     label: "Run (5.5 mi) + Heavy Upper lift (target ~3,400–3,600 kcal)",
     items: [
