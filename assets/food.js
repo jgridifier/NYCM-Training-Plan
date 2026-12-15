@@ -13,6 +13,29 @@ const TARGETS = {
 
 const LOG = [
   {
+    date: "2026-12-14",
+    label: "Lift + easy run (target ~3,500–3,650 kcal) · lock-in day 1",
+    items: [
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "½ of 32 oz tub · 16 oz", kcal: 240, p: 43, c: 16, sugar: 0, f: 0, fiber: 0 },
+      { name: "Espresso + Skim Milk", portion: "~10 oz skim milk (standard)", kcal: 110, p: 10, c: 15, sugar: 0, f: 0, fiber: 0 },
+      { name: "Taiwanese Low-Sugar Crepe Snack", portion: "1 snack (est.)", kcal: 150, p: 3, c: 20, sugar: 6, f: 7, fiber: 1 },
+      { name: "Cascadian Farm Fiber Cereal + Skim Milk", portion: "1 cup cereal + 1 cup skim milk", kcal: 280, p: 13, c: 56, sugar: 8, f: 2, fiber: 9 },
+      { name: "Chicken Bowl with Queso (El Vez)", portion: "lunch · burrito-bar rice bowl, grilled chicken, queso, green salsa; no sour cream/jalapeños (est.)", kcal: 890, p: 55, c: 93, sugar: 2, f: 32, fiber: 10 },
+      { name: "Decaf Espresso + Skim Milk", portion: "1 shot + ~10 oz skim milk (standard)", kcal: 110, p: 10, c: 15, sugar: 0, f: 0, fiber: 0 },
+      { name: "Pozole Verde", portion: "small/medium bowl · hominy, meat, broth, dark greens; no cabbage/garnish veg", kcal: 400, p: 30, c: 40, sugar: 0, f: 12, fiber: 5 },
+      { name: "Rice (cooked)", portion: "~1¼ cups cooked, with pozole", kcal: 256, p: 5, c: 56, sugar: 0, f: 0.5, fiber: 1 },
+      { name: "Venison Steak (pan-seared in oil)", portion: "dinner · ~4.5 oz cooked + absorbed oil/garlic", kcal: 265, p: 40, c: 1, sugar: 0, f: 9, fiber: 0 },
+      { name: "Egg", portion: "dinner · 1 egg", kcal: 70, p: 6, c: 0, sugar: 0, f: 5, fiber: 0 },
+      { name: "Plain Oatmeal + Maple Syrup + Vanilla", portion: "evening close · medium bowl (~60g dry oats), water, 1 Tbsp maple syrup, vanilla extract", kcal: 277, p: 8, c: 53, sugar: 12, f: 4, fiber: 6 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "evening close · ~¼ tub (~8 oz incl. some at work)", kcal: 120, p: 21, c: 8, sugar: 0, f: 0, fiber: 0 },
+      { name: "Pretzel Twists", portion: "evening · 10–12 small bite-size twists", kcal: 60, p: 1, c: 12, sugar: 0, f: 0.5, fiber: 0.5 }
+    ],
+    notes: [
+      "Lock-in day 1 of 9–10: fat under 90g firm, added-sugar cap 45g, running coming back up this week. Final 3,228 kcal / 245g protein / 73g fat / 28g added sugar — fat and sugar well under, calories ~270–420 under lift+run target.",
+      "Next Lower A Dec 16–17."
+    ]
+  },
+  {
     date: "2026-12-13",
     label: "Legs (Lower B+A hybrid) + run (target ~3,650–3,750 kcal)",
     items: [
