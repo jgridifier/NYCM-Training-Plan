@@ -6,7 +6,7 @@
 const TARGETS = {
   kcal: [3400, 3500],          // weekly daily average; per-day range in each day's label
   protein: [210, 250],         // g, every day
-  fatCap: 90,                  // g soft cap (85–100 max)
+  fatCap: 80,                  // g cap (foot-safe block, set 2026-12-15)
   sugarCap: 45,                // g added sugar soft cap
   fiberFloor: 40               // g, suggested floor
 };
