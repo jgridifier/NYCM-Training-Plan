@@ -113,94 +113,85 @@ const PLAN = [
     "tabLabel": "Tue",
     "tabSub": "Lower A",
     "kicker": "Day 2 · Tuesday",
-    "title": "Lower A — Glutes & Posterior Chain",
+    "title": "Lower A — Hinge, Unilateral Glutes & Calves",
     "intensity": "hard",
-    "note": HARD_NOTE + " Heavy hip thrust first while you're fresh. Core stays to hanging leg raises only." + LOWER_RUN_NOTE,
+    "note": "Hip-opening warm-up (~4–5 min, before both lower days): 90/90 hip switches 6–8/side · World's Greatest Stretch + reach 4/side · goblet squat pry 1 hold × 3–5 breaths (20–25 lb DB, elbows into inner knees) · optional glute activation 1 × 15 banded lateral walks or seated hip abduction. Hinge, unilateral glutes & calves. Keep the day-before run easy (Zone 2) so hips/hamstrings aren't pre-fatigued.",
     "exercises": [
-      {
-        "name": "Barbell Hip Thrust",
-        "setsReps": "4 × 6–10",
-        "subNote": "Heavy · 1–2s squeeze at lockout",
-        "rir": "1–2",
-        "muscle": "Glutes",
-        "diagram": "hipThrust",
-        "cues": [
-          "Position your feet so your shins are vertical (90° knee angle) at the top of the lift.",
-          "Keep your chin tucked and ribs down—extend through your hips, not your lower back.",
-          "Hold a hard 1–2 second glute squeeze at full lockout on every rep."
-        ],
-        "tutorialQuery": "barbell hip thrust proper form",
-        "shortsQuery": "barbell hip thrust form #shorts"
-      },
-      {
-        "name": "Romanian Deadlift (RDL)",
-        "setsReps": "3 × 6–10",
-        "rir": "1–2",
-        "muscle": "Hamstrings & Glutes",
-        "diagram": "rdl",
-        "cues": [
-          "Unlock your knees slightly and push your hips straight back toward the wall behind you.",
-          "Keep the bar or dumbbells skimming your thighs and shins with a flat, braced back.",
-          "Stop the descent as soon as your hips stop moving backward (usually mid-shin) and drive hips forward."
-        ],
-        "tutorialQuery": "romanian deadlift proper form jeff nippard",
-        "shortsQuery": "romanian deadlift form #shorts"
-      },
-      {
-        "name": "Bulgarian Split Squat",
-        "setsReps": "3 × 8–12 / leg",
-        "rir": "1–2",
-        "muscle": "Glutes & Quads",
-        "diagram": "splitSquat",
-        "cues": [
-          "Take a moderately long stride and hinge your torso slightly forward to bias your glutes.",
-          "Drop your back knee down and slightly back while keeping your front shin mostly vertical.",
-          "Drive through the whole front foot without bouncing off the bottom."
-        ],
-        "tutorialQuery": "bulgarian split squat proper form glute bias",
-        "shortsQuery": "bulgarian split squat form #shorts"
-      },
-      {
-        "name": "Seated or Lying Leg Curl",
-        "setsReps": "3 × 10–12",
-        "rir": "0–1",
-        "muscle": "Hamstrings",
-        "diagram": "legCurl",
-        "cues": [
-          "Align the machine's pivot point with your knee joint and lock the thigh pad down tight.",
-          "Curl explosively to a full squeeze, then resist the weight for a 2–3 second lowering phase.",
-          "Keep your hips glued to the seat/pad—don't lift your butt to finish a rep."
-        ],
-        "tutorialQuery": "seated leg curl proper form",
-        "shortsQuery": "seated leg curl form #shorts"
-      },
-      {
-        "name": "Standing Calf Raises",
-        "setsReps": "4 × 12–15",
-        "rir": "0–1",
-        "muscle": "Calves",
-        "diagram": "calfRaise",
-        "cues": [
-          "Drop your heels all the way into a deep bottom stretch and hold for a full 2-second pause.",
-          "Press straight up onto the balls of your big toes without bouncing.",
-          "Great for Achilles resilience alongside your running volume."
-        ],
-        "tutorialQuery": "standing calf raise proper form",
-        "shortsQuery": "standing calf raise form #shorts"
-      },
-      {
-        "name": "Hanging Leg Raises",
-        "setsReps": "3 × 10–15",
-        "muscle": "Core",
-        "diagram": "hangingLegRaise",
-        "cues": [
-          "Actively curl your pelvis upward toward your ribs rather than just swinging your legs.",
-          "Lower your legs under control to eliminate momentum between reps.",
-          "Bend your knees slightly if needed to keep tension squarely on your abs."
-        ],
-        "tutorialQuery": "hanging leg raise proper form abs",
-        "shortsQuery": "hanging leg raise form #shorts"
-      }
+        {
+          "name": "Dumbbell RDLs (Two-Legged or Kickstand)",
+          "setsReps": "3–4 × 8–10",
+          "rir": "1–2",
+          "muscle": "Hamstrings & Glutes",
+          "diagram": "rdl",
+          "cues": [
+            "Hinge hips straight back, pause 1–2 seconds at max hamstring/glute stretch just below the knees, then drive hips forward.",
+            "Use a kickstand stance (back toe lightly down) if single-leg balance limits how heavy you can go."
+          ],
+          "tutorialQuery": "dumbbell romanian deadlift kickstand proper form",
+          "shortsQuery": "dumbbell romanian deadlift kickstand proper form #shorts"
+        },
+        {
+          "name": "Glute-Biased Bulgarian Split Squats",
+          "setsReps": "3 × 8–10 / leg",
+          "rir": "1–2",
+          "muscle": "Glutes & Quads",
+          "diagram": "splitSquat",
+          "cues": [
+            "Take a slightly longer stride out from the bench, lean torso forward ~15–20°, drive through the mid-foot/heel.",
+            "Primary benchmark: track load/reps; at 10 clean reps across all sets, add 5–10 lb next session."
+          ],
+          "tutorialQuery": "bulgarian split squat glute bias proper form",
+          "shortsQuery": "bulgarian split squat glute bias proper form #shorts"
+        },
+        {
+          "name": "Lying or Seated Leg Curl",
+          "setsReps": "3 × 10–12",
+          "rir": "1",
+          "muscle": "Hamstrings",
+          "diagram": "legCurl",
+          "cues": [
+            "Control the eccentric for 2 seconds; keep hips pressed down into the pad."
+          ],
+          "tutorialQuery": "seated leg curl proper form",
+          "shortsQuery": "seated leg curl proper form #shorts"
+        },
+        {
+          "name": "Standing or Seated Calf Raises",
+          "setsReps": "3–4 × 12–15",
+          "rir": "1",
+          "muscle": "Calves",
+          "diagram": "calfRaise",
+          "cues": [
+            "Full 2-second pause in the deep bottom stretch on every rep — especially helpful for running tendon resilience."
+          ],
+          "tutorialQuery": "standing calf raise proper form",
+          "shortsQuery": "standing calf raise proper form #shorts"
+        },
+        {
+          "name": "Glute Shelf Finisher — Seated Hip Abduction (or Banded Kickbacks)",
+          "setsReps": "3 × 15–20",
+          "rir": "1",
+          "muscle": "Glute Medius",
+          "diagram": "hipThrust",
+          "cues": [
+            "Machine: hinge slightly forward at the hips, pause 1 second at full spread.",
+            "Band: keep hips square, kick back at a ~30° diagonal angle."
+          ],
+          "tutorialQuery": "seated hip abduction machine proper form",
+          "shortsQuery": "seated hip abduction machine proper form #shorts"
+        },
+        {
+          "name": "Hanging Leg Raises / Core Matrix",
+          "setsReps": "3 × 10–15",
+          "muscle": "Core",
+          "diagram": "hangingLegRaise",
+          "cues": [
+            "Curl your pelvis upward toward your ribs rather than swinging your legs.",
+            "Lower under control to eliminate momentum between reps."
+          ],
+          "tutorialQuery": "hanging leg raise proper form abs",
+          "shortsQuery": "hanging leg raise proper form abs #shorts"
+        }
     ]
   },
   {
@@ -305,82 +296,73 @@ const PLAN = [
     "tabLabel": "Fri",
     "tabSub": "Lower B",
     "kicker": "Day 4 · Friday",
-    "title": "Lower B — Glutes, Quads & Rear Delts",
+    "title": "Lower B — Heavy Lockout, Squat & Upper-Body Maintenance",
     "intensity": "hard",
-    "note": HARD_NOTE + " Second glute session of the week. Lean toward the hack squat to spare your lower back." + LOWER_RUN_NOTE,
+    "note": "Hip-opening warm-up (~4–5 min, before both lower days): 90/90 hip switches 6–8/side · World's Greatest Stretch + reach 4/side · goblet squat pry 1 hold × 3–5 breaths (20–25 lb DB, elbows into inner knees) · optional glute activation 1 × 15 banded lateral walks or seated hip abduction. Heavy lockout, squat & upper-body maintenance. Keep the day-before run easy (Zone 2) so hips/hamstrings aren't pre-fatigued.",
     "exercises": [
-      {
-        "name": "Single-Leg or Pause Hip Thrust",
-        "setsReps": "3 × 6–10",
-        "subNote": "Single-leg: per leg · or 2s pause",
-        "rir": "1–2",
-        "muscle": "Glutes",
-        "diagram": "hipThrust",
-        "cues": [
-          "Keep your shins vertical at the top and drive through the heel of the working foot.",
-          "Tuck your chin and keep your ribs down so the work stays in your glutes, not your lower back.",
-          "Pause 2 seconds at lockout and keep your hips level on single-leg reps."
-        ],
-        "tutorialQuery": "single leg hip thrust proper form",
-        "shortsQuery": "single leg hip thrust form #shorts"
-      },
-      {
-        "name": "Hack Squat (or Barbell Back Squat)",
-        "setsReps": "3 × 8–10",
-        "rir": "1–2",
-        "muscle": "Quads & Glutes",
-        "diagram": "squat",
-        "cues": [
-          "Hack squat is the default: it spares your lower back and core bracing while still loading your quads hard.",
-          "At 6'5\" with long femurs, a slight heel elevation (lifting shoes or small plates) makes depth much cleaner.",
-          "Control the descent smoothly and drive up without letting your knees cave in."
-        ],
-        "tutorialQuery": "hack squat proper form tall lifters",
-        "shortsQuery": "hack squat form #shorts"
-      },
-      {
-        "name": "Walking Lunges",
-        "setsReps": "3 × 10 / leg",
-        "rir": "1–2",
-        "muscle": "Glutes & Quads",
-        "diagram": "walkingLunge",
-        "cues": [
-          "Take long, steady strides to challenge single-leg stability and glute stretch.",
-          "Gently kiss your back knee to the floor (or hover 1 inch above) on each step.",
-          "Push through your front heel to step smoothly into the next rep."
-        ],
-        "tutorialQuery": "dumbbell walking lunges proper form",
-        "shortsQuery": "walking lunges form #shorts"
-      },
-      {
-        "name": "Rear Delt Cable Flyes or Face Pulls",
-        "setsReps": "4 × 12–15",
-        "rir": "0–1",
-        "muscle": "Rear Delts & Posture",
-        "diagram": "rearDelt",
-        "cues": [
-          "Set the cable at shoulder height and sweep your arms wide with a slight elbow bend.",
-          "Keep your traps relaxed and down—focus on moving the weight with the backs of your shoulders.",
-          "Pause briefly at peak contraction before returning slowly."
-        ],
-        "tutorialQuery": "rear delt cable flyes face pulls proper form",
-        "shortsQuery": "cable rear delt fly form #shorts",
-        "shortsUrl": "https://www.youtube.com/shorts/cGXBVOc5xIk"
-      },
-      {
-        "name": "Dumbbell Lateral Raises",
-        "setsReps": "3 × 15–20",
-        "rir": "0–1",
-        "muscle": "Side Delts",
-        "diagram": "lateralRaise",
-        "cues": [
-          "Use a slightly lighter weight than Day 1 and chase a clean, high-rep side-delt burn.",
-          "Keep constant tension—stop just short of resting the dumbbells on your thighs at the bottom.",
-          "Maintain a smooth tempo with zero body English."
-        ],
-        "tutorialQuery": "dumbbell lateral raise proper form",
-        "shortsQuery": "lateral raises form #shorts"
-      }
+        {
+          "name": "Barbell or Smith Machine Hip Thrusts",
+          "setsReps": "4 × 8–10",
+          "rir": "1–2",
+          "muscle": "Glutes",
+          "diagram": "hipThrust",
+          "cues": [
+            "Smith machine if the gym is busy, for quick setup. Ribs tucked, shin vertical at the top, hard 1-second glute squeeze at lockout without arching your lower back.",
+            "Primary benchmark: track load/reps; at 10 clean reps across all sets, add 5–10 lb next session."
+          ],
+          "tutorialQuery": "barbell hip thrust proper form",
+          "shortsQuery": "barbell hip thrust proper form #shorts"
+        },
+        {
+          "name": "Back Squats (Small Heel Elevation if Needed)",
+          "setsReps": "3 × 6–8",
+          "rir": "2",
+          "muscle": "Quads & Glutes",
+          "diagram": "squat",
+          "cues": [
+            "Stance just outside shoulder-width, toes out ~20–30°; 2.5 or 5 lb plates under heels if hips feel tight.",
+            "Control a 2-second descent."
+          ],
+          "tutorialQuery": "barbell back squat heel elevation proper form",
+          "shortsQuery": "barbell back squat heel elevation proper form #shorts"
+        },
+        {
+          "name": "Glute-Biased Walking Lunges",
+          "setsReps": "3 × 10–12 strides / leg",
+          "rir": "2",
+          "muscle": "Glutes & Quads",
+          "diagram": "walkingLunge",
+          "cues": [
+            "Slight forward torso lean; push up out of the front heel rather than springing off the back toes."
+          ],
+          "tutorialQuery": "dumbbell walking lunges glute bias proper form",
+          "shortsQuery": "dumbbell walking lunges glute bias proper form #shorts"
+        },
+        {
+          "name": "Finisher — Glute-Biased 45° Back Extensions",
+          "setsReps": "3 × 12–15",
+          "rir": "1–2",
+          "muscle": "Glutes",
+          "diagram": "rdl",
+          "cues": [
+            "Pad just below hip crease, toes out ~30°, upper back slightly rounded, pull up strictly by squeezing glutes until torso aligns with legs.",
+            "Swap for banded/cable glute kickbacks if the Roman chair is taken."
+          ],
+          "tutorialQuery": "45 degree back extension glute bias proper form",
+          "shortsQuery": "45 degree back extension glute bias proper form #shorts"
+        },
+        {
+          "name": "Rear Delt Flyes + Lateral Raises (Superset)",
+          "setsReps": "3 × 12–15 each",
+          "rir": "0–1",
+          "muscle": "Rear & Side Delts",
+          "diagram": "rearDelt",
+          "cues": [
+            "Superset from your existing split: rear delt flyes straight into lateral raises, 12–15 reps each."
+          ],
+          "tutorialQuery": "rear delt cable flyes lateral raises superset form",
+          "shortsQuery": "rear delt cable flyes lateral raises superset form #shorts"
+        }
     ]
   },
   {
