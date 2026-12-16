@@ -13,6 +13,24 @@ const TARGETS = {
 
 const LOG = [
   {
+    date: "2026-12-15",
+    label: "Rest / foot-safe day (35-min morning run; target ~3,300–3,450 kcal)",
+    items: [
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "breakfast · ½ of 32 oz tub", kcal: 240, p: 43, c: 16, sugar: 0, f: 0, fiber: 0 },
+      { name: "Tuna Salad", portion: "lunch · 1 can tuna in water + ~⅕ tub Greek yogurt + Dijon, salt, pepper, garlic powder", kcal: 276, p: 49, c: 8, sugar: 0, f: 1, fiber: 0 },
+      { name: "Dave's Killer Everything Bagel", portion: "lunch · 1 bagel (label: 280 kcal / 13g P / 6g added sugar / 6g fiber)", kcal: 280, p: 13, c: 51, sugar: 6, f: 6, fiber: 6 },
+      { name: "Eggs Fried in Olive Oil", portion: "lunch · 3 eggs, generous olive oil", kcal: 330, p: 18, c: 2, sugar: 0, f: 29, fiber: 0 },
+      { name: "Dave's Killer Everything Bagel", portion: "½ bagel", kcal: 140, p: 7, c: 26, sugar: 3, f: 3, fiber: 3 },
+      { name: "Dave's Killer Everything Bagel", portion: "other ½ bagel", kcal: 140, p: 7, c: 26, sugar: 3, f: 3, fiber: 3 },
+      { name: "Venison Chops", portion: "dinner · 8 pieces incl. 1 already eaten, est. ~10 oz cooked (not weighed), salt/pepper/garlic rub, olive oil", kcal: 570, p: 91, c: 0, sugar: 0, f: 17, fiber: 0 },
+      { name: "Pasta with Parmesan", portion: "dinner · ~4/7 box pasta + 2 Tbsp Parmesan + 1 tsp olive oil + garlic powder", kcal: 1044, p: 36, c: 194, sugar: 0, f: 12, fiber: 10 }
+    ],
+    notes: [
+      "Foot-safe block day 1; fat cap tightened to 80g. Final 3,020 kcal / 264g protein / 71g fat / 12g added sugar — fat under the new cap, protein above range.",
+      "35-min morning run burned ~400–450 kcal, so the day was called against ~3,300–3,450 kcal rather than the rest-day range. Banana and cottage cheese were considered as closers but not confirmed eaten Dec 15 — not logged."
+    ]
+  },
+  {
     date: "2026-12-14",
     label: "Lift + easy run (target ~3,500–3,650 kcal) · lock-in day 1",
     items: [
