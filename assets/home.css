@@ -1,0 +1,68 @@
+/* At-home page extras (builds on style.css) */
+:root{--g-glutes:#1A73E8;--g-abd:#12A4AF;--g-core:#F29900;--red-tonal:#FAD2CF;--on-red:#5C0A06;--band:#FF6A13}
+@media(prefers-color-scheme:dark){:root{--g-glutes:#8AB4F8;--g-abd:#5CD6DF;--g-core:#F9C74F;--red-tonal:#601410;--on-red:#FAD2CF;--band:#FF8A47}}
+
+.lede{margin:.25rem 0 1.1rem;font-size:.84rem;color:var(--muted)}
+
+/* Session map */
+.map{background:var(--surface);border-radius:18px;box-shadow:var(--e1);padding:1.1rem 1.25rem;margin-bottom:1.1rem}
+.map-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.map-head h3{margin:0}
+.map-total{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;color:var(--muted)}
+.map-total b{color:var(--fg);font-size:1.05rem}
+.split{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin:.7rem 0 .55rem}
+.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.72rem;color:var(--muted);margin-bottom:.6rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.legend i.dot{border-radius:50%;background:none;border:2px dotted var(--d-far)}
+.legend i.bnd{height:3px;width:14px;border-radius:2px;background:var(--band)}
+.mrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.4rem 1fr auto;gap:.15rem .6rem;align-items:center;width:100%;padding:.55rem .5rem;margin:0 -.5rem;border-radius:12px;cursor:pointer}
+.mrow:hover{background:var(--surface-2)}
+.mrow:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.mrow .n{font:600 .72rem "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.mrow .t{font-size:.8rem;font-weight:500;line-height:1.25}
+.mrow .r{font:500 .72rem "JetBrains Mono",ui-monospace,monospace;color:var(--muted);white-space:nowrap}
+.tiles{grid-column:2/4;display:flex;gap:4px}
+.tiles i{flex:0 0 auto;width:calc((100% - 16px)/5);max-width:3rem;height:14px;border-radius:5px}
+
+/* Rules tiles */
+.tiles-rules{display:grid;gap:.65rem;grid-template-columns:1fr;margin:0 0 1.5rem}
+@media(min-width:560px){.tiles-rules{grid-template-columns:1fr 1fr}}
+.rule{border-radius:16px;padding:.85rem 1rem;background:var(--surface);box-shadow:var(--e1);position:relative;overflow:hidden}
+.rule::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--blue)}
+.rule.band::before{background:var(--band)}
+.rule.foot::before{background:var(--d-far)}
+.rule.stop{background:var(--red-tonal);color:var(--on-red)}
+.rule.stop::before{background:#D93025}
+.rule h4{margin:0 0 .2rem;font-size:.86rem}
+.rule p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.45}
+.rule.stop p{color:inherit;opacity:.9}
+
+.card.flash{animation:flash 1.1s ease}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--blue)}100%{box-shadow:var(--e3)}}
+.rest{font:500 .66rem "JetBrains Mono",ui-monospace,monospace}
+.dots{display:flex;gap:4px;margin-top:.7rem}
+.dots i{width:12px;height:12px;border-radius:4px}
+.cue-p{margin:0 0 .7rem;font-size:.84rem}
+
+/* Diagram additions */
+.diagram .band{fill:none;stroke:var(--band);stroke-width:3.5}
+.diagram .bandl{stroke:var(--band);stroke-width:3;stroke-linecap:round;fill:none}
+.diagram .bag{fill:var(--d-eq)}
+.diagram .boot{fill:var(--d-far)}
+.diagram .ul{fill:none;stroke:var(--d-far);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 11}
+
+/* Swaps */
+.swaps{display:grid;gap:.65rem;grid-template-columns:1fr;margin-bottom:1.5rem}
+@media(min-width:640px){.swaps{grid-template-columns:1fr 1fr}}
+.swap{background:var(--surface);border-radius:16px;box-shadow:var(--e1);padding:.85rem 1rem}
+.swap .from{font-size:.7rem;color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.swap .to{display:flex;gap:.45rem;align-items:flex-start;font-size:.88rem;font-weight:600;margin:.1rem 0 .3rem}
+.swap .to svg{flex:none;margin-top:.2em;color:var(--blue)}
+.swap.skip .to{color:var(--muted)}
+.swap .keep{font-size:.76rem;color:var(--muted);line-height:1.45}
+.sect{margin:1.75rem 0 .75rem;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.card,.map{scroll-margin-top:7rem}
+.day-head .chips{margin:.6rem 0 .4rem}
