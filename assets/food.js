@@ -13,6 +13,30 @@ const TARGETS = {
 
 const LOG = [
   {
+    date: "2026-12-16",
+    label: "Rest (foot-safe) · home leg page built (target ~3,000–3,150 kcal)",
+    items: [
+      { name: "Banana", portion: "morning · 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "morning · last ~1/5 tub", kcal: 96, p: 17, c: 6, sugar: 0, f: 0, fiber: 0 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "lunch · 1/3 tub in tuna salad", kcal: 160, p: 29, c: 11, sugar: 0, f: 0, fiber: 0 },
+      { name: "Tuna (canned, in water)", portion: "lunch · 1 can + Dijon/salt/pepper", kcal: 130, p: 28, c: 0, sugar: 0, f: 1, fiber: 0 },
+      { name: "Dave's Killer Epic Everything Bagel", portion: "lunch · 1.5 bagels", kcal: 420, p: 20, c: 74, sugar: 9, f: 9, fiber: 9 },
+      { name: "Banana", portion: "afternoon · second banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Hard-Boiled Eggs", portion: "afternoon · 3 eggs", kcal: 210, p: 18, c: 2, sugar: 0, f: 15, fiber: 0 },
+      { name: "Fairlife Fat-Free Milk", portion: "afternoon · 1/5 of 52 oz bottle", kcal: 104, p: 17, c: 8, sugar: 0, f: 0, fiber: 0 },
+      { name: "Hard-Boiled Egg", portion: "evening · 1 egg pre-dinner", kcal: 70, p: 6, c: 1, sugar: 0, f: 5, fiber: 0 },
+      { name: "Venison Bacon (70/30)", portion: "evening · 7 pieces est. ~4.9 oz cooked", kcal: 392, p: 39, c: 0, sugar: 0, f: 25, fiber: 0 },
+      { name: "Chicken Breast, Thin (pan)", portion: "dinner · 2 of 4 thin breasts, est. ~6.5 oz raw", kcal: 200, p: 42, c: 0, sugar: 0, f: 6, fiber: 0 },
+      { name: "Dave's Killer Epic Everything Bagel", portion: "evening · 0.5 bagel", kcal: 140, p: 7, c: 25, sugar: 3, f: 3, fiber: 3 },
+      { name: "Banana", portion: "evening · third banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Sweet Potato", portion: "evening · 1 medium ~200g", kcal: 180, p: 4, c: 41, sugar: 0, f: 0, fiber: 6 },
+      { name: "Fairlife Fat-Free Milk", portion: "evening · another 1/5 bottle", kcal: 104, p: 17, c: 8, sugar: 0, f: 0, fiber: 0 },
+      { name: "Hard-Boiled Eggs", portion: "evening · 2 eggs", kcal: 140, p: 12, c: 1, sugar: 0, f: 10, fiber: 0 },
+      { name: "Dave's Killer Epic Everything Bagel", portion: "evening · 1 whole bagel", kcal: 280, p: 13, c: 49, sugar: 6, f: 6, fiber: 6 }
+    ],
+    notes: ["Final 2,941 kcal / 272g protein / 80g fat / 18g added sugar — fat exactly at cap. Oven out, pan-cooked. Venison bacon 17 lb venison : 7-8 lb pork (~70/30)."]
+  },
+  {
     date: "2026-12-15",
     label: "Rest / foot-safe day (35-min morning run; target ~3,300–3,450 kcal)",
     items: [
