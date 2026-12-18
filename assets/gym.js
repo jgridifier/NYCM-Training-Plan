@@ -76,17 +76,18 @@ Object.assign(DIAGRAMS, {
       ${Arw(176, 60, 154, 60)}`,
   },
   gymCableCurl: {
-    cap: "Seated on a bench facing the low pulley · elbows pinned · curl and squeeze",
+    cap: "Standing, both hands on the bar · elbows pinned · curl and squeeze",
     body: `
-      ${Floor()}${Seat(30, 100, 56)}
-      <circle class="ring" cx="190" cy="130" r="5"/>
-      ${G(P("68,84 100,112") + `<line class="eq thin" x1="100" y1="112" x2="190" y2="130"/>`)}
-      ${P("58,96 60,52", "bd tr")}
-      ${P("60,98 104,98")}${P("104,98 106,134")}
-      ${P("62,58 66,84")}
-      ${P("66,84 100,62", "hi")}
-      <line class="eq thin" x1="100" y1="62" x2="190" y2="130"/><line class="eq" x1="97" y1="56" x2="104" y2="68"/>
-      ${Hd(62, 38)}${Crv(82, 112, 118, 96, 108, 66)}`,
+      ${Floor()}
+      <circle class="ring" cx="196" cy="130" r="5"/>
+      ${G(P("90,76 112,104") + `<line class="eq thin" x1="112" y1="104" x2="196" y2="130"/>`)}
+      ${P("88,94 96,134 106,136", "bd far")}
+      ${P("88,94 84,134 94,136")}
+      ${P("88,42 88,94", "bd tr")}
+      ${P("88,52 90,76")}
+      ${P("90,76 122,56", "hi")}
+      <line class="eq thin" x1="122" y1="56" x2="196" y2="130"/><line class="eq" x1="118" y1="50" x2="126" y2="62"/>
+      ${Hd(90, 28)}${Crv(100, 112, 134, 98, 126, 66)}`,
   },
   gymPreacher: {
     cap: "Seated, arms resting on the pad · full stretch down, squeeze at the top",
@@ -129,16 +130,16 @@ Object.assign(DIAGRAMS, {
 const PAGE = {
   title: "Gym Arms and Legs (foot-safe)",
   heading: "Seated & Lying Session",
-  subPrefix: "Seated or lying only",
+  subPrefix: "Seated or lying, plus one standing curl",
   kicker: "Gym workout",
   chips: [
     { k: "Legs", v: "1–2 reps in reserve" },
     { k: "Arms", v: "0–1 reps in reserve", accent: true },
     { k: "Rest", v: "2 min after the thrust · 60–90s after the rest" },
   ],
-  intro: "Everything is seated or lying. The left foot rests and never pushes or braces. Both legs work equally. Stop if the outer foot throbs.",
+  intro: "Everything is seated or lying, except the standing cable curl. The left foot rests and never pushes or braces. Both legs work equally. Stop if the outer foot throbs.",
   rules: [
-    { tone: "foot", title: "Left foot rests", body: "It never pushes or braces. Seated and lying only." },
+    { tone: "foot", title: "Left foot rests", body: "It never pushes or braces. Seated and lying only, except the standing cable curl." },
     { tone: "effort", title: "Both legs work equally", body: "Same load and reps on each side." },
     { tone: "effort", title: "Leave a rep or two", body: "Legs: 1–2 reps in reserve. Arms: 0–1." },
     { tone: "stop", title: "Stop if the outer foot throbs", body: "End the set and the exercise." },
@@ -174,9 +175,9 @@ const PAGE = {
     { section: "Back and arms", name: "Chest-Supported Row (Machine)", muscle: "Upper back", group: "back", sets: 3, reps: "8–12", rest: "60–90s", diagram: "gymRow",
       cues: ["Use the chest-supported row machine: chest on the pad, feet resting on the footplate so neither foot is on the floor."],
       tutorialQuery: "chest supported row machine proper form", shortsQuery: "chest supported row machine form shorts" },
-    { section: "Back and arms", name: "Seated Cable Curl", muscle: "Biceps", group: "arms", sets: 4, reps: "8–12", rest: "60–90s", diagram: "gymCableCurl",
-      cues: ["Seated on a bench facing the low pulley, right foot planted, left foot resting.", "Set the bench and station up before loading, and keep your elbows pinned to your sides."],
-      tutorialQuery: "seated cable curl low pulley form", shortsQuery: "seated cable curl form shorts" },
+    { section: "Back and arms", name: "Standing Cable Curl (Two-Hand)", muscle: "Biceps", group: "arms", sets: 4, reps: "8–12", rest: "60–90s", diagram: "gymCableCurl",
+      cues: ["The one standing exercise: face the low pulley, both hands on the bar, and keep your weight even on both feet.", "Elbows pinned to your sides; don't brace on the outer edge of the left foot.", "Set the station up before loading, and stop if the outer foot throbs."],
+      tutorialQuery: "standing cable curl low pulley two hand form", shortsQuery: "standing cable curl form shorts" },
     { section: "Back and arms", name: "Seated Overhead Cable Triceps Extension", muscle: "Triceps", group: "arms", sets: 4, reps: "8–12", rest: "60–90s", diagram: "overheadTri",
       cues: ["Seated on a bench facing away from the cable."],
       tutorialQuery: "seated overhead cable triceps extension form", shortsQuery: "overhead cable triceps extension form shorts" },
@@ -195,6 +196,6 @@ const PAGE = {
   ],
   extras: [
     { title: "Getting there", items: ["Cab or car to the door, boot on. Set up each station before loading it, and don't carry weights while walking."] },
-    { title: "Not doing", items: ["Leg press.", "Standing cable work.", "Squats and lunges.", "Leg curls (ask her).", "Calf raises."] },
+    { title: "Not doing", items: ["Leg press.", "Other standing cable work (the cable curl is the only exception).", "Squats and lunges.", "Leg curls (ask her).", "Calf raises."] },
   ],
 };
