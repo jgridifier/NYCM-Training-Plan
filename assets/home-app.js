@@ -1,12 +1,17 @@
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = (n) => String(n).padStart(2, "0");
 const yt = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
-const { exercises, groups } = HOME;
+const { exercises, groups } = PAGE;
 const totalSets = exercises.reduce((a, e) => a + e.sets, 0);
 const bySet = Object.keys(groups).map((k) => ({ k, n: exercises.filter((e) => e.group === k).reduce((a, e) => a + e.sets, 0) }));
 
-document.getElementById("chips").innerHTML = HOME.chips
+document.getElementById("chips").innerHTML = PAGE.chips
   .map((c) => `<span class="chip${c.accent ? " accent" : ""}">${esc(c.k)}: <b>${esc(c.v)}</b></span>`).join("");
-document.getElementById("sub").textContent = `Glute focus · temporary page · ${totalSets} working sets`;
+document.getElementById("sub").textContent = `${PAGE.subPrefix} · ${totalSets} working sets`;
+document.title = `${PAGE.title} · NYCM Training Plan`;
+document.getElementById("page-title").textContent = PAGE.title;
+document.getElementById("page-heading").textContent = PAGE.heading;
+document.getElementById("page-kicker").textContent = PAGE.kicker;
 
 // Session map: one tile per working set, coloured by muscle group
 document.getElementById("map").innerHTML = `
@@ -17,22 +22,22 @@ document.getElementById("map").innerHTML = `
   <div class="legend">
     ${bySet.map((b) => `<span><i style="background:${groups[b.k].color}"></i>${esc(groups[b.k].label)} · ${b.n} sets (${Math.round((b.n / totalSets) * 100)}%)</span>`).join("")}
   </div>
-  <div class="legend"><span><i class="bnd"></i>Mini band</span><span><i class="dot"></i>Left leg, unloaded</span></div>
+  ${PAGE.diagramLegend ? `<div class="legend"><span><i class="bnd"></i>Mini band</span><span><i class="dot"></i>Left leg, unloaded</span></div>` : ""}
   ${exercises.map((e, i) => `
     <button type="button" class="mrow" data-i="${i}" aria-label="Open ${esc(e.name)}">
-      <span class="n">0${i + 1}</span><span class="t">${esc(e.name)}</span><span class="r">${e.sets} × ${esc(e.reps)}</span>
+      <span class="n">${pad(i + 1)}</span><span class="t">${esc(e.name)}</span><span class="r">${e.sets} × ${esc(e.reps)}</span>
       <span class="tiles">${Array.from({ length: e.sets }, () => `<i style="background:${groups[e.group].color}"></i>`).join("")}</span>
     </button>`).join("")}`;
 
-document.getElementById("rules").innerHTML = HOME.rules
+document.getElementById("rules").innerHTML = PAGE.rules
   .map((r) => `<div class="rule ${r.tone}"><h4>${esc(r.title)}</h4><p>${esc(r.body)}</p></div>`).join("");
 
-document.getElementById("intro").textContent = HOME.intro;
+document.getElementById("intro").textContent = PAGE.intro;
 
 document.getElementById("list").innerHTML = exercises.map((e, i) => `
-  <article class="card" id="ex${i}">
+  ${e.section && e.section !== (exercises[i - 1] || {}).section ? `<div class="sect">${esc(e.section)}</div>` : ""}<article class="card" id="ex${i}">
     <button type="button" class="row" aria-expanded="false">
-      <span class="num">0${i + 1}</span>
+      <span class="num">${pad(i + 1)}</span>
       <span class="info"><span class="name">${esc(e.name)}</span>
         <span class="meta"><span class="tag" style="background:color-mix(in srgb,${groups[e.group].color} 18%,transparent);color:var(--fg)">${esc(e.muscle)}</span><span class="tag rest">${esc(e.rest)} rest</span></span></span>
       <span class="sets">${e.sets} × ${esc(e.reps)}</span>
@@ -68,13 +73,16 @@ document.querySelectorAll(".mrow").forEach((b) => b.addEventListener("click", ()
 }));
 
 const arrow = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-document.getElementById("swaps").innerHTML = HOME.swaps.map((s) => `
+document.getElementById("swaps").innerHTML = (PAGE.swaps || []).map((s) => `
   <div class="swap${s.skip ? " skip" : ""}"><div class="from">${esc(s.from)}</div>
     <div class="to">${arrow}<span>${esc(s.to)}</span></div><div class="keep">${esc(s.keep)}</div></div>`).join("");
 
-document.getElementById("notes").innerHTML = `<h3>Notes &amp; reminders</h3><ul>${HOME.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
+document.getElementById("swaps-wrap").hidden = !PAGE.swaps;
+document.getElementById("extras").innerHTML = PAGE.extras.map((x) => `<section class="rules"><h3>${esc(x.title)}</h3><ul>${x.items.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>`).join("");
 
 const hdr = document.querySelector(".site-header");
 const onScroll = () => hdr.classList.toggle("raised", window.scrollY > 4);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+document.querySelector(".sitenav [aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" });

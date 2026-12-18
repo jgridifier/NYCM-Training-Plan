@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Arms and Legs (foot-safe) · NYCM Training Plan</title>
+  <meta name="description" content="Foot-safe gym workout: everything seated or lying, for arms, back and legs." />
+  <meta name="theme-color" content="#1A73E8" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/home.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" width="44" height="44" />
+        <div>
+          <h1 id="page-title"></h1>
+          <p id="sub"></p>
+        </div>
+      </div>
+      <nav class="sitenav" aria-label="Pages">
+        <a href="./">Training plan</a>
+        <a href="food.html">Food log</a>
+        <a href="leg-home.html">Leg day (home)</a>
+        <a href="gym.html" aria-current="page">Gym (foot-safe)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="day-head">
+      <div class="kicker-row"><span class="kicker" id="page-kicker"></span></div>
+      <h2 id="page-heading"></h2>
+      <div class="chips" id="chips"></div>
+      <p class="lede" id="intro"></p>
+    </div>
+
+    <section class="map" id="map" aria-label="Session overview"></section>
+    <div class="tiles-rules" id="rules"></div>
+
+    <div class="sect">Exercises</div>
+    <div id="list"></div>
+
+    <div id="swaps-wrap">
+      <div class="sect">Normal exercises &amp; home swaps</div>
+      <div class="swaps" id="swaps"></div>
+    </div>
+
+    <div id="extras"></div>
+    <footer>Tap an exercise for the form diagram, cues and YouTube demos.</footer>
+  </main>
+
+  <script src="assets/diagrams.js"></script>
+  <script src="assets/gym.js"></script>
+  <script src="assets/home-app.js"></script>
+</body>
+</html>

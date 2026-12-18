@@ -84,7 +84,12 @@ Object.assign(DIAGRAMS, {
   },
 });
 
-const HOME = {
+const PAGE = {
+  title: "Leg Day at Home, Foot-Safe",
+  heading: "Foot-Safe Glute Session",
+  subPrefix: "Glute focus · temporary page",
+  kicker: "Today's workout",
+  diagramLegend: true,
   chips: [
     { k: "Equipment", v: "couch · backpack 25–30 lb · mini band" },
     { k: "Effort", v: "0–1 RIR · 3-sec lowering", accent: true },
@@ -172,9 +177,11 @@ const HOME = {
     { from: "Calf raise", to: "Skip", keep: "Out until healed.", skip: true },
     { from: "Hanging leg raise", to: "Reverse crunch + dead bug superset", keep: "Curl the pelvis without swinging; feet stay in the air." },
   ],
-  notes: [
+  extras: [
+    { title: "Notes & reminders", items: [
     "Zone 1 fifth-metatarsal guardrail: keep the left ankle neutral and relaxed in the boot. Avoid turning the foot outward (eversion), which pulls on the peroneus brevis attachment.",
     "Backpack comfort: put a folded towel or hoodie under the book-filled backpack so the corners don't dig in.",
     "Questions for the next doctor visit: cleared for seated leg curls if the pad sits high on the calf, clear of the boot? Timeline for kicking and wall push-offs in the pool?",
+    ] },
   ],
 };

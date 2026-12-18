@@ -19,7 +19,7 @@
       <div class="brand">
         <img src="assets/logo.svg" alt="" width="44" height="44" />
         <div>
-          <h1>Leg Day at Home, Foot-Safe</h1>
+          <h1 id="page-title"></h1>
           <p id="sub"></p>
         </div>
       </div>
@@ -27,14 +27,15 @@
         <a href="./">Training plan</a>
         <a href="food.html">Food log</a>
         <a href="leg-home.html" aria-current="page">Leg day (home)</a>
+        <a href="gym.html">Gym (foot-safe)</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <div class="day-head">
-      <div class="kicker-row"><span class="kicker">Today's workout</span></div>
-      <h2>Foot-Safe Glute Session</h2>
+      <div class="kicker-row"><span class="kicker" id="page-kicker"></span></div>
+      <h2 id="page-heading"></h2>
       <div class="chips" id="chips"></div>
       <p class="lede" id="intro"></p>
     </div>
@@ -45,10 +46,12 @@
     <div class="sect">Exercises</div>
     <div id="list"></div>
 
-    <div class="sect">Normal exercises &amp; home swaps</div>
-    <div class="swaps" id="swaps"></div>
+    <div id="swaps-wrap">
+      <div class="sect">Normal exercises &amp; home swaps</div>
+      <div class="swaps" id="swaps"></div>
+    </div>
 
-    <section class="rules" id="notes"></section>
+    <div id="extras"></div>
     <footer>Tap an exercise for the form diagram, cues and YouTube demos.</footer>
   </main>
 
