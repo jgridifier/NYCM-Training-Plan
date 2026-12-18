@@ -61,6 +61,33 @@ Object.assign(DIAGRAMS, {
       ${P("44,92 24,86")}${Hd(34, 90)}${Dot(106, 94, 6)}
       ${Crv(128, 84, 142, 72, 132, 62)}`,
   },
+  gymRow: {
+    cap: "Chest on the pad · feet rest on the footplate, off the floor · row and squeeze",
+    body: `
+      ${Floor()}${Seat(26, 100, 52)}
+      <rect class="pad" x="116" y="42" width="11" height="54" rx="5"/><line class="eq thin" x1="121" y1="96" x2="121" y2="136"/>
+      ${Pad(120, 114, 64, 8)}<line class="eq thin" x1="152" y1="122" x2="152" y2="136"/>
+      ${G(P("106,58 148,64") + `<line class="eq" x1="148" y1="56" x2="148" y2="72"/>`)}
+      ${P("78,98 106,54", "bd tr")}
+      <line class="hi" x1="84" y1="86" x2="102" y2="62" stroke-width="11"/>
+      ${P("78,100 122,102")}${P("122,102 130,114 150,112")}
+      ${P("106,58 96,72 122,76")}
+      ${Hd(112, 40)}${Dot(100, 68, 6)}
+      ${Arw(176, 60, 154, 60)}`,
+  },
+  gymCableCurl: {
+    cap: "Seated on a bench facing the low pulley · elbows pinned · curl and squeeze",
+    body: `
+      ${Floor()}${Seat(30, 100, 56)}
+      <circle class="ring" cx="190" cy="130" r="5"/>
+      ${G(P("68,84 100,112") + `<line class="eq thin" x1="100" y1="112" x2="190" y2="130"/>`)}
+      ${P("58,96 60,52", "bd tr")}
+      ${P("60,98 104,98")}${P("104,98 106,134")}
+      ${P("62,58 66,84")}
+      ${P("66,84 100,62", "hi")}
+      <line class="eq thin" x1="100" y1="62" x2="190" y2="130"/><line class="eq" x1="97" y1="56" x2="104" y2="68"/>
+      ${Hd(62, 38)}${Crv(82, 112, 118, 96, 108, 66)}`,
+  },
   gymPreacher: {
     cap: "Seated, arms resting on the pad · full stretch down, squeeze at the top",
     body: `
@@ -144,12 +171,12 @@ const PAGE = {
     { section: "Back and arms", name: "Underhand Lat Pulldown", muscle: "Lats & Biceps", group: "back", sets: 3, reps: "8–10", rest: "60–90s", diagram: "latPulldown",
       cues: ["Same setup as the lat pulldown, palms facing you."],
       tutorialQuery: "underhand lat pulldown proper form", shortsQuery: "underhand lat pulldown form shorts" },
-    { section: "Back and arms", name: "Chest-Supported Row", muscle: "Upper back", group: "back", sets: 3, reps: "8–12", rest: "60–90s", diagram: "chestRow",
-      cues: ["Chest on the pad, feet resting."],
-      tutorialQuery: "chest supported row proper form", shortsQuery: "chest supported row form shorts" },
-    { section: "Back and arms", name: "Incline Dumbbell Curl", muscle: "Biceps", group: "arms", sets: 4, reps: "8–12", rest: "60–90s", diagram: "inclineCurl",
-      cues: ["Seated on an incline bench."],
-      tutorialQuery: "incline dumbbell curl proper form", shortsQuery: "incline dumbbell curl form shorts" },
+    { section: "Back and arms", name: "Chest-Supported Row (Machine)", muscle: "Upper back", group: "back", sets: 3, reps: "8–12", rest: "60–90s", diagram: "gymRow",
+      cues: ["Use the chest-supported row machine: chest on the pad, feet resting on the footplate so neither foot is on the floor."],
+      tutorialQuery: "chest supported row machine proper form", shortsQuery: "chest supported row machine form shorts" },
+    { section: "Back and arms", name: "Seated Cable Curl", muscle: "Biceps", group: "arms", sets: 4, reps: "8–12", rest: "60–90s", diagram: "gymCableCurl",
+      cues: ["Seated on a bench facing the low pulley, right foot planted, left foot resting.", "Set the bench and station up before loading, and keep your elbows pinned to your sides."],
+      tutorialQuery: "seated cable curl low pulley form", shortsQuery: "seated cable curl form shorts" },
     { section: "Back and arms", name: "Seated Overhead Cable Triceps Extension", muscle: "Triceps", group: "arms", sets: 4, reps: "8–12", rest: "60–90s", diagram: "overheadTri",
       cues: ["Seated on a bench facing away from the cable."],
       tutorialQuery: "seated overhead cable triceps extension form", shortsQuery: "overhead cable triceps extension form shorts" },
