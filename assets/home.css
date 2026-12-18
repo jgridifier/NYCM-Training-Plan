@@ -66,3 +66,16 @@
 
 .card,.map{scroll-margin-top:7rem}
 .day-head .chips{margin:.6rem 0 .4rem}
+
+/* Week strip + extra group colour */
+:root{--g-chest:#9334E6}
+@media(prefers-color-scheme:dark){:root{--g-chest:#D7AEFB}}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin:.2rem 0 1.1rem}
+.wd{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.55rem .15rem;border-radius:14px;background:var(--surface);box-shadow:var(--e1);text-decoration:none;color:var(--fg);min-width:0;text-align:center;transition:box-shadow .15s,background .15s}
+a.wd:hover{box-shadow:var(--e2)}
+.wd b{font-size:.74rem;font-weight:600}
+.wd span{font-size:.6rem;color:var(--muted);line-height:1.2;overflow-wrap:anywhere}
+.wd.on{background:var(--blue-tonal);color:var(--on-blue-tonal);box-shadow:var(--e2)}
+.wd.on span{color:inherit;opacity:.85}
+.wd.off{background:var(--surface-2);box-shadow:none}
+.wd.off b,.wd.off span{color:var(--muted)}

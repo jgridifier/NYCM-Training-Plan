@@ -75,19 +75,40 @@ Object.assign(DIAGRAMS, {
       ${Hd(112, 40)}${Dot(100, 68, 6)}
       ${Arw(176, 60, 154, 60)}`,
   },
-  gymCableCurl: {
-    cap: "Standing, both hands on the bar · elbows pinned · curl and squeeze",
+  gymBench: {
+    cap: "Flat bench · right foot planted, left boot rests · lower to chest, press up",
     body: `
-      ${Floor()}
-      <circle class="ring" cx="196" cy="130" r="5"/>
-      ${G(P("90,76 112,104") + `<line class="eq thin" x1="112" y1="104" x2="196" y2="130"/>`)}
-      ${P("88,94 96,134 106,136", "bd far")}
-      ${P("88,94 84,134 94,136")}
-      ${P("88,42 88,94", "bd tr")}
-      ${P("88,52 90,76")}
-      ${P("90,76 122,56", "hi")}
-      <line class="eq thin" x1="122" y1="56" x2="196" y2="130"/><line class="eq" x1="118" y1="50" x2="126" y2="62"/>
-      ${Hd(90, 28)}${Crv(100, 112, 134, 98, 126, 66)}`,
+      ${Floor()}${Pad(14, 100, 158, 8)}<line class="eq thin" x1="40" y1="108" x2="40" y2="136"/><line class="eq thin" x1="146" y1="108" x2="146" y2="136"/>
+      <line class="eq thin" x1="66" y1="46" x2="66" y2="100"/>
+      ${G(P("84,92 84,76") + Plate(84, 72, 10))}
+      ${P("44,94 112,94", "bd tr")}
+      ${P("112,94 140,80 150,134")}${P("112,94 134,84 160,90", "bd far")}
+      <line class="hi" x1="76" y1="94" x2="90" y2="94" stroke-width="11"/>
+      ${P("84,92 84,50", "hi")}${Plate(84, 44, 12)}
+      ${Hd(32, 90)}${Dot(84, 92, 6)}
+      ${Arw(110, 70, 110, 40)}`,
+  },
+  gymEzCurl: {
+    cap: "Seated, back supported · elbows pinned · curl and squeeze",
+    body: `
+      ${Floor()}${Seat(36, 100, 62)}${Pad(30, 50, 8, 54)}
+      ${G(P("70,84 74,110") + `<rect class="eqf" x="68" y="108" width="12" height="8" rx="3"/>`)}
+      ${P("56,96 58,52", "bd tr")}
+      ${P("58,98 108,98")}${P("108,98 110,134")}
+      ${P("62,58 66,84")}
+      ${P("66,84 102,64", "hi")}<rect class="eqf" x="98" y="56" width="12" height="14" rx="4"/>
+      ${Hd(60, 36)}${Crv(84, 112, 118, 98, 110, 70)}`,
+  },
+  gymDbCurl: {
+    cap: "Seated upright · alternate arms · no swaying",
+    body: `
+      ${Floor()}${Seat(36, 100, 62)}${Pad(30, 50, 8, 54)}
+      ${G(P("70,84 74,110") + Db(74, 114, true))}
+      ${P("56,96 58,52", "bd tr")}
+      ${P("58,98 108,98")}${P("108,98 110,134")}
+      ${P("62,58 66,84")}
+      ${P("66,84 100,62", "hi")}${Db(104,60,true)}
+      ${Hd(60, 36)}${Crv(84, 112, 118, 98, 110, 68)}`,
   },
   gymPreacher: {
     cap: "Seated, arms resting on the pad · full stretch down, squeeze at the top",
@@ -100,17 +121,6 @@ Object.assign(DIAGRAMS, {
       ${P("60,62 102,82")}
       ${P("102,82 100,48", "hi")}${Db(100, 44, true)}
       ${Hd(60, 38)}${Crv(130, 104, 138, 64, 112, 48)}`,
-  },
-  gymHammer: {
-    cap: "Seated on a bench · thumbs up · elbows pinned to your ribs",
-    body: `
-      ${Floor()}${Seat(36, 100, 62)}
-      ${G(P("72,84 74,110") + Db(74, 114, true))}
-      ${P("64,96 66,48", "bd tr")}
-      ${P("66,98 110,98")}${P("110,98 112,134")}
-      ${P("66,56 70,84", "bd")}
-      ${P("70,84 104,64", "hi")}${Db(108, 62, true)}
-      ${Hd(68, 34)}${Crv(84, 112, 114, 98, 112, 70)}`,
   },
   gymLateral: {
     cap: "Seated on a bench · ~30° forward · lead with elbows to shoulder height",
@@ -127,75 +137,139 @@ Object.assign(DIAGRAMS, {
   },
 });
 
+const ex = (name, muscle, group, sets, reps, diagram, cues, tut, short, o = {}) =>
+  ({ name, muscle, group, sets, reps, rest: "60–90s", diagram, cues, tutorialQuery: tut, shortsQuery: short, ...o });
+
+const THRUST_CUES = [
+  "Single-leg: right foot flat, left leg straight in the air.",
+  "Shins-up: wrap a thick barbell pad or folded mat under the shins/knees so the bench doesn't dig into the upper boot.",
+];
+
 const PAGE = {
   title: "Gym Arms and Legs (foot-safe)",
-  heading: "Seated & Lying Session",
-  subPrefix: "Seated or lying, plus one standing curl",
-  kicker: "Gym workout",
+  heading: "",
+  subPrefix: "Boot on · seated or lying",
+  kicker: "",
   chips: [
-    { k: "Legs", v: "1–2 reps in reserve" },
-    { k: "Arms", v: "0–1 reps in reserve", accent: true },
+    { k: "Compounds", v: "1–2 reps in reserve" },
+    { k: "Arms & isolation", v: "0–1 reps in reserve", accent: true },
     { k: "Rest", v: "2 min after the thrust · 60–90s after the rest" },
   ],
-  intro: "Everything is seated or lying, except the standing cable curl. The left foot rests and never pushes or braces. Both legs work equally. Stop if the outer foot throbs.",
+  intro: "Boot on for all gym sessions. Lying or seated setups only. The left foot rests and never pushes or braces. Stop immediately if the outer edge of your left foot throbs or pulls.",
   rules: [
-    { tone: "foot", title: "Left foot rests", body: "It never pushes or braces. Seated and lying only, except the standing cable curl." },
-    { tone: "effort", title: "Both legs work equally", body: "Same load and reps on each side." },
-    { tone: "effort", title: "Leave a rep or two", body: "Legs: 1–2 reps in reserve. Arms: 0–1." },
-    { tone: "stop", title: "Stop if the outer foot throbs", body: "End the set and the exercise." },
+    { tone: "foot", title: "Boot on, lying or seated", body: "Boot on for all gym sessions. No standing work, no carrying weights while walking." },
+    { tone: "foot", title: "Left foot stays out of it", body: "It rests and never pushes or braces. Both legs work equally." },
+    { tone: "effort", title: "Reps in reserve", body: "Compounds (presses, rows, pulldowns, thrusts): 1–2. Arms, delts and isolation: 0–1." },
+    { tone: "stop", title: "Stop immediately", body: "If the outer edge of the left foot throbs or pulls." },
   ],
   groups: {
-    legs: { label: "Legs", color: "var(--g-glutes)" },
+    legs: { label: "Legs & core", color: "var(--g-glutes)" },
     back: { label: "Back", color: "var(--g-abd)" },
+    chest: { label: "Chest", color: "var(--g-chest)" },
     arms: { label: "Arms & shoulders", color: "var(--g-core)" },
   },
-  exercises: [
-    { section: "Legs", name: "Shins-Up Hip Thrust", muscle: "Glutes", group: "legs", sets: 4, reps: "8–12", rest: "2 min", diagram: "gymThrust",
-      cues: ["Upper back on a bench, lower legs resting on a second bench or box, barbell or machine load on the hips.", "Ask staff to load the bar, or use a hip thrust or Smith machine."],
-      tutorialQuery: "hip thrust shins up bench machine form", shortsQuery: "hip thrust smith machine form shorts" },
-    { section: "Legs", name: "Seated Leg Extension", muscle: "Quads", group: "legs", sets: 3, reps: "10–15", rest: "60–90s", diagram: "gymExt",
-      cues: ["Pad on the shins, left foot relaxed."],
-      tutorialQuery: "seated leg extension proper form", shortsQuery: "leg extension form shorts" },
-    { section: "Legs", name: "Seated Hip Abduction", muscle: "Glute medius", group: "legs", sets: 3, reps: "15–20", rest: "60–90s", diagram: "gymAbduct",
-      cues: ["Machine pushes the knees apart, feet rest on the pads."],
-      tutorialQuery: "seated hip abduction machine form", shortsQuery: "hip abduction machine form shorts" },
-    { section: "Legs", name: "Seated Hip Adduction", muscle: "Inner thigh", group: "legs", sets: 3, reps: "12–15", rest: "60–90s", diagram: "gymAdduct",
-      cues: ["Machine squeezes the knees together."],
-      tutorialQuery: "seated hip adduction machine form", shortsQuery: "hip adduction machine form shorts" },
-    { section: "Legs", name: "Reverse Crunch", muscle: "Core", group: "legs", sets: 3, reps: "12–15", rest: "60–90s", diagram: "gymCrunch",
-      cues: ["On a flat bench, hold the top edge and curl the knees to the chest."],
-      tutorialQuery: "reverse crunch flat bench form", shortsQuery: "reverse crunch form shorts" },
-
-    { section: "Back and arms", name: "Lat Pulldown", muscle: "Lats", group: "back", sets: 4, reps: "6–10", rest: "60–90s", diagram: "latPulldown",
-      cues: ["Thighs under the pad, right foot planted, left foot resting."],
-      tutorialQuery: "lat pulldown proper form", shortsQuery: "lat pulldown form shorts" },
-    { section: "Back and arms", name: "Underhand Lat Pulldown", muscle: "Lats & Biceps", group: "back", sets: 3, reps: "8–10", rest: "60–90s", diagram: "latPulldown",
-      cues: ["Same setup as the lat pulldown, palms facing you."],
-      tutorialQuery: "underhand lat pulldown proper form", shortsQuery: "underhand lat pulldown form shorts" },
-    { section: "Back and arms", name: "Chest-Supported Row (Machine)", muscle: "Upper back", group: "back", sets: 3, reps: "8–12", rest: "60–90s", diagram: "gymRow",
-      cues: ["Use the chest-supported row machine: chest on the pad, feet resting on the footplate so neither foot is on the floor."],
-      tutorialQuery: "chest supported row machine proper form", shortsQuery: "chest supported row machine form shorts" },
-    { section: "Back and arms", name: "Standing Cable Curl (Two-Hand)", muscle: "Biceps", group: "arms", sets: 4, reps: "8–12", rest: "60–90s", diagram: "gymCableCurl",
-      cues: ["The one standing exercise: face the low pulley, both hands on the bar, and keep your weight even on both feet.", "Elbows pinned to your sides; don't brace on the outer edge of the left foot.", "Set the station up before loading, and stop if the outer foot throbs."],
-      tutorialQuery: "standing cable curl low pulley two hand form", shortsQuery: "standing cable curl form shorts" },
-    { section: "Back and arms", name: "Seated Overhead Cable Triceps Extension", muscle: "Triceps", group: "arms", sets: 4, reps: "8–12", rest: "60–90s", diagram: "overheadTri",
-      cues: ["Seated on a bench facing away from the cable."],
-      tutorialQuery: "seated overhead cable triceps extension form", shortsQuery: "overhead cable triceps extension form shorts" },
-    { section: "Back and arms", name: "Skull Crusher", muscle: "Triceps", group: "arms", sets: 3, reps: "8–12", rest: "60–90s", diagram: "skullCrusher",
-      cues: ["Lying on a flat bench with an EZ-bar."],
-      tutorialQuery: "ez bar skull crusher proper form", shortsQuery: "skull crusher form shorts" },
-    { section: "Back and arms", name: "Preacher Curl", muscle: "Biceps", group: "arms", sets: 3, reps: "10–12", rest: "60–90s", diagram: "gymPreacher",
-      cues: ["Seated, arms on the pad."],
-      tutorialQuery: "preacher curl proper form", shortsQuery: "preacher curl form shorts" },
-    { section: "Back and arms", name: "Seated Dumbbell Hammer Curl", muscle: "Brachialis", group: "arms", sets: 3, reps: "10–12", rest: "60–90s", diagram: "gymHammer",
-      cues: ["Seated on a bench."],
-      tutorialQuery: "seated dumbbell hammer curl form", shortsQuery: "seated hammer curl form shorts" },
-    { section: "Back and arms", name: "Seated Dumbbell Lateral Raise", muscle: "Side delts", group: "arms", sets: 3, reps: "12–15", rest: "60–90s", diagram: "gymLateral",
-      cues: ["Seated on a bench."],
-      tutorialQuery: "seated dumbbell lateral raise form", shortsQuery: "seated lateral raise form shorts" },
+  week: [
+    { d: "Mon", t: "Upper A", key: "mon" },
+    { d: "Tue", t: "Legs A", key: "tue" },
+    { d: "Wed", t: "Off" },
+    { d: "Thu", t: "Upper B", key: "thu" },
+    { d: "Fri", t: "Legs B", key: "fri" },
+    { d: "Sat", t: "Upper C", key: "sat" },
+    { d: "Sun", t: "Off" },
+  ],
+  days: [
+    {
+      key: "mon", tab: "Mon", kicker: "Day 1 · Monday", heading: "Upper A: Chest, Back, Triceps",
+      exercises: [
+        ex("Flat Bench Press (Rack With Spotter, or DB)", "Chest", "chest", 4, "6–10", "gymBench",
+          ["Plant the right foot; let the left boot rest unloaded on the floor or bench.", "Use the rack with a spotter, or dumbbells."], "flat bench press proper form", "bench press form shorts"),
+        ex("Incline Dumbbell Press", "Upper chest", "chest", 4, "6–10", "inclinePress",
+          ["30° bench; keep the left foot relaxed."], "incline dumbbell press proper form", "incline dumbbell press form shorts"),
+        ex("Lat Pulldown", "Lats", "back", 4, "6–10", "latPulldown",
+          ["The thigh pad holds you down; zero foot drive needed."], "lat pulldown proper form", "lat pulldown form shorts"),
+        ex("Chest-Supported Row (Machine)", "Upper back", "back", 3, "8–12", "gymRow",
+          ["Replaces any bracing through the feet.", "Machine version: chest on the pad, feet resting on the footplate, off the floor."], "chest supported row machine proper form", "chest supported row machine form shorts"),
+        ex("Seated Pec Deck or Cable Fly", "Chest", "chest", 3, "10–12", "cableFly",
+          ["Controlled stretch, 1-second squeeze."], "seated pec deck proper form", "pec deck form shorts"),
+        ex("Seated Overhead Cable Triceps Extension", "Triceps", "arms", 3, "8–12", "overheadTri",
+          ["Keep the torso braced against the backrest."], "seated overhead cable triceps extension form", "overhead cable triceps extension form shorts"),
+        ex("Seated Dumbbell Lateral Raise", "Side delts", "arms", 4, "12–15", "gymLateral",
+          ["Slight lean forward, zero momentum."], "seated dumbbell lateral raise form", "seated lateral raise form shorts"),
+      ],
+    },
+    {
+      key: "tue", tab: "Tue", kicker: "Day 2 · Tuesday", heading: "Legs A: Glutes & Quads",
+      exercises: [
+        ex("Single-Leg Hip Thrust (Right Leg) or Padded Shins-Up Thrust", "Glutes", "legs", 5, "6–10", "gymThrust", THRUST_CUES,
+          "hip thrust shins up bench machine form", "single leg hip thrust form shorts", { rest: "2 min" }),
+        ex("Seated Hip Abduction Machine", "Glute medius", "legs", 4, "15–20", "gymAbduct",
+          ["Boots rest unloaded on the pegs.", "Lean forward ~20° to bias the upper glutes."], "seated hip abduction machine form", "hip abduction machine form shorts"),
+        ex("Seated Leg Extension (Test Light First)", "Quads", "legs", 3, "10–15", "gymExt",
+          ["If the pad presses against your boot or triggers outer-foot tightness, run it single-leg on your right leg only, with the left foot on the floor."],
+          "seated leg extension proper form", "leg extension form shorts"),
+        ex("Reverse Crunch", "Core", "legs", 3, "12–15", "gymCrunch",
+          ["Curl the pelvis off the floor or bench without swinging."], "reverse crunch flat bench form", "reverse crunch form shorts"),
+      ],
+    },
+    {
+      key: "thu", tab: "Thu", kicker: "Day 3 · Thursday", heading: "Upper B: Arms, Shoulders, Back",
+      exercises: [
+        ex("Seated EZ-Bar Curl", "Biceps", "arms", 4, "8–12", "gymEzCurl",
+          ["Replaces the standing curl; removes the hip-height imbalance from the boot sole."], "seated ez bar curl form", "seated ez bar curl form shorts"),
+        ex("Skull Crusher (Lying on Flat Bench)", "Triceps", "arms", 4, "8–12", "skullCrusher",
+          ["Keep the feet resting relaxed."], "ez bar skull crusher proper form", "skull crusher form shorts"),
+        ex("Seated Dumbbell Overhead Press", "Shoulders", "arms", 3, "6–10", "ohp",
+          ["Use a high-back bench for torso stability."], "seated dumbbell overhead press form", "seated dumbbell shoulder press form shorts"),
+        ex("Underhand Lat Pulldown", "Lats & biceps", "back", 3, "8–10", "latPulldown",
+          ["Shoulder-width grip; drive the elbows down."], "underhand lat pulldown proper form", "underhand lat pulldown form shorts"),
+        ex("Chest-Supported Row (Machine)", "Upper back", "back", 3, "8–12", "gymRow",
+          ["Full scapular retraction at the top.", "Machine version: chest on the pad, feet resting on the footplate, off the floor."], "chest supported row machine proper form", "chest supported row machine form shorts"),
+        ex("Preacher Curl", "Biceps", "arms", 3, "10–12", "gymPreacher",
+          ["Strict tempo, 2–3 second lowering."], "preacher curl proper form", "preacher curl form shorts"),
+        ex("Seated Dumbbell Lateral Raise", "Side delts", "arms", 3, "12–15", "gymLateral",
+          ["Control the eccentric."], "seated dumbbell lateral raise form", "seated lateral raise form shorts"),
+        ex("Seated Reverse Pec Deck (or Bent-Over DB Rear Delt Fly)", "Rear delts", "arms", 3, "15", "rearDelt",
+          ["Balances out the shoulder cap with zero foot load.", "The reverse pec deck is the seated option; the bent-over dumbbell fly is a standing setup."],
+          "reverse pec deck rear delt form", "reverse pec deck form shorts", { setsLabel: "2–3" }),
+      ],
+    },
+    {
+      key: "fri", tab: "Fri", kicker: "Day 4 · Friday", heading: "Legs B: Glutes, Adductors & Core",
+      exercises: [
+        ex("Single-Leg Hip Thrust (Right Leg) or Padded Shins-Up Thrust", "Glutes", "legs", 4, "10–15", "gymThrust",
+          ["Higher reps, 2-second pause at peak contraction."].concat(THRUST_CUES), "hip thrust shins up bench machine form", "single leg hip thrust form shorts", { rest: "2 min" }),
+        ex("Seated Leg Extension", "Quads", "legs", 4, "10–15", "gymExt",
+          ["Right leg only if the pad interferes with the boot."], "seated leg extension proper form", "leg extension form shorts"),
+        ex("Seated Hip Adduction Machine", "Inner thigh", "legs", 3, "12–15", "gymAdduct",
+          ["Keep the boots relaxed on the pegs."], "seated hip adduction machine form", "hip adduction machine form shorts"),
+        ex("Seated Hip Abduction Machine", "Glute medius", "legs", 3, "15–20", "gymAbduct",
+          ["Controlled tempo, push out hard."], "seated hip abduction machine form", "hip abduction machine form shorts"),
+        ex("Reverse Crunch + Dead Bug Superset", "Core", "legs", 3, "12 each", "gymCrunch",
+          ["Keep the lower back pinned flat during the dead bugs."], "reverse crunch dead bug superset form", "reverse crunch dead bug form shorts", { setsLabel: "2–3" }),
+      ],
+    },
+    {
+      key: "sat", tab: "Sat", kicker: "Day 5 · Saturday", heading: "Upper C: Heavy Upper",
+      exercises: [
+        ex("Lat Pulldown, Heavy", "Lats", "back", 4, "6–10", "latPulldown",
+          ["Neutral or wide grip."], "lat pulldown proper form", "lat pulldown form shorts"),
+        ex("Incline Dumbbell or Smith Press", "Upper chest", "chest", 4, "6–10", "inclinePress",
+          ["Primary pressing overload."], "incline smith machine press proper form", "incline press form shorts"),
+        ex("Chest-Supported Row (Machine)", "Upper back", "back", 3, "8–12", "gymRow",
+          ["Replaces the seated cable row, so there is no pushing through a metal footplate with the left boot.", "Machine version: chest on the pad, feet resting on the footplate, off the floor."],
+          "chest supported row machine proper form", "chest supported row machine form shorts"),
+        ex("Seated Alternating Dumbbell Curl", "Biceps", "arms", 3, "8–12", "gymDbCurl",
+          ["Replaces the standing EZ-bar curl; upright bench, zero swaying."], "seated alternating dumbbell curl form", "seated alternating dumbbell curl form shorts"),
+        ex("Seated Overhead Cable Triceps Extension", "Triceps", "arms", 3, "10–12", "overheadTri",
+          ["Full stretch overhead."], "seated overhead cable triceps extension form", "overhead cable triceps extension form shorts"),
+        ex("Seated Dumbbell Lateral Raise", "Side delts", "arms", 4, "12–15", "gymLateral",
+          ["Finish strong, 0–1 reps left."], "seated dumbbell lateral raise form", "seated lateral raise form shorts"),
+      ],
+    },
   ],
   extras: [
+    { title: "Rest days", items: ["Wednesday and Sunday are off, or swim once cleared."] },
     { title: "Getting there", items: ["Cab or car to the door, boot on. Set up each station before loading it, and don't carry weights while walking."] },
-    { title: "Not doing", items: ["Leg press.", "Other standing cable work (the cable curl is the only exception).", "Squats and lunges.", "Leg curls (ask her).", "Calf raises."] },
+    { title: "Still on hold until cleared", items: ["Pull-ups.", "Squats.", "Leg press.", "Lunges.", "Calf raises.", "Standing cable work on one foot.", "Carrying weights while walking.", "Leg curls (check with your doctor at your next visit)."] },
   ],
 };
