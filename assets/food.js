@@ -13,6 +13,77 @@ const TARGETS = {
 
 const LOG = [
   {
+    date: "2026-12-19",
+    label: "Heavy upper (foot-safe) + parties (target ~3,150-3,350 kcal)",
+    items: [
+      { name: "Whole Foods Low-Fat Cottage Cheese", portion: "breakfast \u00b7 8 oz", kcal: 180, p: 26, c: 8, sugar: 0, f: 4, fiber: 0 },
+      { name: "Banana", portion: "morning \u00b7 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Wegmans Light Whipped Cream", portion: "morning \u00b7 8 Tbsp", kcal: 60, p: 0, c: 8, sugar: 4, f: 4, fiber: 0 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "morning \u00b7 1/2 tub", kcal: 240, p: 43, c: 13, sugar: 0, f: 0, fiber: 0 },
+      { name: "Frozen Blueberries", portion: "morning \u00b7 ~1 cup in yogurt, est.", kcal: 85, p: 1, c: 21, sugar: 0, f: 0, fiber: 4 },
+      { name: "Wegmans Light Whipped Cream", portion: "morning \u00b7 ~12 Tbsp", kcal: 90, p: 0, c: 12, sugar: 6, f: 6, fiber: 0 },
+      { name: "Chipotle Double Chicken Bowl", portion: "lunch \u00b7 double chicken, no sour cream/queso", kcal: 800, p: 80, c: 85, sugar: 5, f: 12, fiber: 12 },
+      { name: "Fairlife Chocolate 2% Milk", portion: "afternoon \u00b7 1 serving (8 oz)", kcal: 140, p: 13, c: 13, sugar: 6, f: 5, fiber: 1 },
+      { name: "Venison Steak Medallions", portion: "dinner \u00b7 6 medallions est. ~12 oz cooked, garlic topping, photo-logged", kcal: 570, p: 103, c: 2, sugar: 0, f: 14, fiber: 0 },
+      { name: "Banana", portion: "evening \u00b7 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Wegmans Light Whipped Cream", portion: "evening \u00b7 ~4 Tbsp with banana, est.", kcal: 30, p: 0, c: 4, sugar: 2, f: 2, fiber: 0 },
+      { name: "Helles Lager", portion: "evening \u00b7 1 beer ~12 oz", kcal: 160, p: 1, c: 13, sugar: 0, f: 0, fiber: 0 },
+      { name: "Beers (party)", portion: "night \u00b7 3 Bud Light + 2 Kona + 2 craft lagers, est.", kcal: 950, p: 7, c: 85, sugar: 0, f: 0, fiber: 0 },
+      { name: "Pigs in a Blanket", portion: "night \u00b7 5 pieces, est.", kcal: 350, p: 10, c: 35, sugar: 2, f: 20, fiber: 1 },
+      { name: "Trader Joe's Egg Rolls (small)", portion: "night \u00b7 2 small, est.", kcal: 180, p: 4, c: 24, sugar: 2, f: 6, fiber: 1 },
+      { name: "Baguette with Brie & Cranberry", portion: "night \u00b7 3 slices, est.", kcal: 360, p: 9, c: 45, sugar: 9, f: 15, fiber: 2 },
+      { name: "Orwashers Chocolate Chip Cookie + Pretzel Bites", portion: "night \u00b7 1/7 cookie + 2 tiny pretzel raisin bites", kcal: 60, p: 1, c: 8, sugar: 5, f: 3, fiber: 0 },
+      { name: "Haircut Shot", portion: "night \u00b7 whipped cream, chocolate syrup, peppermint schnapps, est.", kcal: 160, p: 0, c: 18, sugar: 15, f: 3, fiber: 0 }
+    ],
+    notes: ["Final 4,625 kcal / 300g protein / 94g fat / 56g added sugar. Party night: 7 beers + Helles + haircut shot and party snacks; protein banked before going out."]
+  },
+  {
+    date: "2026-12-18",
+    label: "Seated/lying lower (foot-safe) (target ~3,150-3,350 kcal)",
+    items: [
+      { name: "Banana Pudding Greek Yogurt", portion: "morning \u00b7 1/5 tub (yogurt + 1/5 box Jell-O mix)", kcal: 168, p: 17, c: 25, sugar: 14, f: 0, fiber: 0 },
+      { name: "Wegmans Light Whipped Cream", portion: "morning \u00b7 3 Tbsp", kcal: 23, p: 0, c: 3, sugar: 2, f: 2, fiber: 0 },
+      { name: "Wegmans Everything Bagel (fresh)", portion: "morning \u00b7 1 bagel, label 300 kcal / 10g P / 61g C / 5g added sugar / 1.5g fat", kcal: 300, p: 10, c: 61, sugar: 5, f: 2, fiber: 4 },
+      { name: "Espresso + Skim Milk", portion: "morning \u00b7 espresso with 1 cup skim", kcal: 90, p: 8, c: 12, sugar: 0, f: 0, fiber: 0 },
+      { name: "Chipotle Single Chicken Bowl with Queso", portion: "lunch \u00b7 single chicken, queso, rice/beans/salsa", kcal: 800, p: 50, c: 85, sugar: 5, f: 20, fiber: 12 },
+      { name: "Whole Foods Brown Butter Cookie (mini)", portion: "afternoon \u00b7 1 mini cookie, label 90 kcal / 4g fat / 7g added sugar", kcal: 90, p: 1, c: 12, sugar: 7, f: 4, fiber: 0 },
+      { name: "Espresso + Whole Milk", portion: "afternoon \u00b7 espresso with 1 glass whole milk (~8 oz)", kcal: 150, p: 8, c: 12, sugar: 0, f: 8, fiber: 0 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "afternoon pre-lift \u00b7 1/2 of 32 oz tub (16 oz)", kcal: 240, p: 43, c: 13, sugar: 0, f: 0, fiber: 0 },
+      { name: "Orange", portion: "afternoon \u00b7 1 medium orange", kcal: 70, p: 1, c: 15, sugar: 0, f: 0, fiber: 3 },
+      { name: "Wegmans Everything Bagel (fresh)", portion: "evening \u00b7 1/2 bagel", kcal: 150, p: 5, c: 31, sugar: 3, f: 1, fiber: 2 },
+      { name: "Chicken Breast, Baked", portion: "dinner \u00b7 3 chicken breasts, est. ~18 oz cooked", kcal: 540, p: 102, c: 0, sugar: 0, f: 12, fiber: 0 },
+      { name: "Potatoes, Squash & Onions, Baked", portion: "dinner \u00b7 good-size plate, est.", kcal: 450, p: 8, c: 90, sugar: 0, f: 5, fiber: 10 },
+      { name: "Whiskey Sour (packet mix)", portion: "evening \u00b7 packet mix, 52g added sugar per Jared + whiskey", kcal: 310, p: 0, c: 52, sugar: 52, f: 0, fiber: 0 }
+    ],
+    notes: ["Final 3,381 kcal / 253g protein / 54g fat / 88g added sugar. Whiskey sour packet counted at 52g added sugar."]
+  },
+  {
+    date: "2026-12-17",
+    label: "Arms/shoulders/back (foot-safe) (target ~3,150-3,350 kcal)",
+    items: [
+      { name: "Hard-Boiled Eggs", portion: "breakfast \u00b7 2 eggs with salt", kcal: 140, p: 12, c: 1, sugar: 0, f: 10, fiber: 0 },
+      { name: "Banana", portion: "breakfast \u00b7 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "morning \u00b7 1/4 of 32 oz tub (8 oz)", kcal: 120, p: 22, c: 8, sugar: 0, f: 0, fiber: 0 },
+      { name: "Hard-Boiled Eggs", portion: "late morning \u00b7 2 eggs", kcal: 140, p: 12, c: 1, sugar: 0, f: 10, fiber: 0 },
+      { name: "Venison Bacon (70/30)", portion: "lunch \u00b7 2 pieces, est. ~1.4 oz cooked", kcal: 112, p: 11, c: 0, sugar: 0, f: 7, fiber: 0 },
+      { name: "Chicken Breast, Thin (pan)", portion: "lunch \u00b7 2 remaining thin breasts (medium + big), ~half of 1.015 lb pack ~8.1 oz raw", kcal: 260, p: 53, c: 0, sugar: 0, f: 6, fiber: 0 },
+      { name: "Whole Foods Low-Fat Cottage Cheese", portion: "afternoon \u00b7 8 oz (1 cup)", kcal: 180, p: 26, c: 8, sugar: 0, f: 4, fiber: 0 },
+      { name: "Fairlife Fat-Free Milk", portion: "afternoon \u00b7 1 glass (~8 oz)", kcal: 80, p: 13, c: 6, sugar: 0, f: 0, fiber: 0 },
+      { name: "Fairlife Chocolate 2% Milk", portion: "afternoon \u00b7 1 glass (~8 oz, label 140 kcal / 13g P / 6g added sugar)", kcal: 140, p: 13, c: 13, sugar: 6, f: 5, fiber: 1 },
+      { name: "Wegmans Light Whipped Cream", portion: "afternoon \u00b7 2 Tbsp (1 serving)", kcal: 15, p: 0, c: 2, sugar: 1, f: 1, fiber: 0 },
+      { name: "Banana", portion: "evening \u00b7 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Wegmans Light Whipped Cream", portion: "evening \u00b7 6 Tbsp (3 servings)", kcal: 45, p: 0, c: 6, sugar: 3, f: 3, fiber: 0 },
+      { name: "Barilla Pasta", portion: "dinner \u00b7 1/2 lb dry (8 oz), label 200 kcal/2 oz", kcal: 800, p: 28, c: 168, sugar: 0, f: 4, fiber: 12 },
+      { name: "Wegmans Tomato Basil Pasta Sauce", portion: "dinner \u00b7 1.5 cups, label 70 kcal/1/2 cup", kcal: 210, p: 6, c: 36, sugar: 6, f: 5, fiber: 6 },
+      { name: "Parmesan, Grated", portion: "dinner \u00b7 2 Tbsp on pasta", kcal: 45, p: 4, c: 0, sugar: 0, f: 3, fiber: 0 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "evening dessert \u00b7 1/5 of 32 oz tub", kcal: 96, p: 17, c: 7, sugar: 0, f: 0, fiber: 0 },
+      { name: "Wegmans Light Whipped Cream", portion: "evening dessert \u00b7 4 Tbsp", kcal: 30, p: 0, c: 4, sugar: 2, f: 2, fiber: 0 },
+      { name: "Jell-O Banana Cream Pudding Mix", portion: "evening dessert \u00b7 1/5 of full box mixed into yogurt tub", kcal: 72, p: 0, c: 18, sugar: 14, f: 0, fiber: 0 },
+      { name: "Fairlife Chocolate 2% Milk", portion: "evening \u00b7 1/5 of big 52 oz bottle (~10.4 oz)", kcal: 182, p: 17, c: 17, sugar: 8, f: 6, fiber: 1 }
+    ],
+    notes: ["2,877 kcal / 236g protein / 66g fat / 40g added sugar as logged; close unconfirmed (bagel/yogurt close and AMC popcorn not confirmed)."]
+  },
+  {
     date: "2026-12-16",
     label: "Rest (foot-safe) · home leg page built (target ~3,000–3,150 kcal)",
     items: [
