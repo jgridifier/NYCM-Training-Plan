@@ -13,6 +13,33 @@ const TARGETS = {
 
 const LOG = [
   {
+    date: "2026-12-20",
+    label: "Rest (foot-safe) (target ~3,000–3,150 kcal)",
+    items: [
+      { name: "Banana", portion: "morning · 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Wegmans Light Whipped Cream", portion: "morning · ~4 Tbsp with banana, est.", kcal: 30, p: 0, c: 4, sugar: 2, f: 2, fiber: 0 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "morning · 1/2 tub", kcal: 240, p: 43, c: 13, sugar: 0, f: 0, fiber: 0 },
+      { name: "Frozen Blueberries", portion: "morning · 1/2 cup in yogurt", kcal: 43, p: 1, c: 11, sugar: 0, f: 0, fiber: 2 },
+      { name: "Wegmans Light Whipped Cream", portion: "morning · 10 Tbsp", kcal: 75, p: 0, c: 10, sugar: 5, f: 5, fiber: 0 },
+      { name: "Wegmans Everything Bagel (fresh)", portion: "midday · 1/2 bagel", kcal: 150, p: 5, c: 31, sugar: 3, f: 1, fiber: 2 },
+      { name: "Fairlife Fat-Free Milk", portion: "midday · 1 cup", kcal: 80, p: 13, c: 6, sugar: 0, f: 0, fiber: 0 },
+      { name: "Wegmans Everything Bagel (fresh)", portion: "afternoon · other 1/2 bagel", kcal: 150, p: 5, c: 31, sugar: 3, f: 1, fiber: 2 },
+      { name: "Banana", portion: "afternoon · 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Banana", portion: "afternoon · 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Wegmans Light Whipped Cream", portion: "afternoon · finished container, est. ~6 Tbsp", kcal: 45, p: 0, c: 6, sugar: 3, f: 3, fiber: 0 },
+      { name: "Polly-O String Cheese (part-skim mozzarella)", portion: "afternoon · 1 stick", kcal: 60, p: 5, c: 1, sugar: 0, f: 4, fiber: 0 },
+      { name: "Carrots", portion: "afternoon · a bunch, est. ~2 cups baby carrots", kcal: 75, p: 2, c: 18, sugar: 0, f: 0, fiber: 5 },
+      { name: "Venison Bacon (70/30)", portion: "dinner · 5 pieces", kcal: 280, p: 28, c: 0, sugar: 0, f: 18, fiber: 0 },
+      { name: "Trader Joe's Truffle Brie", portion: "dinner · ~2/3 of 0.56 lb wheel (~6 oz)", kcal: 600, p: 30, c: 0, sugar: 0, f: 54, fiber: 0 },
+      { name: "Sweet Potato", portion: "dinner · 1/2 medium", kcal: 90, p: 2, c: 21, sugar: 0, f: 0, fiber: 3 },
+      { name: "Fairlife Chocolate 2% Milk", portion: "evening · finished bottle, ~2.5 cups", kcal: 350, p: 33, c: 33, sugar: 15, f: 11, fiber: 3 },
+      { name: "Hard-Boiled Eggs", portion: "evening · 2 eggs", kcal: 140, p: 12, c: 1, sugar: 0, f: 10, fiber: 0 },
+      { name: "Chunk Light Tuna (canned, in water)", portion: "evening · 1 can", kcal: 130, p: 28, c: 0, sugar: 0, f: 1, fiber: 0 },
+      { name: "Greek Yogurt, Plain Non-Fat", portion: "evening · 1/4 tub with tuna", kcal: 120, p: 22, c: 7, sugar: 0, f: 0, fiber: 0 }
+    ],
+    notes: ["Final 2,973 kcal / 232g protein / 110g fat / 31g added sugar. Fat over the 80g cap almost entirely from ~6 oz Trader Joe's truffle Brie at dinner."]
+  },
+  {
     date: "2026-12-19",
     label: "Heavy upper (foot-safe) + parties (target ~3,150-3,350 kcal)",
     items: [
