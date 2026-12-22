@@ -181,7 +181,7 @@ const PAGE = {
     {
       key: "mon", tab: "Mon", kicker: "Day 1 · Monday", heading: "Upper A: Chest, Back, Triceps",
       exercises: [
-        ex("Flat Bench Press (Rack With Spotter, or DB)", "Chest", "chest", 4, "6–10", "gymBench",
+        ex("Flat Bench Press (Rack With Spotter, or DB)", "Chest", "chest", 3, "6–10", "gymBench",
           ["Plant the right foot; let the left boot rest unloaded on the floor or bench.", "Use the rack with a spotter, or dumbbells."], "flat bench press proper form", "bench press form shorts"),
         ex("Incline Dumbbell Press", "Upper chest", "chest", 4, "6–10", "inclinePress",
           ["30° bench; keep the left foot relaxed."], "incline dumbbell press proper form", "incline dumbbell press form shorts"),
@@ -198,7 +198,7 @@ const PAGE = {
       ],
     },
     {
-      key: "tue", tab: "Tue", kicker: "Day 2 · Tuesday", heading: "Legs A: Glutes & Quads",
+      key: "tue", tab: "Tue", kicker: "Day 2 · Tuesday", heading: "Legs A: Glutes, Quads & Delts",
       exercises: [
         ex("Single-Leg Hip Thrust (Right Leg) or Padded Shins-Up Thrust", "Glutes", "legs", 5, "6–10", "gymThrust", THRUST_CUES,
           "hip thrust shins up bench machine form", "single leg hip thrust form shorts", { rest: "2 min" }),
@@ -209,6 +209,10 @@ const PAGE = {
           "seated leg extension proper form", "leg extension form shorts"),
         ex("Reverse Crunch", "Core", "legs", 3, "12–15", "gymCrunch",
           ["Curl the pelvis off the floor or bench without swinging."], "reverse crunch flat bench form", "reverse crunch form shorts"),
+        ex("Seated Cable or Machine Lateral Raise", "Side delts", "arms", 2, "15–20", "gymLateral",
+          ["Seated only, so no dumbbells to move around in the boot."], "seated cable lateral raise form", "seated lateral raise machine form shorts"),
+        ex("Seated Reverse Pec Deck", "Rear delts", "arms", 2, "15", "rearDelt",
+          ["Chest on the pad, boot resting on the floor."], "reverse pec deck rear delt form", "reverse pec deck form shorts"),
       ],
     },
     {
@@ -228,9 +232,8 @@ const PAGE = {
           ["Strict tempo, 2–3 second lowering."], "preacher curl proper form", "preacher curl form shorts"),
         ex("Seated Dumbbell Lateral Raise", "Side delts", "arms", 3, "12–15", "gymLateral",
           ["Control the eccentric."], "seated dumbbell lateral raise form", "seated lateral raise form shorts"),
-        ex("Seated Reverse Pec Deck (or Bent-Over DB Rear Delt Fly)", "Rear delts", "arms", 3, "15", "rearDelt",
-          ["Balances out the shoulder cap with zero foot load.", "The reverse pec deck is the seated option; the bent-over dumbbell fly is a standing setup."],
-          "reverse pec deck rear delt form", "reverse pec deck form shorts", { setsLabel: "2–3" }),
+        ex("Seated Reverse Pec Deck", "Rear delts", "arms", 3, "15", "rearDelt",
+          ["Balances out the shoulder cap with zero foot load."], "reverse pec deck rear delt form", "reverse pec deck form shorts"),
       ],
     },
     {
@@ -246,6 +249,8 @@ const PAGE = {
           ["Controlled tempo, push out hard."], "seated hip abduction machine form", "hip abduction machine form shorts"),
         ex("Reverse Crunch + Dead Bug Superset", "Core", "legs", 3, "12 each", "gymCrunch",
           ["Keep the lower back pinned flat during the dead bugs."], "reverse crunch dead bug superset form", "reverse crunch dead bug form shorts", { setsLabel: "2–3" }),
+        ex("Seated Cable or Machine Lateral Raise", "Side delts", "arms", 2, "15–20", "gymLateral",
+          ["Seated only, so no dumbbells to move around in the boot."], "seated cable lateral raise form", "seated lateral raise machine form shorts"),
       ],
     },
     {
