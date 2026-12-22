@@ -147,3 +147,16 @@ footer{margin-top:2.5rem;text-align:center;font-size:.72rem;color:var(--muted)}
 .row.static{cursor:default;align-items:flex-start}
 .sub.block{display:block;margin-top:.1rem;line-height:1.35}
 code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.95em}
+
+/* Phones */
+.sitenav{scroll-padding:0 1rem}
+.note.clamp{max-height:5.6rem;overflow:hidden;margin-bottom:.35rem;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.more{all:unset;display:block;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--blue-strong);padding:.15rem 0;margin-bottom:.9rem}
+.more:focus-visible{outline:2px solid var(--blue)}
+@media(max-width:560px){
+  h1{font-size:1.15rem}
+  #day-tabs{margin:0;padding:.25rem 0 .7rem;gap:.3rem}
+  #day-tabs .tab{flex:1 1 0;min-width:0;text-align:center;padding:.6rem .1rem}
+  #day-tabs .tab small{display:none}
+  .chip{font-size:.68rem}
+}

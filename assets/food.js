@@ -1,15 +1,13 @@
 // Food log data. Add a new object to LOG for each day (newest last or first, order doesn't matter).
 // Totals are computed from items; edit TARGETS to change the progress bars.
-// Daily kcal target flexes by activity (3,400–3,500 is the weekly daily average):
-// lift only ~3,150–3,350 · rest ~3,000–3,150 · run days ~3,500–3,750+.
-// Protein 210g+ and fat ~85–95g hold steady; carbs are the sliding dial.
-const TARGETS = {
-  kcal: [3400, 3500],          // weekly daily average; per-day range in each day's label
-  protein: [210, 250],         // g, every day
-  fatCap: 80,                  // g cap (foot-safe block, set 2026-12-15)
-  sugarCap: 45,                // g added sugar soft cap
-  fiberFloor: 40               // g, suggested floor
-};
+// Targets are dated: each day is judged by the first entry whose `from` is on or before it,
+// so older days keep the ranges they were logged against. Goals are described in README.md.
+// From 2026-12-22 (boot, no running, ~185 lb): one daily range, no per-day "(target …)" needed in labels.
+// When cleared to run, add a new entry on top; roughly +100 kcal per mile run that day.
+const TARGETS = [
+  { from: "2026-12-22", kcal: [2900, 3100], protein: [185, 200], fatCap: 85, carbs: [330, 400], sugarCap: 45, fiberFloor: 35 },
+  { from: "2000-01-01", kcal: [3400, 3500], protein: [210, 250], fatCap: 80, sugarCap: 45, fiberFloor: 40 },
+];
 
 const LOG = [
   {

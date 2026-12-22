@@ -27,9 +27,14 @@
     button.btn{border:0;cursor:pointer;font:inherit}
     @media(min-width:640px){.summary{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:560px){
-      .food-table{font-size:.82rem}
-      .food-table th,.food-table td{padding:.45rem .38rem}
-      .food-table th:first-child,.food-table td:first-child{min-width:108px}
+      .food-table,.food-table tbody,.food-table tfoot{display:block}
+      .food-table thead{display:none}
+      .food-table tr{display:grid;grid-template-columns:repeat(6,1fr);padding:.7rem .8rem}
+      .food-table td{display:block;padding:0;text-align:center;font-size:.82rem;font-variant-numeric:tabular-nums}
+      .food-table td:first-child{grid-column:1/-1;text-align:left;margin-bottom:.45rem}
+      .food-table td[data-l]::before{content:attr(data-l);display:block;font-size:.6rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+      .food-table tfoot tr{background:var(--surface-2)}
+      .food-table tfoot td{border:0}
     }
   </style>
 </head>
@@ -44,10 +49,10 @@
         </div>
       </div>
       <nav class="sitenav" aria-label="Pages">
-        <a href="./">Training plan</a>
-        <a href="food.html"  aria-current="page">Food log</a>
-        <a href="leg-home.html">Leg day (home)</a>
-        <a href="gym.html">Gym (foot-safe)</a>
+        <a href="./">Plan</a>
+        <a href="food.html"  aria-current="page">Food</a>
+        <a href="leg-home.html">Home legs</a>
+        <a href="gym.html">Gym</a>
       </nav>
       <nav id="date-tabs" aria-label="Log dates" role="tablist"></nav>
     </div>
@@ -66,5 +71,6 @@
 
   <script src="assets/food.js"></script>
   <script src="assets/food-app.js"></script>
+  <script src="assets/header.js"></script>
 </body>
 </html>

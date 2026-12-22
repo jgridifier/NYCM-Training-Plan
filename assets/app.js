@@ -35,6 +35,20 @@ function renderDay() {
   const note = document.getElementById("day-note");
   note.hidden = !day.note;
   note.textContent = day.note || "";
+  // long notes start collapsed
+  let more = document.getElementById("note-more");
+  if (!more) {
+    more = Object.assign(document.createElement("button"), { id: "note-more", type: "button", className: "more" });
+    note.after(more);
+    more.addEventListener("click", () => {
+      const clamped = note.classList.toggle("clamp");
+      more.textContent = clamped ? "Show full note" : "Show less";
+    });
+  }
+  const long = (day.note || "").length > 150;
+  note.classList.toggle("clamp", long);
+  more.hidden = !long;
+  more.textContent = "Show full note";
 
   document.getElementById("exercise-list").innerHTML = day.exercises.map((ex, i) => {
     const open = openIdx === i;

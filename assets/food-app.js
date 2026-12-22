@@ -11,10 +11,11 @@ function current() {
 const sum = (items, k) => items.reduce((a, i) => a + (i[k] || 0), 0);
 
 // Per-day kcal range: parsed from the day label, e.g. "(target ~3,400–3,600 kcal)".
+const targetsFor = (day) => TARGETS.find((t) => day.date >= t.from) || TARGETS[TARGETS.length - 1];
 function kcalRange(day) {
   const m = (day.label || "").match(/([\d,]{4,})\s*[–-]\s*([\d,]{4,})/);
   if (m) return [+m[1].replace(/,/g, ""), +m[2].replace(/,/g, "")];
-  return TARGETS.kcal;
+  return targetsFor(day).kcal;
 }
 
 function renderDateNav(day) {
@@ -71,33 +72,34 @@ function statCard(label, value, sub, pct, over) {
 function render() {
   const day = current();
   const T = totals(day);
+  const goal = targetsFor(day);
   renderDateNav(day);
   document.getElementById("day-kicker").textContent = dateLabel(day.date) + (day.label ? " · " + day.label.replace(/\s*\(target[^)]*\)/, "") : "");
 
   const [kLo, kHi] = kcalRange(day);
   const kSub = T.kcal > kHi ? `${fmt(T.kcal - kHi)} over` : T.kcal >= kLo ? "in range" : `${fmt(kLo - T.kcal)}–${fmt(kHi - T.kcal)} to go`;
-  const [pLo, pHi] = TARGETS.protein;
+  const [pLo, pHi] = goal.protein;
   const pSub = T.p > pHi ? "above range" : T.p >= pLo ? "in range" : `${fmt(pLo - T.p)} g to go`;
-  const fSub = T.f > TARGETS.fatCap ? `${fmt(T.f - TARGETS.fatCap)} g over cap` : `${fmt(TARGETS.fatCap - T.f)} g headroom`;
-  const sSub = T.sugar > TARGETS.sugarCap ? `${fmt(T.sugar - TARGETS.sugarCap)} g over cap` : `${fmt(TARGETS.sugarCap - T.sugar)} g headroom`;
-  const fibSub = T.fiber >= TARGETS.fiberFloor ? "floor met" : `${fmt(TARGETS.fiberFloor - T.fiber)} g to ~${TARGETS.fiberFloor} g floor`;
+  const fSub = T.f > goal.fatCap ? `${fmt(T.f - goal.fatCap)} g over cap` : `${fmt(goal.fatCap - T.f)} g headroom`;
+  const sSub = T.sugar > goal.sugarCap ? `${fmt(T.sugar - goal.sugarCap)} g over cap` : `${fmt(goal.sugarCap - T.sugar)} g headroom`;
+  const fibSub = T.fiber >= goal.fiberFloor ? "floor met" : `${fmt(goal.fiberFloor - T.fiber)} g to ~${goal.fiberFloor} g floor`;
 
   document.getElementById("summary").innerHTML =
     statCard("Calories", fmt(T.kcal), `target ${kLo.toLocaleString()}–${kHi.toLocaleString()} · ${kSub}`, (T.kcal / kHi) * 100, T.kcal > kHi)
     + statCard("Protein", fmt(T.p) + " g", `target ${pLo}–${pHi} g · ${pSub}`, (T.p / pHi) * 100, false)
-    + statCard("Fat", fmt(T.f) + " g", `soft cap ${TARGETS.fatCap} g · ${fSub}`, (T.f / TARGETS.fatCap) * 100, T.f > TARGETS.fatCap)
-    + statCard("Added sugar", fmt(T.sugar) + " g", `soft cap ${TARGETS.sugarCap} g · ${sSub}`, (T.sugar / TARGETS.sugarCap) * 100, T.sugar > TARGETS.sugarCap)
-    + `<div class="stat"><span class="k">Carbs</span><span class="v">${fmt(T.c)} g</span></div>`
-    + statCard("Fiber", fmt(T.fiber) + " g", fibSub, (T.fiber / TARGETS.fiberFloor) * 100, false);
+    + statCard("Fat", fmt(T.f) + " g", `soft cap ${goal.fatCap} g · ${fSub}`, (T.f / goal.fatCap) * 100, T.f > goal.fatCap)
+    + statCard("Added sugar", fmt(T.sugar) + " g", `soft cap ${goal.sugarCap} g · ${sSub}`, (T.sugar / goal.sugarCap) * 100, T.sugar > goal.sugarCap)
+    + `<div class="stat"><span class="k">Carbs</span><span class="v">${fmt(T.c)} g</span>${goal.carbs ? `<span class="t">target ${goal.carbs[0]}–${goal.carbs[1]} g</span>` : ""}</div>`
+    + statCard("Fiber", fmt(T.fiber) + " g", fibSub, (T.fiber / goal.fiberFloor) * 100, false);
 
   document.getElementById("items").innerHTML = `
     <div class="food-table-wrap"><table class="food-table">
       <thead><tr><th>Item</th><th>kcal</th><th>P</th><th>C</th><th>Sugar</th><th>Fat</th><th>Fiber</th></tr></thead>
       <tbody>${day.items.map((i) => `<tr>
         <td><span class="name">${esc(i.name)}</span><span class="sub block">${esc(i.portion)}</span></td>
-        <td>${fmt(i.kcal)}</td><td>${fmt(i.p)}</td><td>${fmt(i.c)}</td><td>${fmt(i.sugar)}</td><td>${fmt(i.f)}</td><td>${fmt(i.fiber || 0)}</td>
+        <td data-l="kcal">${fmt(i.kcal)}</td><td data-l="P">${fmt(i.p)}</td><td data-l="C">${fmt(i.c)}</td><td data-l="Sugar">${fmt(i.sugar)}</td><td data-l="Fat">${fmt(i.f)}</td><td data-l="Fiber">${fmt(i.fiber || 0)}</td>
       </tr>`).join("")}</tbody>
-      <tfoot><tr><td>Total</td><td>${fmt(T.kcal)}</td><td>${fmt(T.p)}</td><td>${fmt(T.c)}</td><td>${fmt(T.sugar)}</td><td>${fmt(T.f)}</td><td>${fmt(T.fiber)}</td></tr></tfoot>
+      <tfoot><tr><td>Total</td><td data-l="kcal">${fmt(T.kcal)}</td><td data-l="P">${fmt(T.p)}</td><td data-l="C">${fmt(T.c)}</td><td data-l="Sugar">${fmt(T.sugar)}</td><td data-l="Fat">${fmt(T.f)}</td><td data-l="Fiber">${fmt(T.fiber)}</td></tr></tfoot>
     </table></div>
     <div class="links" style="margin:14px 0 4px"><button type="button" class="btn primary" id="copy-day">Copy day as markdown</button></div>`;
 
@@ -119,13 +121,14 @@ function render() {
 }
 
 function dayMarkdown(day, T, [kLo, kHi]) {
+  const goal = targetsFor(day);
   const lines = [`# Food log — ${dateLabel(day.date)}`, day.label || "", "",
     "| Item | Portion | kcal | P | C | Sugar | Fat | Fiber |",
     "|---|---|---:|---:|---:|---:|---:|---:|"];
   day.items.forEach((i) => lines.push(
     `| ${i.name} | ${i.portion} | ${fmt(i.kcal)} | ${fmt(i.p)} | ${fmt(i.c)} | ${fmt(i.sugar)} | ${fmt(i.f)} | ${fmt(i.fiber || 0)} |`));
   lines.push(`| **Total** | | **${fmt(T.kcal)}** | **${fmt(T.p)}** | **${fmt(T.c)}** | **${fmt(T.sugar)}** | **${fmt(T.f)}** | **${fmt(T.fiber)}** |`, "",
-    `Targets: ${kLo.toLocaleString()}–${kHi.toLocaleString()} kcal · protein ${TARGETS.protein[0]}–${TARGETS.protein[1]} g · fat ≤${TARGETS.fatCap} g · added sugar ≤${TARGETS.sugarCap} g · fiber ~${TARGETS.fiberFloor} g+`);
+    `Targets: ${kLo.toLocaleString()}–${kHi.toLocaleString()} kcal · protein ${goal.protein[0]}–${goal.protein[1]} g · fat ≤${goal.fatCap} g · added sugar ≤${goal.sugarCap} g · fiber ~${goal.fiberFloor} g+`);
   if (day.notes?.length) lines.push("", ...day.notes.map((n) => `- ${n}`));
   return lines.join("\n") + "\n";
 }

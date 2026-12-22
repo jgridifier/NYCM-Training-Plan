@@ -146,7 +146,7 @@ const THRUST_CUES = [
 ];
 
 const PAGE = {
-  title: "Gym Arms and Legs (foot-safe)",
+  title: "Foot-Safe Gym",
   heading: "",
   subPrefix: "Boot on · seated or lying",
   kicker: "",
