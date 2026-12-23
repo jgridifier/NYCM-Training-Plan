@@ -11,6 +11,40 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-22",
+    label: "Lift (foot-safe)",
+    items: [
+      { name: "Hard-Boiled Eggs", portion: "breakfast · 2 eggs", kcal: 140, p: 12, c: 1, sugar: 0, f: 10, fiber: 0 },
+      { name: "Banana", portion: "breakfast · 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Banana Pudding Greek Yogurt", portion: "breakfast · last ~1/6 tub", kcal: 140, p: 14, c: 21, sugar: 12, f: 0, fiber: 0 },
+      { name: "Espresso + Fairlife Fat-Free Milk", portion: "morning · espresso with 1.5 cups fat-free Fairlife", kcal: 120, p: 20, c: 9, sugar: 0, f: 0, fiber: 0 },
+      { name: "El Vez Double Chicken Bowl with Queso", portion: "lunch · double chicken, queso", kcal: 980, p: 82, c: 85, sugar: 5, f: 27, fiber: 12 },
+      { name: "Tillamook Mike's Hot Honey Beef Stick", portion: "snack · 1 oz stick", kcal: 150, p: 8, c: 7, sugar: 7, f: 7, fiber: 0 },
+      { name: "Jack Link's Spicy Dill Pickle Snack Stick", portion: "snack · 2.2 oz stick", kcal: 310, p: 13, c: 4, sugar: 2, f: 28, fiber: 0 },
+      { name: "Tortellini and Ravioli with Red Sauce", portion: "dinner · ~1 cup cooked, no parm, no meatball", kcal: 375, p: 12, c: 65, sugar: 2, f: 7, fiber: 4 }
+    ],
+    notes: ["Final 2,320 kcal / 162g protein / 79g fat / 28g added sugar."]
+  },
+  {
+    date: "2026-12-21",
+    label: "Lift (foot-safe) (target ~2,950–3,100 kcal)",
+    items: [
+      { name: "Hard-Boiled Eggs", portion: "breakfast · 3 eggs", kcal: 210, p: 18, c: 2, sugar: 0, f: 15, fiber: 0 },
+      { name: "Banana Pudding Greek Yogurt", portion: "breakfast · ~1/6 tub", kcal: 140, p: 14, c: 21, sugar: 12, f: 0, fiber: 0 },
+      { name: "Fairlife Fat-Free Milk", portion: "breakfast · 1/2 glass (~4 oz)", kcal: 40, p: 7, c: 3, sugar: 0, f: 0, fiber: 0 },
+      { name: "Espresso + Fairlife Fat-Free Milk", portion: "morning · espresso with 1 cup fat-free Fairlife", kcal: 80, p: 13, c: 6, sugar: 0, f: 0, fiber: 0 },
+      { name: "El Vez Double Chicken Bowl with Queso", portion: "lunch · double chicken, queso, brown rice/beans", kcal: 980, p: 82, c: 85, sugar: 5, f: 27, fiber: 12 },
+      { name: "Christmas Sugar Cookie with Frosting", portion: "afternoon · 1 cookie, est.", kcal: 175, p: 2, c: 28, sugar: 17, f: 7, fiber: 0 },
+      { name: "Orange", portion: "afternoon · 1 medium", kcal: 70, p: 1, c: 15, sugar: 0, f: 0, fiber: 3 },
+      { name: "Orange", portion: "afternoon · 1 medium, second", kcal: 70, p: 1, c: 15, sugar: 0, f: 0, fiber: 3 },
+      { name: "Whole Foods Brown Butter Cookie (mini)", portion: "evening · 1/2 mini cookie", kcal: 45, p: 1, c: 6, sugar: 4, f: 2, fiber: 0 },
+      { name: "Chipotle Double Chicken Bowl with Cheese", portion: "dinner · 2x chicken, brown rice, black beans, cheese, fajita veggies, tomato + green salsa, extra lettuce", kcal: 910, p: 86, c: 85, sugar: 5, f: 20, fiber: 12 },
+      { name: "Hard-Boiled Eggs", portion: "evening · 1 whole + 1 white (yolk skipped)", kcal: 87, p: 10, c: 1, sugar: 0, f: 5, fiber: 0 },
+      { name: "Banana Pudding Greek Yogurt", portion: "evening · a couple spoonfuls, est. ~1/12 tub", kcal: 70, p: 7, c: 11, sugar: 6, f: 0, fiber: 0 }
+    ],
+    notes: ["Final 2,877 kcal / 242g protein / 76g fat / 49g added sugar."]
+  },
+  {
     date: "2026-12-20",
     label: "Rest (foot-safe) (target ~3,000–3,150 kcal)",
     items: [
