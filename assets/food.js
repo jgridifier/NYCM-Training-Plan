@@ -11,6 +11,24 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-23",
+    label: "Swim + sauna",
+    items: [
+      { name: "Sourdough Bagel", portion: "breakfast · local bakery", kcal: 280, p: 11, c: 59, sugar: 3, f: 1, fiber: 3 },
+      { name: "Hard-Boiled Eggs", portion: "breakfast · 2 whole + 1 white only", kcal: 157, p: 16, c: 1, sugar: 0, f: 10, fiber: 0 },
+      { name: "Fairlife Chocolate Protein Shake", portion: "post-pool · 30g protein bottle", kcal: 150, p: 30, c: 4, sugar: 0, f: 3, fiber: 1 },
+      { name: "Wheat Thins with Wegmans Shaved Ham", portion: "post-pool · ~8 crackers with ham, est.", kcal: 115, p: 9, c: 12, sugar: 3, f: 4, fiber: 2 },
+      { name: "Christmas Sugar Cookie with Frosting", portion: "afternoon · 1/2 cookie, est.", kcal: 88, p: 1, c: 14, sugar: 9, f: 4, fiber: 0 },
+      { name: "Wegmans Sub Pieces (ham, cheese, mayo, mustard, veggies)", portion: "afternoon · 1.5 pieces, est.", kcal: 300, p: 15, c: 30, sugar: 3, f: 12, fiber: 2 },
+      { name: "Crackers with Cheese and Pepperoni", portion: "afternoon · 10 cracker stacks, est.", kcal: 250, p: 8, c: 15, sugar: 1, f: 15, fiber: 1 },
+      { name: "Chips and Salsa", portion: "afternoon · ~5 chips", kcal: 55, p: 1, c: 9, sugar: 1, f: 2, fiber: 1 },
+      { name: "Bud Light", portion: "afternoon · 3 light beers", kcal: 330, p: 2, c: 20, sugar: 0, f: 0, fiber: 0 },
+      { name: "Sausage Dip with Chips", portion: "afternoon · ~5 chips with dip, est.", kcal: 125, p: 4, c: 9, sugar: 1, f: 8, fiber: 1 },
+      { name: "Udon with Tahini", portion: "evening · ~1/3–1/2 bowl, est.", kcal: 350, p: 10, c: 45, sugar: 3, f: 14, fiber: 4 }
+    ],
+    notes: ["Swim 1,230 yd in 24:32 (1:59/100yd, 107 bpm avg, ~289 cal) + sauna", "Final 2,200 kcal / 107g protein / 73g fat / 24g added sugar."]
+  },
+  {
     date: "2026-12-22",
     label: "Lift (foot-safe)",
     items: [
@@ -21,9 +39,11 @@ const LOG = [
       { name: "El Vez Double Chicken Bowl with Queso", portion: "lunch · double chicken, queso", kcal: 980, p: 82, c: 85, sugar: 5, f: 27, fiber: 12 },
       { name: "Tillamook Mike's Hot Honey Beef Stick", portion: "snack · 1 oz stick", kcal: 150, p: 8, c: 7, sugar: 7, f: 7, fiber: 0 },
       { name: "Jack Link's Spicy Dill Pickle Snack Stick", portion: "snack · 2.2 oz stick", kcal: 310, p: 13, c: 4, sugar: 2, f: 28, fiber: 0 },
-      { name: "Tortellini and Ravioli with Red Sauce", portion: "dinner · ~1 cup cooked, no parm, no meatball", kcal: 375, p: 12, c: 65, sugar: 2, f: 7, fiber: 4 }
+      { name: "Tortellini and Ravioli with Red Sauce", portion: "dinner · ~1 cup cooked, no parm, no meatball", kcal: 375, p: 12, c: 65, sugar: 2, f: 7, fiber: 4 },
+      { name: "Wheat Thins", portion: "evening close · handful, ~16 crackers", kcal: 140, p: 2, c: 22, sugar: 4, f: 5, fiber: 3 },
+      { name: "Wegmans Thin Shaved Ham", portion: "evening close · ~3 oz on crackers, est.", kcal: 90, p: 15, c: 2, sugar: 1, f: 2, fiber: 0 }
     ],
-    notes: ["Final 2,320 kcal / 162g protein / 79g fat / 28g added sugar."]
+    notes: ["Final 2,550 kcal / 179g protein / 86g fat / 33g added sugar."]
   },
   {
     date: "2026-12-21",
