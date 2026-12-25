@@ -11,6 +11,34 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-24",
+    label: "Lift (foot-safe)",
+    items: [
+      { name: "Banana", portion: "breakfast · 1 banana", kcal: 105, p: 1, c: 27, sugar: 0, f: 0, fiber: 3 },
+      { name: "Bagel", portion: "breakfast · 1/2 bagel", kcal: 150, p: 5, c: 30, sugar: 3, f: 1, fiber: 2 },
+      { name: "Hard-Boiled Eggs", portion: "breakfast · 2 eggs", kcal: 140, p: 12, c: 1, sugar: 0, f: 10, fiber: 0 },
+      { name: "Bagel", portion: "breakfast · other 1/2 bagel", kcal: 150, p: 5, c: 30, sugar: 3, f: 1, fiber: 2 },
+      { name: "Wegmans Meatballs with Red Sauce", portion: "lunch · 3 meatballs, est.", kcal: 225, p: 15, c: 9, sugar: 3, f: 15, fiber: 1 },
+      { name: "Wegmans Thin Shaved Ham", portion: "lunch · ~1/5 packet (~2 oz), est.", kcal: 60, p: 10, c: 1, sugar: 1, f: 2, fiber: 0 },
+      { name: "Fairlife Chocolate Protein Shake", portion: "lunch · 30g protein bottle", kcal: 150, p: 30, c: 4, sugar: 0, f: 3, fiber: 1 },
+      { name: "Half Bagel with Egg and Shaved Ham", portion: "afternoon · 1/2 bagel, 1 hard-boiled egg, layer of ham", kcal: 250, p: 16, c: 31, sugar: 4, f: 7, fiber: 2 },
+      { name: "Fairlife Chocolate 2% Milk", portion: "afternoon · 1 cup", kcal: 140, p: 13, c: 13, sugar: 6, f: 5, fiber: 1 },
+      { name: "Christmas Sugar Cookie with Frosting", portion: "afternoon · 1 cookie, est.", kcal: 175, p: 2, c: 28, sugar: 17, f: 7, fiber: 0 },
+      { name: "Wheat Thins with Cheese", portion: "evening · handful + cheese, est.", kcal: 240, p: 12, c: 24, sugar: 4, f: 10, fiber: 3 },
+      { name: "Chips with Spinach Dip", portion: "evening · 4 chips, est.", kcal: 85, p: 1, c: 8, sugar: 1, f: 5, fiber: 1 },
+      { name: "Deviled Egg", portion: "evening · 1 half, est.", kcal: 75, p: 3, c: 1, sugar: 0, f: 6, fiber: 0 },
+      { name: "Chocolate Crown Royal with Sugar-Free Chobani Vanilla Cinnamon Creamer", portion: "evening · whiskey glass, ~2 oz + creamer, est.", kcal: 180, p: 2, c: 10, sugar: 5, f: 2, fiber: 0 },
+      { name: "Shrimp", portion: "dinner · 12 shrimp, est.", kcal: 120, p: 24, c: 2, sugar: 0, f: 2, fiber: 0 },
+      { name: "Veggie Pizza", portion: "dinner · 3/4 slice, est.", kcal: 210, p: 9, c: 28, sugar: 3, f: 8, fiber: 2 },
+      { name: "Wegmans Egg Rolls", portion: "dinner · 2 small egg rolls, no sauce, est.", kcal: 200, p: 6, c: 36, sugar: 4, f: 4, fiber: 2 },
+      { name: "Jack Daniel's, Straight", portion: "evening · 1 glass, ~2 oz, est.", kcal: 130, p: 0, c: 0, sugar: 0, f: 0, fiber: 0 },
+      { name: "Wegmans Egg Roll", portion: "evening · 1 small egg roll, est.", kcal: 100, p: 3, c: 18, sugar: 2, f: 2, fiber: 1 },
+      { name: "Oikos Pro Plain Yogurt", portion: "evening · 1/4 tub, assumed Oikos Pro", kcal: 200, p: 31, c: 8, sugar: 0, f: 5, fiber: 0 },
+      { name: "Whipped Cream", portion: "evening · on yogurt, est.", kcal: 60, p: 1, c: 5, sugar: 3, f: 5, fiber: 0 }
+    ],
+    notes: ["Final 3,145 kcal / 201g protein / 100g fat / 59g added sugar."]
+  },
+  {
     date: "2026-12-23",
     label: "Swim + sauna",
     items: [
@@ -24,9 +52,11 @@ const LOG = [
       { name: "Chips and Salsa", portion: "afternoon · ~5 chips", kcal: 55, p: 1, c: 9, sugar: 1, f: 2, fiber: 1 },
       { name: "Bud Light", portion: "afternoon · 3 light beers", kcal: 330, p: 2, c: 20, sugar: 0, f: 0, fiber: 0 },
       { name: "Sausage Dip with Chips", portion: "afternoon · ~5 chips with dip, est.", kcal: 125, p: 4, c: 9, sugar: 1, f: 8, fiber: 1 },
-      { name: "Udon with Tahini", portion: "evening · ~1/3–1/2 bowl, est.", kcal: 350, p: 10, c: 45, sugar: 3, f: 14, fiber: 4 }
+      { name: "Udon with Tahini", portion: "evening · ~1/3–1/2 bowl, est.", kcal: 350, p: 10, c: 45, sugar: 3, f: 14, fiber: 4 },
+      { name: "Baguette Bites with Cream Spread and Cucumber", portion: "evening · ~8 pieces, est.", kcal: 360, p: 8, c: 48, sugar: 4, f: 16, fiber: 2 },
+      { name: "Banana Bread", portion: "evening · 1/2 slice, est.", kcal: 110, p: 2, c: 18, sugar: 11, f: 6, fiber: 1 }
     ],
-    notes: ["Swim 1,230 yd in 24:32 (1:59/100yd, 107 bpm avg, ~289 cal) + sauna", "Final 2,200 kcal / 107g protein / 73g fat / 24g added sugar."]
+    notes: ["Swim 1,230 yd in 24:32 (1:59/100yd, 107 bpm avg, ~289 cal) + sauna", "Final 2,670 kcal / 117g protein / 95g fat / 39g added sugar."]
   },
   {
     date: "2026-12-22",
