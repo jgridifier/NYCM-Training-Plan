@@ -11,6 +11,24 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-25",
+    label: "Rest (foot-safe)",
+    items: [
+      { name: "Christmas Breakfast Plate", portion: "breakfast · cheese omelette, home fries w/ ketchup, scrapple slice, 1/2 pancake w/ whipped cream + syrup, photo est.", kcal: 970, p: 38, c: 55, sugar: 28, f: 45, fiber: 4 },
+      { name: "Fairlife Chocolate 2% Milk", portion: "breakfast · tall glass, ~2 cups", kcal: 280, p: 26, c: 26, sugar: 12, f: 9, fiber: 2 },
+      { name: "Breakfast Seconds", portion: "breakfast · piece of egg, more potatoes, 1/2 venison bacon, 1/2 pork bacon, est.", kcal: 275, p: 12, c: 20, sugar: 3, f: 14, fiber: 2 },
+      { name: "Fairlife Chocolate 2% Milk", portion: "late morning · glass, ~1.5 cups", kcal: 210, p: 20, c: 20, sugar: 9, f: 7, fiber: 1 },
+      { name: "Banana Bread", portion: "late morning · 1/2 slice, est.", kcal: 110, p: 2, c: 18, sugar: 11, f: 6, fiber: 1 },
+      { name: "Christmas Dinner Plate", portion: "dinner · filet (~6 oz) w/ horseradish cream, mashed potatoes w/ bacon, green bean casserole, stuffed zucchini, photo est.", kcal: 800, p: 58, c: 55, sugar: 4, f: 38, fiber: 6 },
+      { name: "Filet and Mashed Potatoes, Seconds", portion: "dinner · ~1/2 filet (~3 oz) + potatoes, est.", kcal: 360, p: 30, c: 30, sugar: 2, f: 16, fiber: 3 },
+      { name: "Baguette Slices with Cheese Spread", portion: "evening · 4 slices, est.", kcal: 180, p: 6, c: 24, sugar: 2, f: 8, fiber: 1 },
+      { name: "Wegmans Ultimate Vanilla Cake", portion: "evening · 1/9 of whole cake, est. from label ~411 kcal/100g", kcal: 760, p: 4, c: 85, sugar: 64, f: 47, fiber: 2 },
+      { name: "Lobster Dip and Ham/Crab Rolls", portion: "evening · 3 bites lobster dip, 3 thumbnail-size ham/crab rolls w/ cream cheese + onion, est.", kcal: 110, p: 6, c: 6, sugar: 2, f: 7, fiber: 0 },
+      { name: "Wegmans Ultimate Vanilla Cake", portion: "evening · another ~1/12 of cake, est.", kcal: 500, p: 3, c: 57, sugar: 43, f: 31, fiber: 1 }
+    ],
+    notes: ["Final 4,555 kcal / 205g protein / 228g fat / 180g added sugar."]
+  },
+  {
     date: "2026-12-24",
     label: "Lift (foot-safe)",
     items: [
