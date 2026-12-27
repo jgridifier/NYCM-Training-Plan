@@ -11,6 +11,27 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-26",
+    label: "Lift (foot-safe)",
+    items: [
+      { name: "Half Bagel with Shaved Ham", portion: "breakfast · 1/2 bagel, generous layer ham (~3 oz)", kcal: 230, p: 20, c: 31, sugar: 4, f: 3, fiber: 2 },
+      { name: "Banana", portion: "breakfast · 1/2 banana", kcal: 53, p: 1, c: 14, sugar: 0, f: 0, fiber: 2 },
+      { name: "Filet with Horseradish Cream", portion: "late morning · 2 pieces, ~8 oz, photo est.", kcal: 460, p: 64, c: 2, sugar: 1, f: 18, fiber: 0 },
+      { name: "Fairlife Chocolate Protein Shake", portion: "late morning · 30g protein bottle", kcal: 150, p: 30, c: 4, sugar: 0, f: 3, fiber: 1 },
+      { name: "Shrimp", portion: "party · 2 shrimp", kcal: 20, p: 4, c: 0, sugar: 0, f: 0, fiber: 0 },
+      { name: "Family Christmas Party Plate", portion: "lunch · ham, smokies, bacon dates, sausage+kraut, mac, potatoes, quinoa salad, fluff; ate it all", kcal: 1350, p: 65, c: 110, sugar: 25, f: 65, fiber: 8 },
+      { name: "Ham and Cherry Tomatoes, Seconds", portion: "party · ~4 oz ham + tomatoes, est.", kcal: 210, p: 24, c: 6, sugar: 4, f: 7, fiber: 2 },
+      { name: "Mashed Potatoes", portion: "party · 1 scoop, est.", kcal: 190, p: 3, c: 30, sugar: 2, f: 7, fiber: 3 },
+      { name: "Christmas Sugar Cookie with Frosting", portion: "party · 1 cookie, est.", kcal: 175, p: 2, c: 28, sugar: 17, f: 7, fiber: 0 },
+      { name: "Deviled Egg", portion: "party · 1 half, est.", kcal: 75, p: 3, c: 1, sugar: 0, f: 6, fiber: 0 },
+      { name: "Crackers with Lobster Dip", portion: "party · 8 crackers, lighter lobster dip, est.", kcal: 170, p: 8, c: 20, sugar: 2, f: 7, fiber: 1 },
+      { name: "Carrots with Guacamole", portion: "evening · ~20 oz carrots (half bag), spoonful guac", kcal: 285, p: 5, c: 58, sugar: 0, f: 5, fiber: 16 },
+      { name: "Guacamole", portion: "evening · 1.5 spoonfuls", kcal: 85, p: 1, c: 5, sugar: 1, f: 8, fiber: 3 },
+      { name: "Guacamole", portion: "evening · extra 1/2 spoonful", kcal: 28, p: 0, c: 2, sugar: 0, f: 3, fiber: 1 }
+    ],
+    notes: ["Final 3,481 kcal / 230g protein / 139g fat / 56g added sugar."]
+  },
+  {
     date: "2026-12-25",
     label: "Rest (foot-safe)",
     items: [
