@@ -11,6 +11,28 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-27",
+    label: "Rest (foot-safe)",
+    items: [
+      { name: "Beef Tenderloin", portion: "early morning · 1 slice, ~4 oz, est.", kcal: 230, p: 32, c: 0, sugar: 0, f: 10, fiber: 0 },
+      { name: "Fairlife Chocolate 2% Milk", portion: "early morning · 1/2 cup", kcal: 70, p: 7, c: 7, sugar: 3, f: 2, fiber: 1 },
+      { name: "Carrots with Guacamole", portion: "morning · handful carrots, guac", kcal: 115, p: 2, c: 15, sugar: 0, f: 6, fiber: 5 },
+      { name: "English Muffin with Shaved Ham and Light Strawberry Jelly", portion: "morning · 1 muffin, 1 Tbsp jam, ham on each half", kcal: 245, p: 20, c: 35, sugar: 8, f: 3, fiber: 2 },
+      { name: "English Muffin, Plain", portion: "morning · 1 muffin", kcal: 130, p: 5, c: 25, sugar: 2, f: 1, fiber: 2 },
+      { name: "Premier Protein Bananas & Cream Shake", portion: "midday · ~3/4 bottle (chunky, stopped)", kcal: 120, p: 23, c: 4, sugar: 2, f: 2, fiber: 1 },
+      { name: "Tenderloin English Muffin Sandwich", portion: "lunch · ~6 oz tenderloin total, muffin, horseradish/mustard, photo est.", kcal: 525, p: 53, c: 27, sugar: 3, f: 20, fiber: 2 },
+      { name: "Shrimp and Deviled Egg", portion: "lunch · 3 shrimp, 1 deviled egg half", kcal: 105, p: 9, c: 1, sugar: 0, f: 6, fiber: 0 },
+      { name: "Greek Yogurt with Whipped Cream and Frozen Berries", portion: "afternoon · 1/4 tub, whipped cream, berries", kcal: 300, p: 32, c: 22, sugar: 5, f: 10, fiber: 3 },
+      { name: "Peach Rings", portion: "afternoon · 4 rings", kcal: 55, p: 0, c: 14, sugar: 12, f: 0, fiber: 0 },
+      { name: "Fried Pickles", portion: "evening · serving, est.", kcal: 300, p: 4, c: 28, sugar: 2, f: 16, fiber: 3 },
+      { name: "Beer", portion: "evening · 1 beer", kcal: 110, p: 1, c: 6, sugar: 0, f: 0, fiber: 0 },
+      { name: "Sister's Cauliflower with Cumin Cream", portion: "evening · serving, est.", kcal: 250, p: 7, c: 18, sugar: 3, f: 16, fiber: 5 },
+      { name: "Sister's Homemade Cookies", portion: "evening · 2 cookies, est.", kcal: 400, p: 4, c: 56, sugar: 36, f: 18, fiber: 2 },
+      { name: "Sister's Homemade Cookies", portion: "night · 3 more cookies, est.", kcal: 600, p: 6, c: 84, sugar: 54, f: 27, fiber: 3 }
+    ],
+    notes: ["Final 3,555 kcal / 205g protein / 137g fat / 130g added sugar."]
+  },
+  {
     date: "2026-12-26",
     label: "Lift (foot-safe)",
     items: [
