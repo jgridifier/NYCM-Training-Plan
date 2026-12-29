@@ -11,6 +11,24 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-28",
+    label: "Lift (foot-safe)",
+    items: [
+      { name: "Sister's Homemade Cookie", portion: "morning · 1 cookie, est.", kcal: 200, p: 2, c: 28, sugar: 18, f: 9, fiber: 1 },
+      { name: "Sausage Patty", portion: "morning · 1 patty, est.", kcal: 200, p: 9, c: 1, sugar: 1, f: 16, fiber: 0 },
+      { name: "English Muffin with Shaved Ham", portion: "morning · 1 muffin, ham", kcal: 220, p: 20, c: 27, sugar: 4, f: 3, fiber: 2 },
+      { name: "Bacon", portion: "morning · 1 piece", kcal: 50, p: 3, c: 0, sugar: 0, f: 4, fiber: 0 },
+      { name: "Tenderloin, Mashed Potatoes, Cauliflower", portion: "lunch · 2 tenderloin pieces, large potatoes, cumin cauliflower, photo est.", kcal: 850, p: 72, c: 55, sugar: 5, f: 38, fiber: 7 },
+      { name: "Wegmans Meatballs", portion: "afternoon · 5 meatballs, est.", kcal: 375, p: 25, c: 15, sugar: 3, f: 20, fiber: 2 },
+      { name: "Sister's Homemade Cookies", portion: "afternoon · 3 cookies, est.", kcal: 600, p: 6, c: 84, sugar: 54, f: 27, fiber: 3 },
+      { name: "Wegmans Meatballs", portion: "evening · 3 more, est.", kcal: 225, p: 15, c: 9, sugar: 2, f: 12, fiber: 1 },
+      { name: "Shrimp in Red Sauce and Bread, Giuseppe's", portion: "dinner · 3 shrimp, 4 slices bread, est.", kcal: 420, p: 18, c: 64, sugar: 6, f: 8, fiber: 4 },
+      { name: "Baked Haddock, Giuseppe's", portion: "dinner · haddock, 1/10 couscous, est.", kcal: 330, p: 42, c: 8, sugar: 1, f: 10, fiber: 1 },
+      { name: "Bread and Drizzilicious", portion: "night · 1 slice bread, handful Drizzilicious", kcal: 175, p: 4, c: 32, sugar: 11, f: 3, fiber: 1 }
+    ],
+    notes: ["Final 3,645 kcal / 216g protein / 150g fat / 105g added sugar."]
+  },
+  {
     date: "2026-12-27",
     label: "Rest (foot-safe)",
     items: [
