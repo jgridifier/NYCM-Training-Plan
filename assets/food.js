@@ -11,6 +11,26 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-29",
+    label: "Lift (foot-safe)",
+    items: [
+      { name: "English Muffin with Ham and Cheddar Spread", portion: "morning · muffin, ham, 2 Tbsp spread (label 90 kcal)", kcal: 310, p: 25, c: 30, sugar: 2, f: 10, fiber: 2 },
+      { name: "Half Wegmans Jalapeno Bagel with Shaved Ham and Mustard", portion: "late morning · half bagel, ham, mustard", kcal: 240, p: 21, c: 32, sugar: 4, f: 3, fiber: 2 },
+      { name: "Wegmans Greek Yogurt, Plain Non-Fat", portion: "late morning · 1/5 tub", kcal: 130, p: 23, c: 7, sugar: 0, f: 0, fiber: 0 },
+      { name: "Premier Protein Bananas & Cream Shake", portion: "afternoon · 1 bottle", kcal: 160, p: 30, c: 5, sugar: 3, f: 3, fiber: 2 },
+      { name: "Spinach Tomato Artichoke Pizza, Giuseppe's", portion: "afternoon · 1 small slice, 12-inch personal, est.", kcal: 230, p: 9, c: 28, sugar: 3, f: 8, fiber: 2 },
+      { name: "Air Fried Sweet Potato with Cheese", portion: "afternoon · 1/2 large, cheese ~1 oz est.", kcal: 205, p: 7, c: 31, sugar: 0, f: 7, fiber: 4 },
+      { name: "Wheat Thins and Cheddar Spread", portion: "afternoon · handful thins, 2 Tbsp spread", kcal: 230, p: 7, c: 24, sugar: 4, f: 12, fiber: 3 },
+      { name: "Wegmans Greek Yogurt with Light Whipped Cream", portion: "afternoon · 1/5 tub non-fat, whipped cream", kcal: 160, p: 23, c: 9, sugar: 2, f: 2, fiber: 0 },
+      { name: "Quaker Apple Cinnamon Rice Cake and Popcorn", portion: "afternoon · 1 rice cake, 1/2 cup popcorn", kcal: 85, p: 2, c: 17, sugar: 5, f: 1, fiber: 2 },
+      { name: "Barilla Protein Pasta with Meatballs", portion: "dinner · rigatoni, 1 soy + 4 meatballs/sausage, sauce, parm, half caprese slice", kcal: 1040, p: 77, c: 115, sugar: 8, f: 28, fiber: 12 },
+      { name: "King's Hawaiian Bun with Garlic Butter", portion: "dinner · 1 bun", kcal: 200, p: 4, c: 28, sugar: 9, f: 8, fiber: 1 },
+      { name: "Rice Cakes with Wegmans Greek Yogurt", portion: "evening · 2 rice cakes, 1/5 tub non-fat", kcal: 220, p: 25, c: 31, sugar: 7, f: 0, fiber: 1 },
+      { name: "Greek Yogurt with Chex Mix and Sugar Sprinkle", portion: "night · 1/5 tub non-fat, half handful Chex Mix, sugar sprinkle", kcal: 210, p: 25, c: 22, sugar: 9, f: 3, fiber: 1 }
+    ],
+    notes: ["Final 3,420 kcal / 278g protein / 85g fat / 56g added sugar."]
+  },
+  {
     date: "2026-12-28",
     label: "Lift (foot-safe)",
     items: [
