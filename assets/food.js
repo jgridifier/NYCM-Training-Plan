@@ -11,6 +11,25 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-30",
+    label: "Lift (foot-safe)",
+    items: [
+      { name: "Wegmans Greek Yogurt with Frozen Strawberries", portion: "morning · 1/5 tub non-fat, strawberries", kcal: 180, p: 24, c: 19, sugar: 0, f: 0, fiber: 2 },
+      { name: "Half Wegmans Jalapeno Cheddar Bagel", portion: "morning · half bagel", kcal: 150, p: 6, c: 30, sugar: 4, f: 1, fiber: 2 },
+      { name: "Half Wegmans Sausage Patty", portion: "morning · half patty", kcal: 110, p: 6, c: 1, sugar: 0, f: 9, fiber: 0 },
+      { name: "Fairlife Strawberry Protein Shake", portion: "lunch · Core Power bottle", kcal: 170, p: 26, c: 8, sugar: 3, f: 4, fiber: 1 },
+      { name: "PopCorners Sweet Chili", portion: "lunch · small bag", kcal: 130, p: 1, c: 16, sugar: 2, f: 5, fiber: 1 },
+      { name: "Snack Factory Everything Pretzel Crisps", portion: "lunch · 80% of bag", kcal: 280, p: 5, c: 45, sugar: 2, f: 8, fiber: 2 },
+      { name: "Kee Mao Squid, Sala Thai", portion: "dinner · squid stir fry, est.", kcal: 350, p: 28, c: 30, sugar: 6, f: 14, fiber: 3 },
+      { name: "Golden Puffs, Sala Thai", portion: "dinner · 2 pieces", kcal: 120, p: 3, c: 16, sugar: 2, f: 6, fiber: 1 },
+      { name: "Rice, Sala Thai", portion: "dinner · 2/3 side", kcal: 270, p: 5, c: 60, sugar: 0, f: 1, fiber: 1 },
+      { name: "Massaman Curry", portion: "dinner · 1/5 sister's, est.", kcal: 200, p: 8, c: 18, sugar: 5, f: 12, fiber: 2 },
+      { name: "Chex Mix with White Chocolate Drizzle", portion: "evening · small handful", kcal: 110, p: 2, c: 18, sugar: 8, f: 4, fiber: 1 },
+      { name: "Chex Mix with White Chocolate Drizzle", portion: "night · couple bites", kcal: 60, p: 1, c: 10, sugar: 5, f: 2, fiber: 0 }
+    ],
+    notes: ["Final 2,130 kcal / 115g protein / 66g fat / 37g added sugar."]
+  },
+  {
     date: "2026-12-29",
     label: "Lift (foot-safe)",
     items: [
