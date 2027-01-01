@@ -11,8 +11,19 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2026-12-31",
+    label: "Rest (foot-safe)",
+    items: [
+      { name: "English Muffin", portion: "morning · plain", kcal: 130, p: 5, c: 25, sugar: 2, f: 1, fiber: 2 },
+      { name: "Wegmans Greek Yogurt with Light Whipped Cream", portion: "morning · 1/4 tub non-fat, whipped cream", kcal: 195, p: 29, c: 11, sugar: 3, f: 3, fiber: 0 },
+      { name: "Spicy Cumin Lamb Noodles in Soup, Xi'an Famous Foods", portion: "lunch · NS1 medium spicy, broth not finished", kcal: 1100, p: 50, c: 130, sugar: 5, f: 42, fiber: 8 },
+      { name: "Magnolia Banana Pudding", portion: "afternoon · small", kcal: 350, p: 5, c: 45, sugar: 35, f: 16, fiber: 1 }
+    ],
+    notes: ["Final 1,775 kcal / 89g protein / 62g fat / 45g added sugar."]
+  },
+  {
     date: "2026-12-30",
-    label: "Lift (foot-safe)",
+    label: "Rest (foot-safe)",
     items: [
       { name: "Wegmans Greek Yogurt with Frozen Strawberries", portion: "morning · 1/5 tub non-fat, strawberries", kcal: 180, p: 24, c: 19, sugar: 0, f: 0, fiber: 2 },
       { name: "Half Wegmans Jalapeno Cheddar Bagel", portion: "morning · half bagel", kcal: 150, p: 6, c: 30, sugar: 4, f: 1, fiber: 2 },
@@ -25,9 +36,10 @@ const LOG = [
       { name: "Rice, Sala Thai", portion: "dinner · 2/3 side", kcal: 270, p: 5, c: 60, sugar: 0, f: 1, fiber: 1 },
       { name: "Massaman Curry", portion: "dinner · 1/5 sister's, est.", kcal: 200, p: 8, c: 18, sugar: 5, f: 12, fiber: 2 },
       { name: "Chex Mix with White Chocolate Drizzle", portion: "evening · small handful", kcal: 110, p: 2, c: 18, sugar: 8, f: 4, fiber: 1 },
-      { name: "Chex Mix with White Chocolate Drizzle", portion: "night · couple bites", kcal: 60, p: 1, c: 10, sugar: 5, f: 2, fiber: 0 }
+      { name: "Chex Mix with White Chocolate Drizzle", portion: "night · couple bites", kcal: 60, p: 1, c: 10, sugar: 5, f: 2, fiber: 0 },
+      { name: "OWYN Pro Elite Protein Shake", portion: "night · 32g protein bottle", kcal: 200, p: 32, c: 9, sugar: 3, f: 6, fiber: 2 }
     ],
-    notes: ["Final 2,130 kcal / 115g protein / 66g fat / 37g added sugar."]
+    notes: ["Final 2,330 kcal / 147g protein / 72g fat / 40g added sugar."]
   },
   {
     date: "2026-12-29",
