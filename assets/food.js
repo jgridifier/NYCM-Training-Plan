@@ -11,6 +11,20 @@ const TARGETS = [
 
 const LOG = [
   {
+    date: "2027-01-01",
+    label: "Rest (foot-safe)",
+    items: [
+      { name: "Broad Nosh Egg Bagel Sandwich", portion: "midday · egg bagel, 2 eggs, onion, ham, Russian dressing", kcal: 650, p: 35, c: 56, sugar: 8, f: 27, fiber: 3 },
+      { name: "English Muffin", portion: "midday · 3/4, plain", kcal: 98, p: 4, c: 19, sugar: 2, f: 1, fiber: 2 },
+      { name: "Baguette Bites with Cream Cheese and Cucumber", portion: "afternoon · 14 bites", kcal: 630, p: 14, c: 70, sugar: 4, f: 21, fiber: 3 },
+      { name: "Ninja Creami Greek Yogurt Blueberry Ice Cream", portion: "evening · half of batch (2/5 tub yogurt, sugar-free vanilla Jell-O, 2% Fairlife, blueberries)", kcal: 280, p: 30, c: 32, sugar: 0, f: 3, fiber: 2 },
+      { name: "Jin Ramen Kimchi Ramen", portion: "dinner · about 80% of bowl", kcal: 680, p: 36, c: 72, sugar: 4, f: 24, fiber: 5 },
+      { name: "Ninja Creami Greek Yogurt Blueberry Ice Cream", portion: "night · second half of batch", kcal: 280, p: 30, c: 32, sugar: 0, f: 3, fiber: 2 },
+      { name: "Mango Coconut Lassi Creami", portion: "night · couple bites", kcal: 60, p: 7, c: 5, sugar: 0, f: 1, fiber: 0 }
+    ],
+    notes: ["Final 2,678 kcal / 156g protein / 80g fat / 18g added sugar."]
+  },
+  {
     date: "2026-12-31",
     label: "Rest (foot-safe)",
     items: [
